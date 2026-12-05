@@ -31,6 +31,8 @@ export type HandwerkerOffer = {
   link?: { label: string; href: string };
   textAfterLink?: string;
   note?: string;
+  followUp?: string;
+  followLink?: { label: string; href: string };
   cta: string;
   href: string;
 };
@@ -53,6 +55,12 @@ export const handwerkerOffers: { title: string; items: HandwerkerOffer[] } = {
       link: { label: "Website-Relaunch", href: "/website-relaunch" },
       textAfterLink: " sinnvoll ist.",
       note: "Bei WordPress-, Baukasten- und KI-erstellten Seiten hängen Änderungen vom System und den vorhandenen Zugängen ab.",
+      followUp:
+        "Wenn die Seite bleiben soll und nur eine Stelle besser werden muss:",
+      followLink: {
+        label: "Bestehende Website gezielt verbessern lassen",
+        href: "/website-optimierung",
+      },
       cta: "Bestehende Website besprechen",
       href: "/kontakt",
     },

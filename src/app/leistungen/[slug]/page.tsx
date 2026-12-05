@@ -17,6 +17,7 @@ const dedicatedSlugs = new Set([
   "webdesign-darmstadt",
   "seo-darmstadt",
   "website-relaunch",
+  "website-optimierung",
   "homepage-handwerker",
 ]);
 

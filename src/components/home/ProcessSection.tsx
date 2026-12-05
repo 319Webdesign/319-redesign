@@ -26,6 +26,7 @@ export function ProcessSection({
   lead = "Klar, persönlich und ohne Stress — die meisten Projekte sind innerhalb von 3–6 Wochen online.",
   steps: stepItems = processSteps,
   showCta = true,
+  footer,
 }: {
   /** `false` blendet das Label über der Überschrift aus. */
   eyebrow?: string | false;
@@ -33,6 +34,7 @@ export function ProcessSection({
   lead?: string;
   steps?: readonly ProcessSectionStep[];
   showCta?: boolean;
+  footer?: ReactNode;
 }) {
   const steps = stepItems.map((step, index) => ({
     ...step,
@@ -101,6 +103,14 @@ export function ProcessSection({
             </SpreadFromCenter>
           ))}
         </ol>
+
+        {footer ? (
+          <Reveal variant="fade" delay={0.12}>
+            <div className="mt-14 border-t border-white/20 pt-10 sm:mt-16">
+              {footer}
+            </div>
+          </Reveal>
+        ) : null}
 
         {showCta ? (
           <Reveal variant="slide">

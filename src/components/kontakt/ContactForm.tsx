@@ -28,14 +28,30 @@ const labelClass = "mb-2 block text-sm font-medium text-white";
 const chipBase =
   "min-h-11 rounded-md border px-4 py-2.5 text-left text-sm font-medium transition-motion focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70";
 
-export function ContactForm() {
+export type ContactFormProps = {
+  initialTopic?: KontaktTopicId | "";
+  initialHasWebsite?: HasWebsite;
+  headline?: string;
+  lead?: string;
+  messagePlaceholder?: string;
+  websiteLabel?: string;
+};
+
+export function ContactForm({
+  initialTopic = "",
+  initialHasWebsite = "",
+  headline = kontaktFormContent.headline,
+  lead = kontaktFormContent.lead,
+  messagePlaceholder = "Was möchten Sie umsetzen oder verbessern? Ein paar Stichpunkte reichen völlig aus.",
+  websiteLabel = "Website-Adresse",
+}: ContactFormProps = {}) {
   const formId = useId();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
-  const [topic, setTopic] = useState<KontaktTopicId | "">("");
-  const [hasWebsite, setHasWebsite] = useState<HasWebsite>("");
+  const [topic, setTopic] = useState<KontaktTopicId | "">(initialTopic);
+  const [hasWebsite, setHasWebsite] = useState<HasWebsite>(initialHasWebsite);
   const [websiteUrl, setWebsiteUrl] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -166,10 +182,10 @@ export function ContactForm() {
     >
       <header className="max-w-xl">
         <h2 className="font-display text-2xl font-medium tracking-tight text-white sm:text-3xl">
-          {kontaktFormContent.headline}
+          {headline}
         </h2>
         <p className="mt-3 text-base leading-relaxed text-white/75 sm:text-lg">
-          {kontaktFormContent.lead}
+          {lead}
         </p>
       </header>
 
@@ -337,7 +353,7 @@ export function ContactForm() {
         {hasWebsite === "ja" ? (
           <div>
             <label htmlFor={`${formId}-website`} className={labelClass}>
-              Website-Adresse{" "}
+              {websiteLabel}{" "}
               <span className="font-normal text-white/50">(optional)</span>
             </label>
             <input
@@ -382,7 +398,7 @@ export function ContactForm() {
             name="message"
             rows={5}
             required
-            placeholder="Was möchten Sie umsetzen oder verbessern? Ein paar Stichpunkte reichen völlig aus."
+            placeholder={messagePlaceholder}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             aria-invalid={Boolean(fieldErrors.message)}

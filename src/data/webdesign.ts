@@ -302,7 +302,13 @@ export const webdesignFaq = [
   {
     question: "Kann meine bestehende Website überarbeitet werden?",
     answer:
-      "Ja. Bestehende Websites können vollständig redesigned, technisch modernisiert und bei Bedarf auf ein neues System migriert werden.",
+      "Ja. Bestehende Websites können vollständig redesigned, technisch modernisiert und bei Bedarf auf ein neues System migriert werden. Wenn die Seite bleiben soll und nur eine konkrete Stelle besser werden muss, geht das oft ohne kompletten Neubau.",
+    links: [
+      {
+        label: "Bestehende Website gezielt verbessern lassen",
+        href: "/website-optimierung",
+      },
+    ],
   },
   {
     question: "Übernimmt 319Webdesign die Wartung?",

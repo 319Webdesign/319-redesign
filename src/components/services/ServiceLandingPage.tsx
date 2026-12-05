@@ -182,6 +182,19 @@ export function ServiceLandingPage({ service }: { service: ServiceLanding }) {
                     </p>
                   </Reveal>
                 ) : null}
+                {service.solution.alternative ? (
+                  <Reveal variant="slide" delay={0.16}>
+                    <p className="text-lg leading-relaxed text-ink-muted">
+                      {service.solution.alternative.text}{" "}
+                      <Link
+                        href={service.solution.alternative.href}
+                        className="font-medium text-brand underline underline-offset-4 transition-motion hover:text-brand-dark"
+                      >
+                        {service.solution.alternative.linkLabel}
+                      </Link>
+                    </p>
+                  </Reveal>
+                ) : null}
               </div>
             </div>
           </div>

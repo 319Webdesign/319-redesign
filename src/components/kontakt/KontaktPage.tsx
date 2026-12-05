@@ -13,13 +13,28 @@ import {
   kontaktNextSteps,
   kontaktPerson,
   kontaktUnsure,
+  type KontaktTopicId,
 } from "@/data/kontakt";
 import { siteConfig } from "@/data/site";
 import { Check, Mail, MessageCircle, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-export function KontaktPage() {
+export function KontaktPage({
+  initialTopic = "",
+  initialHasWebsite = "",
+  formHeadline,
+  formLead,
+  messagePlaceholder,
+  websiteLabel,
+}: {
+  initialTopic?: KontaktTopicId | "";
+  initialHasWebsite?: "" | "ja" | "nein";
+  formHeadline?: string;
+  formLead?: string;
+  messagePlaceholder?: string;
+  websiteLabel?: string;
+} = {}) {
   return (
     <SiteShell>
       <main>
@@ -96,7 +111,14 @@ export function KontaktPage() {
             {/* Formular zuerst auf Mobile */}
             <div className="order-1 lg:order-2 lg:col-span-7">
               <Reveal variant="slide">
-                <ContactForm />
+                <ContactForm
+                  initialTopic={initialTopic}
+                  initialHasWebsite={initialHasWebsite}
+                  headline={formHeadline}
+                  lead={formLead}
+                  messagePlaceholder={messagePlaceholder}
+                  websiteLabel={websiteLabel}
+                />
               </Reveal>
             </div>
 

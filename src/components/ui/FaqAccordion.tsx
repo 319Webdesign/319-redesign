@@ -9,7 +9,7 @@ export type FaqItem = {
   question: string;
   answer: string;
   /** Optionale Verweise unter der Antwort (Abschnitt oder Leistungsseite). */
-  links?: { label: string; href: string }[];
+  links?: readonly { label: string; href: string }[];
 };
 
 export type FaqAccordionProps = {

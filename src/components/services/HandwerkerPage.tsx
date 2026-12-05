@@ -132,6 +132,14 @@ export function HandwerkerPage() {
                         {offer.note}
                       </p>
                     ) : null}
+                    {offer.followLink ? (
+                      <p className="mt-4 text-base leading-relaxed text-ink-muted">
+                        {offer.followUp}{" "}
+                        <Link href={offer.followLink.href} className={textLink}>
+                          {offer.followLink.label}
+                        </Link>
+                      </p>
+                    ) : null}
                     <div className="mt-auto pt-8">
                       <Button
                         href={offer.href}

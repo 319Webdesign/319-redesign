@@ -54,6 +54,7 @@ export const kontaktFormContent = {
 export const kontaktTopics = [
   { id: "neue-website", label: "Neue Website" },
   { id: "redesign", label: "Bestehende Website / Redesign" },
+  { id: "website-optimierung", label: "Website-Optimierung" },
   { id: "lokale-seo", label: "Lokale SEO" },
   { id: "corporate-design", label: "Corporate Design" },
   { id: "digitale-loesung", label: "Digitale Lösung" },
@@ -62,6 +63,12 @@ export const kontaktTopics = [
 ] as const;
 
 export type KontaktTopicId = (typeof kontaktTopics)[number]["id"];
+
+export function isKontaktTopicId(
+  value: string | undefined,
+): value is KontaktTopicId {
+  return kontaktTopics.some((topic) => topic.id === value);
+}
 
 export const kontaktUnsure = {
   eyebrow: "Noch nicht sicher?",

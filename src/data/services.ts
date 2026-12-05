@@ -1,4 +1,10 @@
 import {
+  websiteOptimierungCardLead,
+  websiteOptimierungFaq,
+  websiteOptimierungPath,
+  websiteOptimierungTitle,
+} from "@/data/website-optimierung";
+import {
   handwerkerCosts,
   handwerkerCta,
   handwerkerFaq,
@@ -20,6 +26,7 @@ export type ServiceSlug =
   | "webdesign-darmstadt"
   | "seo-darmstadt"
   | "website-relaunch"
+  | "website-optimierung"
   | "homepage-handwerker"
   | "website-wartung"
   | "google-unternehmensprofil";
@@ -53,6 +60,8 @@ export type ServiceLanding = {
     paragraphs: string[];
     /** Kurzer Verweis mit Link unter den Absätzen (optional). */
     note?: { text: string; linkLabel: string; href: string };
+    /** Weiterer Hinweis, etwa eine Alternative zur Hauptleistung. */
+    alternative?: { text: string; linkLabel: string; href: string };
   };
   benefits: {
     eyebrow: string;
@@ -659,6 +668,11 @@ export const serviceLandings: ServiceLanding[] = [
         linkLabel: "Webdesign für Handwerker",
         href: "/webdesign-handwerker",
       },
+      alternative: {
+        text: "Soll deine Website grundsätzlich bleiben und nur eine konkrete Stelle besser werden? Dann passt oft eine gezielte Überarbeitung statt eines kompletten Neubaus:",
+        linkLabel: "Bestehende Website gezielt verbessern lassen",
+        href: "/website-optimierung",
+      },
     },
     benefits: {
       eyebrow: "Vorteile",
@@ -704,6 +718,50 @@ export const serviceLandings: ServiceLanding[] = [
     cta: {
       title: "Zeit für den Neustart?",
       lead: "Wir schauen uns deine aktuelle Seite an und skizzieren den sinnvollsten Relaunch-Weg.",
+    },
+  },
+  {
+    slug: "website-optimierung",
+    title: websiteOptimierungTitle,
+    path: websiteOptimierungPath,
+    metaTitle: "Bestehende Website verbessern lassen | 319Webdesign",
+    metaDescription:
+      "Ihre Website steht bereits? Ich verbessere Leistungsseiten, Kontaktwege und Formulare. Anfrageweg ab 229 € einmalig. Für Betriebe im Raum Trebur und Groß-Gerau.",
+    hero: {
+      eyebrow: websiteOptimierungTitle,
+      headline: "Bestehende Website verbessern lassen",
+      lead: websiteOptimierungCardLead,
+      primaryCta: "Website und Anliegen schicken",
+      secondaryCta: "Beispiel ansehen",
+      secondaryHref: "/website-optimierung#praxisbeispiel",
+      hideMedia: true,
+    },
+    problem: {
+      eyebrow: "",
+      title: "Was möchten Sie auf Ihrer Website verbessern?",
+      lead: "",
+      items: [],
+    },
+    solution: {
+      eyebrow: "",
+      title: "Anfrageweg auf einer Leistungsseite verbessern",
+      lead: "Ab 229 € einmalig für einen einfachen Fall.",
+      paragraphs: [],
+    },
+    benefits: {
+      eyebrow: "",
+      title: "So läuft die Optimierung ab",
+      lead: "",
+      items: [],
+    },
+    relatedProjectHrefs: ["/portfolio/elektrotechnik-betrieb"],
+    faq: websiteOptimierungFaq.map((item) => ({
+      question: item.question,
+      answer: item.answer,
+    })),
+    cta: {
+      title: "Was soll auf Ihrer Website einfacher werden?",
+      lead: "Schicken Sie mir den Link zu Ihrer Website und schreiben Sie in ein bis zwei Sätzen, was Sie verbessern möchten.",
     },
   },
   {

@@ -14,6 +14,7 @@ const footerColumns = [
       { label: "Digitale Lösungen", href: "/digitale-loesungen" },
       { label: "Lokale SEO", href: "/lokale-seo" },
       { label: "Website Relaunch", href: "/website-relaunch" },
+      { label: "Bestehende Website verbessern", href: "/website-optimierung" },
       { label: "Homepage Handwerker", href: "/webdesign-handwerker" },
       { label: "Betreuung", href: "/betreuung" },
       { label: "Google Unternehmensprofil", href: "/leistungen/google-unternehmensprofil" },

@@ -13,6 +13,7 @@ import { defaultOpenGraph } from "@/lib/seo";
 import {
   Globe,
   MapPinned,
+  MousePointerClick,
   Palette,
   RefreshCw,
   Search,
@@ -26,11 +27,11 @@ import type { ReactNode } from "react";
 export const metadata: Metadata = {
   title: "Leistungen · Webdesign, SEO & mehr in Darmstadt",
   description:
-    "Leistungen von 319Webdesign: Webdesign, Corporate Design, Digitale Lösungen, SEO, Website-Betreuung, Website Relaunch, Homepage für Handwerker und Google Unternehmensprofil.",
+    "Leistungen von 319Webdesign: Webdesign, Corporate Design, Digitale Lösungen, SEO, Website-Betreuung, Website Relaunch, gezielte Verbesserung bestehender Websites, Homepage für Handwerker und Google Unternehmensprofil.",
   alternates: { canonical: "/leistungen" },
   openGraph: defaultOpenGraph(
     "Leistungen · Webdesign, SEO & mehr in Darmstadt",
-    "Leistungen von 319Webdesign: Webdesign, Corporate Design, Digitale Lösungen, SEO, Website-Betreuung, Website Relaunch, Homepage für Handwerker und Google Unternehmensprofil.",
+    "Leistungen von 319Webdesign: Webdesign, Corporate Design, Digitale Lösungen, SEO, Website-Betreuung, Website Relaunch, gezielte Verbesserung bestehender Websites, Homepage für Handwerker und Google Unternehmensprofil.",
     "/leistungen",
   ),
 };
@@ -43,6 +44,9 @@ const icons: Record<string, ReactNode> = {
   "webdesign-darmstadt": <Globe className="size-7" strokeWidth={1.5} />,
   "seo-darmstadt": <Search className="size-7" strokeWidth={1.5} />,
   "website-relaunch": <RefreshCw className="size-7" strokeWidth={1.5} />,
+  "website-optimierung": (
+    <MousePointerClick className="size-7" strokeWidth={1.5} />
+  ),
   "homepage-handwerker": <Wrench className="size-7" strokeWidth={1.5} />,
   "website-wartung": <Shield className="size-7" strokeWidth={1.5} />,
   "google-unternehmensprofil": (
