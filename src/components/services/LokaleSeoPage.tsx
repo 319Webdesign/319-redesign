@@ -536,6 +536,16 @@ export function LokaleSeoPage() {
               <p className="mt-12 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
                 {lokaleSeoExpectations.note}
               </p>
+              <Link
+                href={lokaleSeoExpectations.guideLink.href}
+                className="group mt-6 inline-flex items-center gap-2 text-base font-medium text-white underline-offset-4 transition-motion hover:underline"
+              >
+                {lokaleSeoExpectations.guideLink.label}
+                <ArrowRight
+                  className="size-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden
+                />
+              </Link>
             </Reveal>
           </div>
         </section>

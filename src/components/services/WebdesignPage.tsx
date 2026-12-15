@@ -5,6 +5,7 @@ import {
   ProjectCard,
   RelatedLinks,
   Reveal,
+  RichText,
   SectionHeader,
 } from "@/components/ui";
 import {
@@ -716,6 +717,11 @@ export function WebdesignPage() {
                   </li>
                 ))}
               </ul>
+            </Reveal>
+            <Reveal variant="fade" delay={0.1}>
+              <p className="mt-10 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+                <RichText text={webdesignAudience.note} />
+              </p>
             </Reveal>
           </div>
         </section>

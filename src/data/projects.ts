@@ -226,6 +226,10 @@ export const portfolioProjects: PortfolioProject[] = [
     featured: true,
     featuredOrder: 1,
     relatedServices: [
+      {
+        label: "Webdesign für Immobilienmakler",
+        href: "/immobilienmakler-webdesign",
+      },
       { label: "Website neu aufbauen", href: "/website-relaunch" },
       { label: "Webdesign für Unternehmen", href: "/webdesign" },
     ],

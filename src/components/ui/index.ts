@@ -19,6 +19,9 @@ export type { RelatedLinkItem, RelatedLinksProps } from "./RelatedLinks";
 export { Reveal } from "./Reveal";
 export type { RevealProps } from "./Reveal";
 
+export { RichText } from "./RichText";
+export type { RichTextProps } from "./RichText";
+
 export { SectionHeader } from "./SectionHeader";
 export type { SectionHeaderProps } from "./SectionHeader";
 

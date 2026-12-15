@@ -1,4 +1,9 @@
 import { getListedPortfolioProjects } from "@/data/projects";
+import {
+  getArticlePath,
+  getPublishedArticles,
+  ratgeberPath,
+} from "@/data/ratgeber";
 import { serviceLandings, getServicePath } from "@/data/services";
 import { SITE_URL } from "@/lib/seo";
 import type { MetadataRoute } from "next";
@@ -16,26 +21,57 @@ const STATIC_PATHS = [
   "/kontakt",
   "/impressum",
   "/datenschutz",
+  ratgeberPath,
 ] as const;
 
+/**
+ * Nur für Seiten, deren Inhalt wesentlich überarbeitet wurde.
+ * Ein pauschales Build-Datum würde das Signal für Google entwerten.
+ */
+const LAST_MODIFIED: Record<string, string> = {
+  "/website-relaunch": "2026-12-15",
+  "/seo-darmstadt": "2026-12-15",
+  "/webdesign-handwerker": "2026-12-15",
+  "/leistungen/google-unternehmensprofil": "2026-12-15",
+  "/immobilienmakler-webdesign": "2026-12-15",
+};
+
+function entry(path: string, lastModified?: string) {
+  const modified = lastModified ?? LAST_MODIFIED[path];
+  return {
+    url: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
+    ...(modified ? { lastModified: modified } : {}),
+  };
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
+  const articles = getPublishedArticles();
   const servicePaths = new Set(
     serviceLandings.map((service) => getServicePath(service)),
   );
 
-  const staticEntries = STATIC_PATHS.map((path) => ({
-    url: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
-  }));
+  const staticEntries = STATIC_PATHS.map((path) =>
+    path === ratgeberPath
+      ? entry(path, articles[0]?.updatedAt ?? articles[0]?.publishedAt)
+      : entry(path),
+  );
 
   const extraServiceEntries = [...servicePaths]
     .filter((path) => !STATIC_PATHS.includes(path as (typeof STATIC_PATHS)[number]))
-    .map((path) => ({
-      url: `${SITE_URL}${path}`,
-    }));
+    .map((path) => entry(path));
 
-  const projectEntries = getListedPortfolioProjects().map((project) => ({
-    url: `${SITE_URL}${project.href}`,
-  }));
+  const articleEntries = articles.map((article) =>
+    entry(getArticlePath(article), article.updatedAt ?? article.publishedAt),
+  );
 
-  return [...staticEntries, ...extraServiceEntries, ...projectEntries];
+  const projectEntries = getListedPortfolioProjects().map((project) =>
+    entry(project.href),
+  );
+
+  return [
+    ...staticEntries,
+    ...extraServiceEntries,
+    ...articleEntries,
+    ...projectEntries,
+  ];
 }

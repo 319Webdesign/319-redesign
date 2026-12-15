@@ -16,6 +16,7 @@ const footerColumns = [
       { label: "Website Relaunch", href: "/website-relaunch" },
       { label: "Bestehende Website verbessern", href: "/website-optimierung" },
       { label: "Homepage Handwerker", href: "/webdesign-handwerker" },
+      { label: "Webdesign für Immobilienmakler", href: "/immobilienmakler-webdesign" },
       { label: "Betreuung", href: "/betreuung" },
       { label: "Google Unternehmensprofil", href: "/leistungen/google-unternehmensprofil" },
     ],
@@ -25,6 +26,7 @@ const footerColumns = [
     links: [
       { label: "Portfolio", href: "/portfolio" },
       { label: "Über mich", href: "/uber-mich" },
+      { label: "Ratgeber", href: "/ratgeber" },
       { label: "Kontakt", href: "/kontakt" },
     ],
   },

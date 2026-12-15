@@ -26,6 +26,7 @@ export const navLinks = [
   { label: "Leistungen", href: "/leistungen", megaMenu: true },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Über mich", href: "/uber-mich" },
+  { label: "Ratgeber", href: "/ratgeber" },
   { label: "Kontakt", href: "/kontakt" },
 ] as const;
 

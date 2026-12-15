@@ -11,6 +11,7 @@ import { siteConfig } from "@/data/site";
 import { breadcrumbJsonLd, JsonLd } from "@/lib/json-ld";
 import { defaultOpenGraph } from "@/lib/seo";
 import {
+  Building2,
   Globe,
   MapPinned,
   MousePointerClick,
@@ -52,6 +53,9 @@ const icons: Record<string, ReactNode> = {
   "website-wartung": <Shield className="size-7" strokeWidth={1.5} />,
   "google-unternehmensprofil": (
     <MapPinned className="size-7" strokeWidth={1.5} />
+  ),
+  "immobilienmakler-webdesign": (
+    <Building2 className="size-7" strokeWidth={1.5} />
   ),
 };
 

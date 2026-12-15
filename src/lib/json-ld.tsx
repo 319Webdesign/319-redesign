@@ -71,26 +71,47 @@ export function organizationJsonLd() {
   };
 }
 
+export const BUSINESS_ID = `${SITE_URL}/#business`;
+export const PERSON_ID = `${SITE_URL}/uber-mich#maik-schmidt`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+
+const areaServed = [
+  { "@type": "City", name: "Darmstadt" },
+  { "@type": "City", name: "Trebur" },
+  { "@type": "City", name: "Pfungstadt" },
+  { "@type": "AdministrativeArea", name: "Kreis Groß-Gerau" },
+  { "@type": "AdministrativeArea", name: "Südhessen" },
+  { "@type": "AdministrativeArea", name: "Rhein-Main-Gebiet" },
+];
+
 export function localBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "ProfessionalService"],
-    "@id": `${SITE_URL}/#business`,
+    "@id": BUSINESS_ID,
     name: siteConfig.name,
     url: SITE_URL,
     email: legalContact.email,
     telephone: siteConfig.phone,
     address: postalAddress,
-    areaServed: [
-      { "@type": "City", name: "Darmstadt" },
-      { "@type": "City", name: "Pfungstadt" },
-      { "@type": "City", name: "Trebur" },
-      { "@type": "AdministrativeArea", name: "Südhessen" },
-    ],
-    founder: {
-      "@type": "Person",
-      name: legalContact.owner,
-    },
+    areaServed,
+    founder: { "@id": PERSON_ID },
+  };
+}
+
+export function personJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: legalContact.owner,
+    jobTitle: legalContact.profession,
+    url: absoluteUrl("/uber-mich"),
+    image: absoluteUrl("/maik.webp"),
+    worksFor: { "@id": BUSINESS_ID },
+    email: legalContact.email,
+    telephone: siteConfig.phone,
+    address: postalAddress,
   };
 }
 
@@ -98,13 +119,51 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: siteConfig.name,
     url: SITE_URL,
     inLanguage: "de-DE",
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: SITE_URL,
-    },
+    publisher: { "@id": BUSINESS_ID },
+  };
+}
+
+export function serviceJsonLd(service: {
+  name: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.name,
+    description: service.description,
+    url: absoluteUrl(service.path),
+    provider: { "@id": BUSINESS_ID },
+    areaServed,
+  };
+}
+
+export function articleJsonLd(article: {
+  title: string;
+  description: string;
+  path: string;
+  publishedAt: string;
+  updatedAt?: string;
+  image?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: article.title,
+    description: article.description,
+    url: absoluteUrl(article.path),
+    mainEntityOfPage: absoluteUrl(article.path),
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt ?? article.publishedAt,
+    inLanguage: "de-DE",
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": BUSINESS_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+    ...(article.image ? { image: absoluteUrl(article.image) } : {}),
   };
 }

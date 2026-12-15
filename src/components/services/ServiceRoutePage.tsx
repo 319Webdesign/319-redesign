@@ -3,7 +3,12 @@ import {
   getServiceBySlug,
   getServicePath,
 } from "@/data/services";
-import { breadcrumbJsonLd, faqJsonLd, JsonLd } from "@/lib/json-ld";
+import {
+  breadcrumbJsonLd,
+  faqJsonLd,
+  JsonLd,
+  serviceJsonLd,
+} from "@/lib/json-ld";
 import { defaultOpenGraph } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -42,6 +47,13 @@ export function ServiceRoutePage({ slug }: { slug: string }) {
           { name: "Leistungen", path: "/leistungen" },
           { name: service.title, path },
         ])}
+      />
+      <JsonLd
+        data={serviceJsonLd({
+          name: service.title,
+          description: service.metaDescription,
+          path,
+        })}
       />
       <JsonLd data={faqJsonLd(service.faq)} />
       <ServiceLandingPage service={service} />

@@ -265,6 +265,10 @@ export const lokaleSeoExpectations = {
     "Sondern nachhaltige Optimierung.",
   ],
   note: "Wir konzentrieren uns darauf, die Voraussetzungen für langfristige Sichtbarkeit Schritt für Schritt zu verbessern.",
+  guideLink: {
+    label: "Ratgeber: Wie lange dauert SEO?",
+    href: "/ratgeber/wie-lange-dauert-seo",
+  },
 } as const;
 
 export const lokaleSeoWebdesign = {

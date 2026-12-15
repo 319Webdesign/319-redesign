@@ -76,6 +76,114 @@ export const handwerkerOffers: { title: string; items: HandwerkerOffer[] } = {
   ],
 };
 
+export const handwerkerTasks = {
+  title: "Eine Handwerker-Website muss mehr können, als nur gut auszusehen.",
+  lead: "Für viele Kunden ist sie der erste Kontakt mit deinem Betrieb. In wenigen Sekunden entscheidet sich, ob sie anrufen oder weitersuchen.",
+  items: [
+    {
+      title: "Leistungen verständlich erklären",
+      text: "Wichtige Leistungen bekommen eigene Seiten, damit Kunden und Google verstehen, was du übernimmst.",
+    },
+    {
+      title: "Einsatzgebiet zeigen",
+      text: "Orte und Umkreis stehen sichtbar auf der Seite. Interessenten wissen sofort, ob du zu ihnen kommst.",
+    },
+    {
+      title: "Vertrauen mit echten Projekten",
+      text: "Fotos abgeschlossener Arbeiten überzeugen mehr als jedes Stockfoto.",
+    },
+    {
+      title: "Am Handy erreichbar sein",
+      text: "Anruf mit einem Tipp, ein kurzes Formular und auf Wunsch WhatsApp.",
+    },
+    {
+      title: "Anfragen vorsortieren",
+      text: "Das Formular fragt Vorhaben, Ort und Rückrufzeit ab. Du rufst mit allen Infos zurück.",
+    },
+    {
+      title: "Mitarbeiter gewinnen",
+      text: "Eine Karriereseite zeigt offene Stellen und Ausbildungsplätze.",
+    },
+  ],
+} as const;
+
+export const handwerkerDay = {
+  eyebrow: "Im Alltag",
+  title: "Deine Website arbeitet für dich – auch wenn du auf der Baustelle bist.",
+  lead: "Während du arbeitest, beantwortet deine Website die Fragen, die Kunden sonst am Telefon stellen würden.",
+  moments: [
+    {
+      time: "06:45",
+      text: "Eine Hausbesitzerin sucht auf dem Smartphone nach einem Elektriker in ihrer Nähe und landet auf deiner Leistungsseite.",
+    },
+    {
+      time: "07:10",
+      text: "Sie sieht Projektfotos aus der Region und schickt eine Anfrage mit Vorhaben, Ort und Rückrufzeit.",
+    },
+    {
+      time: "12:30",
+      text: "Ein Geselle aus dem Nachbarort entdeckt deine Karriereseite und bewirbt sich direkt vom Handy.",
+    },
+    {
+      time: "17:30",
+      text: "Du kommst von der Baustelle und rufst zurück, mit allen Infos, die du für ein Angebot brauchst.",
+    },
+  ],
+  note: "Beispielhafter Ablauf zur Veranschaulichung.",
+} as const;
+
+export const handwerkerCareer = {
+  eyebrow: "Mitarbeitergewinnung",
+  title: "Fachkräfte und Azubis finden dich über deine Website.",
+  text: "Wer sich für einen Job im Handwerk interessiert, schaut sich fast immer zuerst die Website des Betriebs an. Ein eigener Karrierebereich zeigt, wie bei dir gearbeitet wird, welche Stellen offen sind und wie einfach die Bewerbung ist.",
+  points: [
+    "Offene Stellen und Ausbildungsplätze auf eigenen Seiten",
+    "Einblicke in Team, Fahrzeuge und Projekte",
+    "Eine kurze Bewerbung in wenigen Schritten am Smartphone",
+    "Was dein Betrieb als Arbeitgeber bietet",
+  ],
+  referenceText:
+    "Bei Elektrotechnik Mager zeigt der Karrierebereich offene Stellen und führt direkt zum Bewerbungsformular.",
+} as const;
+
+export const handwerkerRelated = {
+  eyebrow: "Weiterlesen",
+  title: "Alles rund um deinen Auftritt als Handwerksbetrieb",
+  lead: "Von der Checkliste bis zur regionalen Sichtbarkeit.",
+  items: [
+    {
+      label: "Checkliste: Was braucht eine gute Handwerker-Website?",
+      text: "Der ausführliche Ratgeber mit Beispielen aus verschiedenen Gewerken.",
+      href: "/ratgeber/was-braucht-eine-handwerker-website",
+    },
+    {
+      label: "Lokale SEO",
+      text: "Damit dein Betrieb bei Suchen mit Ortsbezug auftaucht.",
+      href: "/lokale-seo",
+    },
+    {
+      label: "Google Unternehmensprofil",
+      text: "Profil, Fotos und Bewertungen passend zur Website.",
+      href: "/leistungen/google-unternehmensprofil",
+    },
+    {
+      label: "Website-Relaunch",
+      text: "Wenn deine bestehende Seite neu aufgebaut werden soll, ohne Sichtbarkeit zu verlieren.",
+      href: "/website-relaunch",
+    },
+    {
+      label: "SEO in Darmstadt",
+      text: "Für Betriebe, deren Kunden vor allem aus Darmstadt kommen.",
+      href: "/seo-darmstadt",
+    },
+    {
+      label: "Alle Projekte im Portfolio",
+      text: "Weitere Websites, die ich umgesetzt habe.",
+      href: "/portfolio",
+    },
+  ],
+};
+
 export const handwerkerReferenceId = "referenz-mager";
 
 export const handwerkerReference = {
@@ -213,24 +321,39 @@ export const handwerkerProcess = {
   lead: "Umfang, vorhandene Inhalte und deine Freigaben bestimmen, wann die Seite online geht.",
   steps: [
     {
-      title: "Betrieb und Ziel besprechen",
+      title: "Erstgespräch",
       description:
         "Welche Arbeiten möchtest du zeigen? Welche Kunden möchtest du erreichen? In welchen Orten bist du im Einsatz?",
     },
     {
-      title: "Inhalte und Entwurf abstimmen",
+      title: "Analyse",
       description:
-        "Wir klären, wer die Texte vorbereitet und welche Fotos du liefern kannst. Ich plane die Seitenstruktur und gestalte den Entwurf. Du siehst beides, bevor ich die Seite technisch umsetze.",
+        "Ich schaue mir deine bestehende Website, andere Betriebe in deiner Region und die Begriffe an, mit denen Kunden nach deinen Leistungen suchen.",
     },
     {
-      title: "Website umsetzen und testen",
+      title: "Struktur und Inhalte",
       description:
-        "Ich setze die Seite um und prüfe sie am Smartphone, den Anruflink, das Formular und die Zustellung der Anfragen an dein Postfach. Danach stimmen wir Korrekturen ab, bis das Ergebnis passt.",
+        "Wir legen fest, welche Seiten es gibt, wer die Texte vorbereitet und welche Fotos du liefern kannst.",
     },
     {
-      title: "Website veröffentlichen und übergeben",
+      title: "Design",
       description:
-        "Nach der finalen Prüfung geht die Seite online. Zugänge und Einweisung übergebe ich passend zur vereinbarten Lösung. Laufende Pflege und technische Betreuung kannst du optional dazubuchen.",
+        "Ich gestalte den Entwurf für Smartphone und Desktop. Du siehst ihn, bevor die technische Umsetzung beginnt.",
+    },
+    {
+      title: "Umsetzung",
+      description:
+        "Die Website wird entwickelt, einschließlich Seitentiteln, Standortangaben und interner Verlinkung als SEO-Grundlage.",
+    },
+    {
+      title: "Test und Veröffentlichung",
+      description:
+        "Ich prüfe die Seite am Smartphone, den Anruflink, das Formular und die Zustellung der Anfragen. Bei einer bestehenden Seite richte ich Weiterleitungen ein. Danach geht die Website online.",
+    },
+    {
+      title: "Übergabe und Betreuung",
+      description:
+        "Zugänge und Einweisung übergebe ich passend zur vereinbarten Lösung. Laufende Pflege und technische Betreuung kannst du optional dazubuchen.",
     },
   ],
 } as const;
@@ -244,6 +367,30 @@ export type HandwerkerFaqItem = {
 export const handwerkerFaqTitle = "Häufige Fragen zur Website für Handwerker";
 
 export const handwerkerFaq: HandwerkerFaqItem[] = [
+  {
+    question: "Was braucht eine gute Handwerker-Website?",
+    answer:
+      "Klare Seiten zu deinen Leistungen, ein sichtbares Einsatzgebiet, Fotos echter Projekte, eine Telefonnummer, die am Handy mit einem Tipp erreichbar ist, und ein kurzes Anfrageformular. Je nach Betrieb kommen ein Karrierebereich und eine Verbindung zum Google Unternehmensprofil dazu.",
+    links: [
+      {
+        label: "Die vollständige Checkliste",
+        href: "/ratgeber/was-braucht-eine-handwerker-website",
+      },
+    ],
+  },
+  {
+    question: "Wie bekomme ich über meine Website mehr Aufträge?",
+    answer:
+      "Indem Kunden schnell sehen, dass du die richtige Leistung in ihrer Nähe anbietest, und der Weg zur Anfrage kurz ist. Eigene Leistungsseiten, echte Projektfotos, eine klare Ortsangabe und ein Formular, das Vorhaben und Ort abfragt, machen den größten Unterschied. Garantierte Auftragszahlen kann dir niemand seriös versprechen.",
+  },
+  {
+    question: "Wie finde ich über meine Website neue Mitarbeiter?",
+    answer:
+      "Mit einem eigenen Karrierebereich: offene Stellen und Ausbildungsplätze auf eigenen Seiten, Einblicke in Team und Arbeit und eine Bewerbung, die am Smartphone in wenigen Schritten erledigt ist.",
+    links: [
+      { label: "Projekt Elektrotechnik Mager", href: `#${handwerkerReferenceId}` },
+    ],
+  },
   {
     question: "Was kostet eine Handwerker-Website?",
     answer:
@@ -297,6 +444,7 @@ export const handwerkerFaq: HandwerkerFaqItem[] = [
       "Für kleine und mittlere Handwerksbetriebe, zum Beispiel aus Elektro, SHK, Garten- und Ausbaugewerken. Wichtig ist, dass du deine Leistungen, dein Einsatzgebiet und echte Projekte zeigen möchtest.",
     links: [
       { label: "Projekt Elektrotechnik Mager", href: `#${handwerkerReferenceId}` },
+      { label: "Alle Projekte", href: "/portfolio" },
     ],
   },
 ];

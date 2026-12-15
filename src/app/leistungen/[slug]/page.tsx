@@ -19,6 +19,7 @@ const dedicatedSlugs = new Set([
   "website-relaunch",
   "website-optimierung",
   "homepage-handwerker",
+  "immobilienmakler-webdesign",
 ]);
 
 export function generateStaticParams() {

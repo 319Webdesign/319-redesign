@@ -29,7 +29,8 @@ export type ServiceSlug =
   | "website-optimierung"
   | "homepage-handwerker"
   | "website-wartung"
-  | "google-unternehmensprofil";
+  | "google-unternehmensprofil"
+  | "immobilienmakler-webdesign";
 
 export type ServiceLanding = {
   slug: ServiceSlug;
@@ -71,7 +72,20 @@ export type ServiceLanding = {
   };
   relatedProjectHrefs: string[];
   processNote?: string;
-  faq: { question: string; answer: string }[];
+  /** Ersetzt den allgemeinen Projektablauf durch seitenspezifische Schritte. */
+  process?: {
+    eyebrow?: string;
+    title: string;
+    lead: string;
+    steps: { title: string; description: string }[];
+  };
+  /** Blendet den Projektablauf aus, wenn die Seite einen eigenen Zeitplan zeigt. */
+  hideProcess?: boolean;
+  faq: {
+    question: string;
+    answer: string;
+    links?: { label: string; href: string }[];
+  }[];
   /** Thematisch passende Folgeseiten, je Landingpage unterschiedlich. */
   related?: {
     eyebrow: string;
@@ -82,6 +96,7 @@ export type ServiceLanding = {
   cta: {
     title: string;
     lead: string;
+    primaryLabel?: string;
   };
 };
 
@@ -648,21 +663,68 @@ export const serviceLandings: ServiceLanding[] = [
       ],
     },
     relatedProjectHrefs: ["/portfolio/he-immologis"],
+    hideProcess: true,
     faq: [
       {
-        question: "Wie schnell sehe ich SEO-Ergebnisse?",
+        question: "Wie lange dauert SEO in Darmstadt?",
         answer:
-          "Erste Impulse oft innerhalb Wochen, stabile Rankings brauchen meist Monate. Wir priorisieren Quick Wins und Fundament parallel.",
+          "Erste Veränderungen zeigen sich oft nach einigen Wochen, belastbare Entwicklungen meist erst nach mehreren Monaten. Der Standort ändert daran wenig, entscheidend sind Ausgangslage, Wettbewerb in deiner Branche und Umfang der Maßnahmen. Google empfiehlt selbst, nach Änderungen einige Wochen abzuwarten, bevor man ihre Wirkung beurteilt.",
+        links: [
+          { label: "Ratgeber: Wie lange dauert SEO?", href: "/ratgeber/wie-lange-dauert-seo" },
+        ],
       },
       {
-        question: "Macht SEO ohne neue Website Sinn?",
+        question: "Was kostet SEO in Darmstadt?",
         answer:
-          "Manchmal ja. Oft lohnt sich aber eine strukturelle Verbesserung der Seite — sonst bleibt Optimierung Kosmetik.",
+          "Das hängt vom Umfang ab. Nach einer ersten Analyse bekommst du ein Angebot mit klar beschriebenen Maßnahmen, entweder als einmalige Optimierung oder als laufende Betreuung. Preise für feste Rankings gibt es nicht, weil sich Rankings nicht kaufen lassen.",
+      },
+      {
+        question: "Woran erkenne ich eine seriöse SEO-Agentur?",
+        answer:
+          "Daran, dass sie erklärt, was sie tut, realistische Zeiträume nennt und keine Platzierungen garantiert. Gute Anbieter zeigen nachvollziehbare Referenzen, messen Erfolg an Klicks und Anfragen statt nur an Rankings und lassen dich jederzeit Zugriff auf deine eigenen Daten behalten.",
+      },
+      {
+        question: "Kann eine SEO-Agentur Platz 1 bei Google garantieren?",
+        answer:
+          "Nein. Google entscheidet selbst über die Reihenfolge der Suchergebnisse. Google rät ausdrücklich zur Vorsicht bei Anbietern, die eine Platzierung auf Position 1 garantieren.",
+      },
+      {
+        question: "Welche Maßnahmen gehören zu einer SEO-Betreuung?",
+        answer:
+          "Typisch sind eine Analyse der Ausgangslage, die Planung von Themen und Suchbegriffen, die Überarbeitung von Seitentiteln, Texten und Struktur, technische Korrekturen, interne Verlinkung, das Google Unternehmensprofil und eine regelmäßige Auswertung. Welche Bausteine sinnvoll sind, hängt von deiner Website ab.",
+        links: [
+          { label: "Google Unternehmensprofil", href: "/leistungen/google-unternehmensprofil" },
+        ],
+      },
+      {
+        question: "Wie wird SEO-Erfolg gemessen?",
+        answer:
+          "Mit den Daten der Google Search Console und deinen eigenen Anfragen. Impressionen, Klicks, Klickrate und durchschnittliche Position zeigen die Sichtbarkeit. Ob SEO sich lohnt, zeigt sich aber erst daran, ob über die Leistungsseiten mehr passende Anfragen kommen.",
+      },
+      {
+        question: "Brauche ich SEO, wenn ich Google Ads nutze?",
+        answer:
+          "Beides ergänzt sich. Anzeigen bringen sofort Sichtbarkeit, aber nur, solange du dafür bezahlst. Organische Rankings brauchen länger, wirken dafür ohne Kosten pro Klick. Viele Unternehmen nutzen Anzeigen für den Start und bauen parallel die organische Sichtbarkeit auf.",
+      },
+      {
+        question: "Funktioniert SEO auch für kleine Unternehmen?",
+        answer:
+          "Ja, gerade bei regionalen Suchanfragen. Wer in Darmstadt oder im Umland nach einem Betrieb sucht, sieht meist nur wenige lokale Anbieter. Mit gut strukturierten Leistungsseiten und einem gepflegten Unternehmensprofil können auch kleine Betriebe dort sichtbar werden.",
+        links: [{ label: "Lokale SEO", href: "/lokale-seo" }],
+      },
+      {
+        question: "Muss meine Website für SEO neu erstellt werden?",
+        answer:
+          "Nicht unbedingt. Ist die technische Basis solide, reicht oft eine gezielte Überarbeitung von Struktur und Inhalten. Ein Relaunch lohnt sich erst, wenn System, Ladezeit oder Aufbau die Optimierung dauerhaft ausbremsen.",
+        links: [
+          { label: "Website-Optimierung", href: "/website-optimierung" },
+          { label: "Website-Relaunch", href: "/website-relaunch" },
+        ],
       },
       {
         question: "Arbeitest du mit Black-Hat-Methoden?",
         answer:
-          "Nein. Saubere, nachhaltige Maßnahmen — riskante Tricks kommen nicht infrage.",
+          "Nein. Gekaufte Links, versteckte Texte oder automatisch erzeugte Massenseiten verstoßen gegen die Richtlinien von Google und können Sichtbarkeit kosten. Ich arbeite ausschließlich mit nachvollziehbaren Maßnahmen.",
       },
     ],
     related: {
@@ -670,6 +732,11 @@ export const serviceLandings: ServiceLanding[] = [
       title: "Mehr Möglichkeiten für deinen Online-Auftritt",
       lead: "SEO Darmstadt greift dort, wo Profil, Website und konkrete Seiten zusammenpassen.",
       items: [
+        {
+          label: "Wie lange dauert SEO? Der ausführliche Ratgeber",
+          text: "Crawling, Indexierung, Rankings und Anfragen: was wann realistisch ist.",
+          href: "/ratgeber/wie-lange-dauert-seo",
+        },
         {
           label: "Google Unternehmensprofil",
           text: "Profil, Kategorien, Fotos und Bewertungen so aufstellen, dass sie zur Website passen.",
@@ -681,9 +748,9 @@ export const serviceLandings: ServiceLanding[] = [
           href: "/website-optimierung",
         },
         {
-          label: "Webdesign für Unternehmen",
-          text: "Der Neuaufbau, wenn Struktur und Technik eine Optimierung nicht mehr tragen.",
-          href: "/webdesign",
+          label: "Website-Relaunch mit SEO-Migration",
+          text: "Wenn die Technik eine Optimierung nicht mehr trägt und die Seite neu entstehen soll.",
+          href: "/website-relaunch",
         },
       ],
     },
@@ -696,9 +763,9 @@ export const serviceLandings: ServiceLanding[] = [
     slug: "website-relaunch",
     title: "Website Relaunch",
     path: "/website-relaunch",
-    metaTitle: "Website Relaunch · Von veraltet zu anfrageorientiert",
+    metaTitle: "Website-Relaunch mit SEO-Migration",
     metaDescription:
-      "Website Relaunch für Handwerk und regionale Unternehmen: neues Design, moderne Technik, bessere Conversion und SEO — persönlich betreut.",
+      "Website-Relaunch im Raum Darmstadt: neues Design, moderne Technik und eine geplante SEO-Migration mit Weiterleitungen. Persönlich betreut aus Trebur.",
     hero: {
       eyebrow: "Website Relaunch",
       headline: "Deine alte Website verdient einen echten Neustart",
@@ -755,8 +822,8 @@ export const serviceLandings: ServiceLanding[] = [
           text: "Zeitgemäßes Design mit Weißraum und Klarheit — kein Agentur-Klischee 2018.",
         },
         {
-          title: "SEO-sichere Migration",
-          text: "URLs, Redirects und Struktur mitgedacht, damit Rankings nicht unnötig sterben.",
+          title: "SEO-bewusste Migration",
+          text: "URLs, Weiterleitungen und Struktur werden vorab geplant, damit bestehende Sichtbarkeit nicht unnötig verloren geht.",
         },
         {
           title: "Mehr Anfragen im Fokus",
@@ -769,48 +836,143 @@ export const serviceLandings: ServiceLanding[] = [
       ],
     },
     relatedProjectHrefs: ["/portfolio/elektrotechnik-betrieb"],
+    process: {
+      eyebrow: "Der Relaunch-Prozess",
+      title: "Von deiner bestehenden Website zum modernen Unternehmensauftritt.",
+      lead: "Sieben Phasen, in denen du jeweils weißt, was passiert und was du freigibst. Deine bisherige Website bleibt online, bis die neue fertig geprüft ist.",
+      steps: [
+        {
+          title: "Bestandsaufnahme",
+          description:
+            "Ich sehe mir deine Website, ihre Inhalte und – mit deinem Zugang – die Daten der Google Search Console an. Danach weißt du, welche Seiten heute gefunden werden und welche nicht.",
+        },
+        {
+          title: "Strategie und Konzeption",
+          description:
+            "Seitenstruktur, Inhalte und Kontaktwege werden neu geplant, einschließlich der Zuordnung alter zu neuen URLs. Du siehst die Struktur, bevor gestaltet wird.",
+        },
+        {
+          title: "Design und Nutzerführung",
+          description:
+            "Ein individueller Entwurf für Smartphone und Desktop. Du gibst ihn frei, bevor die Entwicklung beginnt.",
+        },
+        {
+          title: "Technische Entwicklung",
+          description:
+            "Die neue Website entsteht in einer separaten Testumgebung. Besucher und Google sehen in dieser Zeit weiter deine bisherige Seite.",
+        },
+        {
+          title: "SEO-Migration",
+          description:
+            "Weiterleitungen, Seitentitel, Beschreibungen, Canonical-Tags und Sitemap werden vorbereitet und vor dem Livegang geprüft.",
+        },
+        {
+          title: "Qualitätskontrolle und Veröffentlichung",
+          description:
+            "Formulare, Anruflinks, Weiterleitungen und Darstellung werden getestet. Erst dann wird die neue Website freigeschaltet.",
+        },
+        {
+          title: "Monitoring und Betreuung",
+          description:
+            "In den Wochen nach dem Livegang behalte ich Fehlerseiten, Indexierung und Search Console im Blick. Danach ist eine laufende Betreuung optional möglich.",
+        },
+      ],
+    },
     faq: [
+      {
+        question: "Welche Agentur eignet sich für einen Website-Relaunch in Darmstadt?",
+        answer:
+          "Eine, die Design, Technik und SEO-Migration gemeinsam plant und dir einen festen Ansprechpartner gibt. Frag vor der Beauftragung nach Referenzen, nach dem Umgang mit bestehenden URLs und Weiterleitungen und danach, was nach dem Livegang passiert. 319Webdesign sitzt in Trebur, betreut Unternehmen im Raum Darmstadt persönlich und zeigt umgesetzte Relaunches im Portfolio.",
+        links: [
+          { label: "Projekte ansehen", href: "/portfolio" },
+          { label: "Webdesign in Darmstadt", href: "/webdesign/darmstadt" },
+        ],
+      },
+      {
+        question: "Wie lässt sich ein Website-Relaunch möglichst SEO-sicher durchführen?",
+        answer:
+          "Mit einer Bestandsaufnahme vor dem Umbau und einer vollständigen Weiterleitungsplanung. Dazu gehören die Auswertung der Search Console, eine Liste aller wichtigen URLs, 301-Weiterleitungen für geänderte Adressen, übernommene Seitentitel und Inhalte sowie eine Kontrolle in den Wochen nach dem Livegang.",
+        links: [
+          {
+            label: "Checkliste für einen SEO-bewussten Relaunch",
+            href: "/ratgeber/website-relaunch-ohne-seo-verluste",
+          },
+        ],
+      },
+      {
+        question: "Bleiben meine bisherigen Google-Rankings nach einem Relaunch erhalten?",
+        answer:
+          "Garantieren lässt sich das nicht, aber das Risiko lässt sich deutlich senken. Google weist selbst darauf hin, dass Rankings nach größeren Umbauten vorübergehend schwanken können, während die Seiten neu erfasst werden. Mit sauberen Weiterleitungen und erhaltenen Inhalten pendelt sich die Sichtbarkeit in der Regel wieder ein.",
+      },
+      {
+        question: "Was passiert mit meinen bisherigen URLs?",
+        answer:
+          "Wichtige URLs bleiben nach Möglichkeit unverändert. Adressen, die sich ändern, bekommen eine dauerhafte 301-Weiterleitung auf die inhaltlich passende neue Seite. Die Domain behalten wir in der Regel bei.",
+      },
+      {
+        question: "Wie lange dauert ein Website-Relaunch?",
+        answer:
+          "Meist einige Wochen bis etwa zwei Monate. Entscheidend sind die Zahl der Seiten, vorhandene Texte und Bilder, der Aufwand für die Weiterleitungen und wie schnell Freigaben kommen.",
+      },
+      {
+        question: "Was kostet der Relaunch einer Firmenwebsite?",
+        answer:
+          "Einen Pauschalpreis gibt es nicht. Nach dem Erstgespräch bekommst du ein transparentes Angebot für den vereinbarten Umfang. Der Preis hängt vor allem von Seitenzahl, Funktionen, Inhalten und dem Migrationsaufwand ab.",
+      },
+      {
+        question: "Wann lohnt sich ein Website-Relaunch?",
+        answer:
+          "Wenn Technik, Struktur oder Auftritt nicht mehr zu deinem Unternehmen passen und kleine Korrekturen das nicht lösen. Typische Anlässe sind ein veraltetes System, eine schlechte Darstellung auf dem Smartphone oder Leistungen, die auf der Website kaum zu finden sind. Muss nur eine Stelle besser werden, reicht oft eine gezielte Überarbeitung.",
+        links: [
+          {
+            label: "Bestehende Website gezielt verbessern",
+            href: "/website-optimierung",
+          },
+        ],
+      },
+      {
+        question: "Kann meine bestehende Website während der Entwicklung online bleiben?",
+        answer:
+          "Ja. Die neue Website entsteht separat und ersetzt die alte erst am Tag der Veröffentlichung. Bis dahin bleibt deine bisherige Seite für Besucher und Google unverändert erreichbar.",
+      },
+      {
+        question: "Was passiert nach der Veröffentlichung meiner neuen Website?",
+        answer:
+          "Ich prüfe in den ersten Wochen Weiterleitungen, Fehlerseiten und die Berichte der Search Console. Wenn du möchtest, übernehme ich danach Updates, Backups und kleine Änderungen über das optionale Wartungspaket.",
+        links: [{ label: "Website-Betreuung", href: "/betreuung" }],
+      },
       {
         question: "Was ist der Unterschied zwischen Redesign und Relaunch?",
         answer:
-          "Ein Redesign ändert vor allem die Optik. Ein Relaunch überarbeitet auch Struktur, Technik und Conversion — oft inkl. Plattformwechsel.",
-      },
-      {
-        question: "Muss die Domain gleich bleiben?",
-        answer:
-          "In der Regel ja. Domain und wichtige URLs behalten wir möglichst — inklusive Redirects bei Änderungen.",
-      },
-      {
-        question:         "Wie lange dauert ein Relaunch?",
-        answer:
-          "Abhängig vom Umfang meist einige Wochen bis ca. zwei Monate.",
+          "Ein Redesign ändert vor allem die Optik. Ein Relaunch überarbeitet zusätzlich Struktur, Technik und Kontaktwege, oft einschließlich eines Systemwechsels.",
       },
     ],
     related: {
-      eyebrow: "Einordnung",
+      eyebrow: "Weiterlesen",
       title: "Passende Leistungen für dein Unternehmen",
-      lead: "Ein Relaunch hängt davon ab, ob die Seite neu entstehen soll, nur eine Stelle besser werden muss oder regionale Sichtbarkeit dazugehört.",
+      lead: "Vom ausführlichen Ratgeber bis zur Sichtbarkeit nach dem Relaunch.",
       items: [
         {
-          label: "Webdesign für Unternehmen",
-          text: "Der allgemeine Ablauf, wenn Konzept, Design und Technik neu zusammenkommen.",
-          href: "/webdesign",
-        },
-        {
-          label: "Professionelles Webdesign in Darmstadt",
-          text: "Für Unternehmen, deren Kunden in Darmstadt nach der Leistung suchen.",
-          href: "/webdesign/darmstadt",
+          label: "Checkliste für einen SEO-bewussten Website-Relaunch",
+          text: "Der ausführliche Ratgeber mit allen Schritten vor, während und nach dem Livegang.",
+          href: "/ratgeber/website-relaunch-ohne-seo-verluste",
         },
         {
           label: "Lokale Sichtbarkeit bei Google",
           text: "Wenn der neue Auftritt auch bei regionalen Suchanfragen verständlich sein soll.",
           href: "/lokale-seo",
         },
+        {
+          label: "Websites für Handwerksbetriebe",
+          text: "Wie ich neue und bestehende Handwerker-Websites angehe.",
+          href: "/webdesign-handwerker",
+        },
       ],
     },
     cta: {
-      title: "Zeit für den Neustart?",
-      lead: "Wir schauen uns deine aktuelle Seite an und skizzieren den sinnvollsten Relaunch-Weg.",
+      title: "Deine Website ist nicht mehr auf dem aktuellen Stand?",
+      lead: "Schick mir den Link zu deiner aktuellen Seite. Im Erstgespräch schauen wir, welcher Relaunch-Weg sinnvoll ist und welche Seiten wir erhalten sollten.",
+      primaryLabel: "Website-Relaunch besprechen",
     },
   },
   {
@@ -1072,23 +1234,82 @@ export const serviceLandings: ServiceLanding[] = [
       ],
     },
     relatedProjectHrefs: ["/portfolio/he-immologis"],
-    processNote:
-      "Ablauf kompakt: Zugang klären → Ist-Analyse → Optimierung → Foto- und Bewertungsplan.",
+    process: {
+      title: "In vier Schritten zum vollständigen Profil.",
+      lead: "Das Grundsetup ist meist nach wenigen Tagen erledigt. Fotos, Beiträge und Bewertungen bleiben danach ein laufender Prozess.",
+      steps: [
+        {
+          title: "Zugang klären",
+          description:
+            "Wir prüfen, wer das Profil verwaltet, ob es Dubletten gibt und ob die Inhaberschaft bestätigt ist.",
+        },
+        {
+          title: "Ist-Analyse",
+          description:
+            "Kategorien, Daten, Fotos und Bewertungen werden mit deiner Website und deinen Wettbewerbern verglichen.",
+        },
+        {
+          title: "Optimierung",
+          description:
+            "Alle Angaben werden vollständig, korrekt und passend zur Website ausgefüllt.",
+        },
+        {
+          title: "Foto- und Bewertungsplan",
+          description:
+            "Du bekommst einen einfachen Ablauf, wie neue Fotos und Bewertungen regelmäßig dazukommen.",
+        },
+      ],
+    },
     faq: [
       {
-        question: "Brauch ich dafür eine neue Website?",
+        question: "Was bringt ein optimiertes Google Unternehmensprofil?",
         answer:
-          "Nicht zwingend. Ein starkes Profil hilft sofort — kombiniert mit einer guten Website wirkt es deutlich stärker.",
+          "Es zeigt dein Unternehmen in Google Maps und der lokalen Suche vollständig und vertrauenswürdig. Interessenten sehen auf einen Blick Leistungen, Öffnungszeiten, Fotos und Bewertungen und können direkt anrufen oder die Website öffnen. Google nennt vollständige und korrekte Angaben ausdrücklich als Faktor für die lokale Sichtbarkeit.",
+      },
+      {
+        question: "Wie verbessere ich meine Sichtbarkeit bei Google Maps?",
+        answer:
+          "Indem du die drei Faktoren stärkst, die Google für lokale Ergebnisse nennt: Relevanz, Entfernung und Bekanntheit. Praktisch heißt das: passende Kategorien, vollständige Daten, regelmäßige Fotos, Antworten auf Rezensionen und eine Website, die dieselben Leistungen und Kontaktdaten zeigt.",
+        links: [{ label: "Lokale SEO", href: "/lokale-seo" }],
+      },
+      {
+        question: "Welche Kategorien sollte ich auswählen?",
+        answer:
+          "Eine Hauptkategorie, die dein Kerngeschäft möglichst genau beschreibt, und wenige Zusatzkategorien für weitere echte Leistungen. Zu viele oder unpassende Kategorien verwässern das Profil.",
+      },
+      {
+        question: "Wie wichtig sind Bewertungen?",
+        answer:
+          "Sehr wichtig für das Vertrauen von Interessenten und laut Google ein Teil der Bekanntheit eines Unternehmens. Entscheidend sind echte Bewertungen und sachliche Antworten darauf, auch auf kritische. Gekaufte oder selbst geschriebene Bewertungen verstoßen gegen die Richtlinien.",
+      },
+      {
+        question: "Brauche ich dafür eine neue Website?",
+        answer:
+          "Nicht zwingend. Ein gepflegtes Profil hilft schon allein. Zusammen mit einer Website, die Leistungen und Einsatzgebiet klar zeigt, wirkt es deutlich stärker.",
+        links: [
+          { label: "Website-Optimierung", href: "/website-optimierung" },
+        ],
       },
       {
         question: "Kannst du bestehende Einträge übernehmen?",
         answer:
-          "Ja. Wir prüfen Ownership, Dubletten und Datenqualität und räumen auf.",
+          "Ja. Wir prüfen Inhaberschaft, Dubletten und Datenqualität und räumen auf.",
       },
       {
         question: "Wie lange dauert die Optimierung?",
         answer:
-          "Das Grundsetup oft innerhalb weniger Tage. Fotos und Bewertungen sind ein laufender Prozess.",
+          "Das Grundsetup ist meist innerhalb weniger Tage erledigt. Fotos, Beiträge und Bewertungen sind danach ein laufender Prozess.",
+      },
+      {
+        question: "Kannst du ein besseres Ranking in Google Maps garantieren?",
+        answer:
+          "Nein. Google stellt klar, dass sich ein besseres lokales Ranking weder anfordern noch kaufen lässt. Ein vollständiges, gepflegtes Profil verbessert aber die Voraussetzungen.",
+      },
+      {
+        question: "Betreust du auch Unternehmen außerhalb von Darmstadt?",
+        answer:
+          "Ja. Die Optimierung läuft größtenteils online. Ich betreue Unternehmen in Darmstadt, im Kreis Groß-Gerau und im Rhein-Main-Gebiet von Trebur aus.",
+        links: [{ label: "SEO Darmstadt", href: "/seo-darmstadt" }],
       },
     ],
     related: {
@@ -1106,11 +1327,176 @@ export const serviceLandings: ServiceLanding[] = [
           text: "Wenn Anrufe, Einsatzgebiet und Projektfotos im Mittelpunkt stehen.",
           href: "/webdesign-handwerker",
         },
+        {
+          label: "Bestehende Website verbessern",
+          text: "Wenn das Profil Besucher auf eine Website schickt, die nicht überzeugt.",
+          href: "/website-optimierung",
+        },
       ],
     },
     cta: {
       title: "Google-Profil auf ein neues Level?",
       lead: "Kurz checken, was fehlt — und gezielt nachziehen.",
+    },
+  },
+  {
+    slug: "immobilienmakler-webdesign",
+    title: "Webdesign für Immobilienmakler",
+    path: "/immobilienmakler-webdesign",
+    metaTitle: "Webdesign für Immobilienmakler",
+    metaDescription:
+      "Websites für Immobilienmakler: Objekte direkt aus der Maklersoftware, eigene Seiten für Eigentümer, mobil und regional auffindbar. Mit onOffice-Referenz.",
+    hero: {
+      eyebrow: "Webdesign für Immobilienmakler",
+      headline: "Eine Makler-Website, die Objekte zeigt und Eigentümer überzeugt.",
+      lead: "Für Maklerbüros, die Immobilien ohne doppelte Pflege präsentieren und gleichzeitig neue Verkaufsaufträge über die Website gewinnen wollen.",
+      primaryCta: "Kostenloses Erstgespräch",
+      secondaryCta: "Referenz ansehen",
+      secondaryHref: "#referenz-immobilien",
+    },
+    problem: {
+      eyebrow: "Das Problem",
+      title: "Viele Makler-Websites zeigen Objekte, aber gewinnen keine Aufträge",
+      lead: "Die Objektliste ist da. Was fehlt, ist der Grund, warum ein Eigentümer genau dich beauftragen sollte.",
+      items: [
+        {
+          title: "Doppelte Pflege",
+          text: "Objekte werden in der Maklersoftware und auf der Website getrennt gepflegt und sind schnell nicht mehr aktuell.",
+        },
+        {
+          title: "Nur Käufer im Blick",
+          text: "Für Eigentümer, die verkaufen wollen, gibt es keine eigene Seite und keinen klaren nächsten Schritt.",
+        },
+        {
+          title: "Schwach auf dem Smartphone",
+          text: "Exposés und Bilder lassen sich mobil kaum bedienen, obwohl dort die meisten Interessenten suchen.",
+        },
+      ],
+    },
+    solution: {
+      eyebrow: "Die Lösung",
+      title: "Eine Website für Kaufinteressenten und Eigentümer",
+      lead: "Objekte kommen automatisch aus deinem System, die Inhalte sprechen gezielt die Menschen an, die verkaufen wollen.",
+      paragraphs: [
+        "Struktur, Texte und Kontaktwege werden für zwei Zielgruppen geplant: Interessenten, die ein Objekt suchen, und Eigentümer, die einen Makler suchen.",
+        "Wo die Maklersoftware eine passende Schnittstelle bietet, erscheinen Objekte ohne zweite Pflege auf der Website. Bei onOffice habe ich das bereits umgesetzt.",
+      ],
+      note: {
+        text: "Du hast schon eine Makler-Website, die aber nicht mehr passt?",
+        linkLabel: "Website-Relaunch mit SEO-Migration",
+        href: "/website-relaunch",
+      },
+      alternative: {
+        text: "Soll nur eine Stelle besser werden, etwa die Eigentümerseite oder das Kontaktformular?",
+        linkLabel: "Bestehende Website gezielt verbessern",
+        href: "/website-optimierung",
+      },
+    },
+    benefits: {
+      eyebrow: "Vorteile",
+      title: "Was eine gute Makler-Website leistet",
+      lead: "Weniger Pflegeaufwand, mehr Vertrauen bei Eigentümern.",
+      items: [
+        {
+          title: "Objekte immer aktuell",
+          text: "Mit Anbindung an die Maklersoftware erscheinen neue und geänderte Objekte automatisch.",
+        },
+        {
+          title: "Eigentümer gezielt ansprechen",
+          text: "Eigene Seiten für Verkauf, Bewertung und Ablauf statt nur einer Objektliste.",
+        },
+        {
+          title: "Regional auffindbar",
+          text: "Struktur und Inhalte, die zu Suchen nach Makler und Ort passen.",
+        },
+        {
+          title: "Persönlich betreut",
+          text: "Ein Ansprechpartner von der Planung bis zur Anbindung.",
+        },
+      ],
+    },
+    relatedProjectHrefs: [],
+    faq: [
+      {
+        question: "Was braucht eine gute Website für Immobilienmakler?",
+        answer:
+          "Eine aktuelle Objektübersicht mit klaren Detailseiten, eigene Seiten für Eigentümer und Verkäufer, eine Vorstellung von Büro und Team, einfache Kontaktwege und eine gute Darstellung auf dem Smartphone. Dazu kommen regionale Inhalte, damit das Büro bei Suchen nach Makler und Ort gefunden wird.",
+      },
+      {
+        question: "Können Immobilien automatisch aus meiner Maklersoftware übernommen werden?",
+        answer:
+          "Oft ja. Das hängt davon ab, welche Schnittstelle deine Software anbietet. Für onOffice habe ich eine solche Anbindung bereits umgesetzt, andere Systeme prüfe ich vor dem Angebot technisch.",
+      },
+      {
+        question: "Ist eine Anbindung an onOffice möglich?",
+        answer:
+          "Ja. Bei der Website von HE Immologis werden Immobilien zentral in onOffice gepflegt und automatisch auf der Website dargestellt, ohne doppelte Eingabe.",
+        links: [
+          { label: "Projekt HE Immologis", href: "/portfolio/he-immologis" },
+        ],
+      },
+      {
+        question: "Wie gewinne ich über meine Website Eigentümer?",
+        answer:
+          "Mit Inhalten, die Eigentümern die Entscheidung erleichtern: eine eigene Seite für den Immobilienverkauf, ein nachvollziehbarer Ablauf, eine einfache Anfrage zur Wertermittlung, verkaufte Referenzobjekte und eine persönliche Vorstellung des Büros.",
+      },
+      {
+        question: "Brauche ich ein Formular für Immobilienbewertungen?",
+        answer:
+          "Ein einfaches Anfrageformular für eine Wertermittlung ist sinnvoll, weil es Eigentümern einen klaren ersten Schritt gibt. Ein automatischer Online-Rechner ist optional und wird je nach Anbieter technisch und datenschutzrechtlich geprüft.",
+      },
+      {
+        question: "Wie wichtig ist lokale SEO für Immobilienmakler?",
+        answer:
+          "Sehr wichtig. Eigentümer suchen meist nach einem Makler in ihrer Stadt oder ihrem Stadtteil. Seiten mit klarem Ortsbezug und ein gepflegtes Google Unternehmensprofil entscheiden mit, ob dein Büro dabei auftaucht.",
+        links: [
+          { label: "Lokale SEO", href: "/lokale-seo" },
+          {
+            label: "Google Unternehmensprofil",
+            href: "/leistungen/google-unternehmensprofil",
+          },
+        ],
+      },
+      {
+        question: "Kann meine bestehende Maklerwebsite modernisiert werden?",
+        answer:
+          "Ja. Je nach Zustand reicht eine gezielte Überarbeitung, oder ein Relaunch ist sinnvoller. Bei einem Relaunch werden bestehende URLs mit Weiterleitungen übernommen, damit vorhandene Sichtbarkeit möglichst erhalten bleibt.",
+        links: [
+          { label: "Website-Relaunch", href: "/website-relaunch" },
+          { label: "Website-Optimierung", href: "/website-optimierung" },
+        ],
+      },
+    ],
+    related: {
+      eyebrow: "Passende Leistungen",
+      title: "Mehr für deinen Maklerauftritt",
+      lead: "Von der neuen Website bis zur regionalen Sichtbarkeit.",
+      items: [
+        {
+          label: "Webdesign für Unternehmen",
+          text: "Der allgemeine Ablauf von Konzept, Design und Technik.",
+          href: "/webdesign",
+        },
+        {
+          label: "Website-Relaunch",
+          text: "Wenn eine bestehende Makler-Website neu aufgebaut werden soll.",
+          href: "/website-relaunch",
+        },
+        {
+          label: "Lokale SEO",
+          text: "Damit Eigentümer dein Büro bei Suchen nach Makler und Ort finden.",
+          href: "/lokale-seo",
+        },
+        {
+          label: "Website-Optimierung",
+          text: "Wenn nur einzelne Seiten oder Kontaktwege besser werden müssen.",
+          href: "/website-optimierung",
+        },
+      ],
+    },
+    cta: {
+      title: "Deine Makler-Website soll mehr leisten?",
+      lead: "Erzähl mir, mit welcher Maklersoftware du arbeitest und was die Website können soll. Ich prüfe, was technisch möglich ist.",
     },
   },
 ];

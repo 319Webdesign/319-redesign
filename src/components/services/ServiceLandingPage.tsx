@@ -21,11 +21,13 @@ import {
   type ServiceLanding,
 } from "@/data/services";
 import { siteConfig } from "@/data/site";
+import { serviceSections } from "@/components/services/sections";
 import Link from "next/link";
 
 export function ServiceLandingPage({ service }: { service: ServiceLanding }) {
   const related = getRelatedProjects(service.relatedProjectHrefs);
   const hideHeroMedia = service.hero.hideMedia === true;
+  const ExtraSections = serviceSections[service.slug];
 
   return (
     <SiteShell>
@@ -228,6 +230,8 @@ export function ServiceLandingPage({ service }: { service: ServiceLanding }) {
           </div>
         </section>
 
+        {ExtraSections ? <ExtraSections /> : null}
+
         {/* Referenzen */}
         {related.length > 0 ? (
           <section className="border-b border-border bg-bg">
@@ -269,7 +273,15 @@ export function ServiceLandingPage({ service }: { service: ServiceLanding }) {
         ) : null}
 
         {/* Projektablauf */}
-        {hideHeroMedia ? (
+        {service.hideProcess ? null : service.process ? (
+          <ProcessSection
+            eyebrow={service.process.eyebrow ?? "Ablauf"}
+            title={service.process.title}
+            lead={service.process.lead}
+            steps={service.process.steps}
+            showCta={false}
+          />
+        ) : hideHeroMedia ? (
           <ProcessSection
             lead={
               service.processNote ??
@@ -328,7 +340,7 @@ export function ServiceLandingPage({ service }: { service: ServiceLanding }) {
         <CtaBlock
           title={service.cta.title}
           lead={service.cta.lead}
-          primaryLabel={service.hero.primaryCta}
+          primaryLabel={service.cta.primaryLabel ?? service.hero.primaryCta}
           whatsappHref={siteConfig.whatsappHref}
           phoneHref={siteConfig.phoneHref}
           phoneLabel={siteConfig.phone}

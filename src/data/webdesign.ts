@@ -263,6 +263,7 @@ export const webdesignAudience = {
     "Lokale Unternehmen",
     "KMU",
   ],
+  note: "Für zwei Branchen gibt es eigene Seiten mit Beispielen und Funktionen: [Webdesign für Handwerker](/webdesign-handwerker) und [Webdesign für Immobilienmakler](/immobilienmakler-webdesign).",
 } as const;
 
 export const webdesignRegion = {

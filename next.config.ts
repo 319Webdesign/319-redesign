@@ -20,7 +20,7 @@ const permanentRedirects: { source: string; destination: string }[] = [
   { source: "/unser-angebot", destination: "/leistungen" },
   { source: "/angebot", destination: "/leistungen" },
   { source: "/preise", destination: "/leistungen" },
-  { source: "/immobilienmakler-webdesign", destination: "/webdesign" },
+  { source: "/blog", destination: "/ratgeber" },
   { source: "/webdesign/pfungstadt", destination: "/webdesign" },
   { source: "/webdesign/griesheim", destination: "/webdesign" },
   { source: "/webdesign/weiterstadt", destination: "/webdesign" },

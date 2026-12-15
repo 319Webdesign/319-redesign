@@ -5,14 +5,19 @@ import {
   Button,
   CtaBlock,
   FaqAccordion,
+  RelatedLinks,
   Reveal,
   SectionHeader,
 } from "@/components/ui";
 import {
   handwerkerBridge,
+  handwerkerCareer,
   handwerkerCosts,
   handwerkerCostsId,
   handwerkerCta,
+  handwerkerDay,
+  handwerkerRelated,
+  handwerkerTasks,
   handwerkerFaq,
   handwerkerFaqTitle,
   handwerkerHero,
@@ -171,6 +176,48 @@ export function HandwerkerPage() {
           </div>
         </section>
 
+        {/* Aufgaben der Website */}
+        <section className="border-b border-border bg-bg">
+          <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
+            <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-5">
+                <div className="lg:sticky lg:top-28">
+                  <Reveal variant="slide">
+                    <SectionHeader
+                      title={handwerkerTasks.title}
+                      lead={handwerkerTasks.lead}
+                    />
+                  </Reveal>
+                </div>
+              </div>
+              <ol className="lg:col-span-7">
+                {handwerkerTasks.items.map((task, index) => (
+                  <li
+                    key={task.title}
+                    className="border-b border-border py-6 first:pt-0 last:border-b-0"
+                  >
+                    <Reveal variant="slide" delay={index * 0.04}>
+                      <div className="flex gap-6">
+                        <span className="w-10 shrink-0 font-display text-3xl font-medium tabular-nums text-brand/25">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <div>
+                          <h3 className="font-display text-xl font-medium tracking-tight text-ink sm:text-2xl">
+                            {task.title}
+                          </h3>
+                          <p className="mt-2 text-base leading-relaxed text-ink-muted sm:text-lg">
+                            {task.text}
+                          </p>
+                        </div>
+                      </div>
+                    </Reveal>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
         {/* Hauptreferenz */}
         <section
           id={handwerkerReferenceId}
@@ -238,6 +285,41 @@ export function HandwerkerPage() {
               </div>
             </Reveal>
 
+            {mager ? (
+              <Reveal variant="fade" delay={0.08}>
+                <div className="mt-12 grid gap-8 rounded-lg border border-border bg-bg p-6 sm:p-8 md:grid-cols-2 md:gap-10">
+                  <div>
+                    <p className="text-sm font-medium uppercase tracking-[0.12em] text-brand">
+                      Umgesetzte Leistungen
+                    </p>
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {mager.services.map((service) => (
+                        <li
+                          key={service}
+                          className="rounded-full border border-border px-3 py-1 text-sm text-ink-muted"
+                        >
+                          {service}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium uppercase tracking-[0.12em] text-brand">
+                      Funktionen der Website
+                    </p>
+                    <ul className="mt-4 space-y-2 text-base leading-relaxed text-ink-muted">
+                      {mager.features.map((feature) => (
+                        <li key={feature.title}>
+                          <span className="font-medium text-ink">{feature.title}:</span>{" "}
+                          {feature.text}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </Reveal>
+            ) : null}
+
             {hofmann ? (
               <Reveal variant="slide" delay={0.06}>
                 <div className="mt-16 grid items-center gap-8 border-t border-border-strong pt-12 md:grid-cols-12 md:gap-10">
@@ -265,7 +347,32 @@ export function HandwerkerPage() {
                     <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
                       {handwerkerSecondReference.text}
                     </p>
-                    <p className="mt-4 text-base">
+                    <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+                      {[
+                        { label: "Branche", value: hofmann.industry },
+                        { label: "Region", value: hofmann.location },
+                        { label: "Projektart", value: hofmann.projectType },
+                        { label: "Projektlaufzeit", value: hofmann.duration },
+                      ].map((fact) => (
+                        <div key={fact.label}>
+                          <dt className="text-sm text-ink-subtle">{fact.label}</dt>
+                          <dd className="mt-0.5 text-base font-medium text-ink">
+                            {fact.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {hofmann.services.map((service) => (
+                        <li
+                          key={service}
+                          className="rounded-full border border-border px-3 py-1 text-sm text-ink-muted"
+                        >
+                          {service}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-5 text-base">
                       <Link href={hofmann.href} className={textLink}>
                         {handwerkerSecondReference.linkLabel}
                       </Link>
@@ -274,6 +381,85 @@ export function HandwerkerPage() {
                 </div>
               </Reveal>
             ) : null}
+          </div>
+        </section>
+
+        {/* Website im Alltag */}
+        <section className="border-b border-border bg-bg">
+          <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
+            <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-5">
+                <Reveal variant="slide">
+                  <SectionHeader
+                    eyebrow={handwerkerDay.eyebrow}
+                    title={handwerkerDay.title}
+                    lead={handwerkerDay.lead}
+                  />
+                </Reveal>
+              </div>
+              <div className="lg:col-span-7">
+                <ol className="relative space-y-8 border-l border-border pl-8">
+                  {handwerkerDay.moments.map((moment, index) => (
+                    <li key={moment.time} className="relative">
+                      <span
+                        className="absolute -left-[2.4375rem] top-1.5 size-3.5 rounded-full border-2 border-brand bg-bg"
+                        aria-hidden
+                      />
+                      <Reveal variant="slide" delay={index * 0.06}>
+                        <p className="font-display text-2xl font-medium tabular-nums tracking-tight text-ink">
+                          {moment.time}
+                        </p>
+                        <p className="mt-2 text-base leading-relaxed text-ink-muted sm:text-lg">
+                          {moment.text}
+                        </p>
+                      </Reveal>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-8 pl-8 text-sm text-ink-subtle">
+                  {handwerkerDay.note}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Mitarbeitergewinnung */}
+        <section className="border-b border-border bg-bg-soft">
+          <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
+            <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+              <div className="lg:col-span-7">
+                <Reveal variant="slide">
+                  <SectionHeader
+                    eyebrow={handwerkerCareer.eyebrow}
+                    title={handwerkerCareer.title}
+                  />
+                </Reveal>
+                <Reveal variant="slide" delay={0.05}>
+                  <p className="mt-6 text-base leading-relaxed text-ink-muted sm:text-lg">
+                    {handwerkerCareer.text}
+                  </p>
+                  <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
+                    {handwerkerCareer.referenceText}{" "}
+                    <Link href={mager?.href ?? "/portfolio"} className={textLink}>
+                      Zum Projekt
+                    </Link>
+                  </p>
+                </Reveal>
+              </div>
+              <Reveal variant="fade" delay={0.1} className="lg:col-span-5">
+                <ul className="divide-y divide-border rounded-lg border border-border bg-bg">
+                  {handwerkerCareer.points.map((point) => (
+                    <li
+                      key={point}
+                      className="px-6 py-4 text-base leading-relaxed text-ink"
+                    >
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </div>
           </div>
         </section>
 
@@ -342,6 +528,13 @@ export function HandwerkerPage() {
           lead={handwerkerProcess.lead}
           steps={handwerkerProcess.steps}
           showCta={false}
+        />
+
+        <RelatedLinks
+          eyebrow={handwerkerRelated.eyebrow}
+          title={handwerkerRelated.title}
+          lead={handwerkerRelated.lead}
+          items={handwerkerRelated.items}
         />
 
         {/* FAQ */}
