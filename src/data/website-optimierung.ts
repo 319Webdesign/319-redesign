@@ -191,6 +191,29 @@ export const websiteOptimierungFaq: WebsiteOptimierungFaqItem[] = [
   },
 ];
 
+export const websiteOptimierungRelated = {
+  eyebrow: "Einordnung",
+  title: "Mehr Möglichkeiten für Ihren Online-Auftritt",
+  lead: "Die gezielte Verbesserung bleibt die Leistung dieser Seite. Sichtbarkeit und ein Neuaufbau für Handwerk sind eigene Wege.",
+  items: [
+    {
+      label: "Lokale Suchmaschinenoptimierung",
+      text: "Wenn die bestehende Website bei regionalen Suchanfragen verständlicher werden soll.",
+      href: "/lokale-seo",
+    },
+    {
+      label: "SEO-Betreuung in Darmstadt",
+      text: "Für Betriebe, deren Kunden in Darmstadt nach der Leistung suchen.",
+      href: "/seo-darmstadt",
+    },
+    {
+      label: "Websites für Handwerksbetriebe",
+      text: "Wenn Leistungen, Einsatzgebiet und Anfragen neu aufgebaut werden sollen.",
+      href: "/webdesign-handwerker",
+    },
+  ],
+} as const;
+
 export const websiteOptimierungClosing = {
   title: "Was soll auf Ihrer Website einfacher werden?",
   lead: "Schicken Sie mir den Link zu Ihrer Website und schreiben Sie in ein bis zwei Sätzen, was Sie verbessern möchten.",

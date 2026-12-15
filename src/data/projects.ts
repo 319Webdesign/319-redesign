@@ -226,8 +226,8 @@ export const portfolioProjects: PortfolioProject[] = [
     featured: true,
     featuredOrder: 1,
     relatedServices: [
-      { label: "Website Relaunch", href: "/website-relaunch" },
-      { label: "Webdesign Darmstadt", href: "/webdesign/darmstadt" },
+      { label: "Website neu aufbauen", href: "/website-relaunch" },
+      { label: "Webdesign für Unternehmen", href: "/webdesign" },
     ],
     seo: {
       title: "HE Immologis · Immobilienwebsite mit onOffice",
@@ -346,8 +346,11 @@ export const portfolioProjects: PortfolioProject[] = [
     featured: true,
     featuredOrder: 2,
     relatedServices: [
-      { label: "Webdesign Darmstadt", href: "/webdesign/darmstadt" },
-      { label: "Website Relaunch", href: "/website-relaunch" },
+      {
+        label: "Webdesign für Darmstädter Unternehmen",
+        href: "/webdesign/darmstadt",
+      },
+      { label: "Website neu aufbauen", href: "/website-relaunch" },
     ],
     seo: {
       title: "Heinerfilm · Website für Videoproduktion",
@@ -475,11 +478,11 @@ export const portfolioProjects: PortfolioProject[] = [
     featuredOrder: 3,
     relatedServices: [
       {
-        label: "Webdesign für Handwerker",
+        label: "Websites für Handwerksbetriebe",
         href: "/webdesign-handwerker",
       },
-      { label: "Website Relaunch", href: "/website-relaunch" },
-      { label: "SEO Darmstadt", href: "/seo-darmstadt" },
+      { label: "Website neu aufbauen", href: "/website-relaunch" },
+      { label: "Lokale Suchmaschinenoptimierung", href: "/lokale-seo" },
     ],
     seo: {
       title: "Elektrotechnik Mager · Website-Relaunch",
@@ -598,7 +601,7 @@ export const portfolioProjects: PortfolioProject[] = [
         label: "Webdesign für Handwerker",
         href: "/webdesign-handwerker",
       },
-      { label: "Webdesign Darmstadt", href: "/webdesign/darmstadt" },
+      { label: "Webdesign für Unternehmen", href: "/webdesign" },
     ],
     seo: {
       title: "Baudienstleistungen Hofmann · Website",
@@ -713,7 +716,7 @@ export const portfolioProjects: PortfolioProject[] = [
     moreOrder: 2,
     hidden: true,
     relatedServices: [
-      { label: "Webdesign Darmstadt", href: "/webdesign/darmstadt" },
+      { label: "Webdesign für Unternehmen", href: "/webdesign" },
     ],
     seo: {
       title: "1klang Massage · Website für Wellness",
@@ -841,8 +844,8 @@ export const portfolioProjects: PortfolioProject[] = [
     featuredOrder: 6,
     moreOrder: 3,
     relatedServices: [
-      { label: "Website Relaunch", href: "/website-relaunch" },
-      { label: "Webdesign Darmstadt", href: "/webdesign/darmstadt" },
+      { label: "Website neu aufbauen", href: "/website-relaunch" },
+      { label: "Webdesign für Unternehmen", href: "/webdesign" },
     ],
     seo: {
       title: "Tierhotel Rhein-Main · Website-Relaunch",

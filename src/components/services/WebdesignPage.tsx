@@ -3,6 +3,7 @@ import {
   Button,
   FaqAccordion,
   ProjectCard,
+  RelatedLinks,
   Reveal,
   SectionHeader,
 } from "@/components/ui";
@@ -19,6 +20,7 @@ import {
   webdesignOffer,
   webdesignProcess,
   webdesignProjectsSection,
+  webdesignRegion,
   webdesignResponsive,
   webdesignSeo,
   webdesignVisualProject,
@@ -715,28 +717,15 @@ export function WebdesignPage() {
                 ))}
               </ul>
             </Reveal>
-            <Reveal variant="fade" delay={0.1}>
-              <p className="mt-12 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-                {webdesignAudience.localNote}{" "}
-                <Link
-                  href={webdesignAudience.localLinkHref}
-                  className="font-medium text-brand transition-motion hover:underline"
-                >
-                  {webdesignAudience.localLinkLabel}
-                </Link>
-              </p>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-                {webdesignAudience.handwerkNote}{" "}
-                <Link
-                  href={webdesignAudience.handwerkLinkHref}
-                  className="font-medium text-brand transition-motion hover:underline"
-                >
-                  {webdesignAudience.handwerkLinkLabel}
-                </Link>
-              </p>
-            </Reveal>
           </div>
         </section>
+
+        <RelatedLinks
+          eyebrow={webdesignRegion.eyebrow}
+          title={webdesignRegion.title}
+          lead={webdesignRegion.lead}
+          items={webdesignRegion.items}
+        />
 
         {/* 12 FAQ */}
         <section className="bg-bg">

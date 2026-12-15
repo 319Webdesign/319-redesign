@@ -10,6 +10,7 @@ import {
   CtaBlock,
   FaqAccordion,
   ProjectCard,
+  RelatedLinks,
   Reveal,
   SectionHeader,
   Timeline,
@@ -296,6 +297,15 @@ export function ServiceLandingPage({ service }: { service: ServiceLanding }) {
           </div>
         </section>
         )}
+
+        {service.related ? (
+          <RelatedLinks
+            eyebrow={service.related.eyebrow}
+            title={service.related.title}
+            lead={service.related.lead}
+            items={service.related.items}
+          />
+        ) : null}
 
         {/* FAQ */}
         <section className="border-b border-border bg-bg">

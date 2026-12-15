@@ -9,9 +9,18 @@ export const handwerkerTitle = "Webdesign für Handwerker";
 
 export const handwerkerMeta = {
   /** Wird mit `title.absolute` ausgegeben, damit die Marke nur einmal vorkommt. */
-  title: "Webdesign für Handwerker | 319Webdesign",
+  title: "Webdesign für Handwerker | Professionelle Handwerker-Websites",
   description:
-    "Neue Website oder bestehende Handwerker-Homepage verbessern? Mit klaren Leistungsseiten, echten Projektbeispielen und einem einfachen Weg zur Anfrage.",
+    "Professionelle Websites für Handwerker und Handwerksbetriebe. Gewinne mehr Kundenanfragen und werde regional besser gefunden. Jetzt beraten lassen.",
+} as const;
+
+export const handwerkerBridge = {
+  beforeWebdesign: "Eine Handwerker-Website soll Aufträge erleichtern: Leistungen verständlich zeigen, abgeschlossene Arbeiten belegen und am Handy erreichbar sein. Der allgemeine Aufbau steht unter",
+  webdesignLabel: "Webdesign für Unternehmen",
+  webdesignHref: "/webdesign",
+  beforeDarmstadt: "Wenn dein Einsatzgebiet Darmstadt umfasst, gibt es dazu",
+  darmstadtLabel: "individuelle Websites für Unternehmen in Darmstadt",
+  darmstadtHref: "/webdesign/darmstadt",
 } as const;
 
 export const handwerkerHero = {

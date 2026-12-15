@@ -13,6 +13,9 @@ export type { FaqAccordionProps, FaqItem } from "./FaqAccordion";
 export { ProjectCard } from "./ProjectCard";
 export type { ProjectCardProps } from "./ProjectCard";
 
+export { RelatedLinks } from "./RelatedLinks";
+export type { RelatedLinkItem, RelatedLinksProps } from "./RelatedLinks";
+
 export { Reveal } from "./Reveal";
 export type { RevealProps } from "./Reveal";
 

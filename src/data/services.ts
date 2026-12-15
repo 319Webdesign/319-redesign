@@ -72,6 +72,13 @@ export type ServiceLanding = {
   relatedProjectHrefs: string[];
   processNote?: string;
   faq: { question: string; answer: string }[];
+  /** Thematisch passende Folgeseiten, je Landingpage unterschiedlich. */
+  related?: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    items: { label: string; text: string; href: string }[];
+  };
   cta: {
     title: string;
     lead: string;
@@ -438,9 +445,9 @@ export const serviceLandings: ServiceLanding[] = [
     slug: "webdesign-darmstadt",
     title: "Webdesign Darmstadt",
     path: "/webdesign/darmstadt",
-    metaTitle: "Webdesign Darmstadt · Premium Websites für Betriebe",
+    metaTitle: "Webdesign Darmstadt | Websites für Unternehmen",
     metaDescription:
-      "Webdesign in Darmstadt für Handwerk und regionale Unternehmen. Individuell, schnell, SEO-stark — persönliche Betreuung statt Agentur-Anonymität.",
+      "Webdesign in Darmstadt für Unternehmen und Handwerk: individuelle Websites, klare Kontaktwege und persönliche Betreuung aus der Region. Unverbindlich sprechen.",
     hero: {
       eyebrow: "Webdesign Darmstadt",
       headline: "Websites, die lokal Vertrauen aufbauen und Anfragen bringen",
@@ -477,6 +484,16 @@ export const serviceLandings: ServiceLanding[] = [
         "Von der Struktur über Texte und Design bis zur technischen Umsetzung: alles aus einer Hand, direkt mit mir.",
         "SEO, Ladezeiten und mobile Nutzung sind von Anfang an Teil des Konzepts — nicht ein Nachgedanke.",
       ],
+      note: {
+        text: "Den Ablauf ohne Ortsbezug beschreibe ich auf der Seite zum",
+        linkLabel: "Webdesign für Unternehmen",
+        href: "/webdesign",
+      },
+      alternative: {
+        text: "Wenn die Website in Darmstadt auch gefunden werden soll, gehört die regionale Sichtbarkeit dazu:",
+        linkLabel: "Suchmaschinenoptimierung in Darmstadt",
+        href: "/seo-darmstadt",
+      },
     },
     benefits: {
       eyebrow: "Vorteile",
@@ -527,6 +544,28 @@ export const serviceLandings: ServiceLanding[] = [
           "Für Handwerksbetriebe und regionale Unternehmen im Raum Darmstadt / Rhein-Main, die Anfragen wollen — nicht nur Online-Präsenz.",
       },
     ],
+    related: {
+      eyebrow: "Weiterlesen",
+      title: "Passende Leistungen für dein Unternehmen",
+      lead: "Webdesign in Darmstadt steht neben dem allgemeinen Angebot und den Seiten für bestimmte Betriebe.",
+      items: [
+        {
+          label: "Webdesign für Handwerker",
+          text: "Leistungsseiten, Einsatzgebiet und ein kurzer Weg zur Anfrage für Handwerksbetriebe.",
+          href: "/webdesign-handwerker",
+        },
+        {
+          label: "Website neu aufbauen",
+          text: "Wenn die bestehende Homepage veraltet ist, startet ein Relaunch bei Struktur, Technik und Anfragen.",
+          href: "/website-relaunch",
+        },
+        {
+          label: "Projekte aus der Praxis",
+          text: "Echte Auftritte, darunter Betriebe aus Darmstadt und dem Rhein-Main-Gebiet.",
+          href: "/portfolio",
+        },
+      ],
+    },
     cta: {
       title: "Bereit für Webdesign, das wirkt?",
       lead: "Lass uns in einem kostenlosen Erstgespräch klären, was deine Website wirklich leisten soll.",
@@ -536,9 +575,9 @@ export const serviceLandings: ServiceLanding[] = [
     slug: "seo-darmstadt",
     title: "SEO Darmstadt",
     path: "/seo-darmstadt",
-    metaTitle: "SEO Darmstadt · Lokale Sichtbarkeit für Betriebe",
+    metaTitle: "SEO Darmstadt | Suchmaschinenoptimierung",
     metaDescription:
-      "SEO in Darmstadt für Handwerk und regionale Unternehmen. Lokale Suchmaschinenoptimierung, die Anfragen bringt — persönlich und nachhaltig.",
+      "Suchmaschinenoptimierung in Darmstadt für regionale Unternehmen: Struktur, Inhalte und Google-Unternehmensprofil. Persönlich und ohne Ranking-Garantien.",
     hero: {
       eyebrow: "SEO Darmstadt",
       headline: "Lokal gefunden werden — wenn Kunden nach dir suchen",
@@ -574,6 +613,16 @@ export const serviceLandings: ServiceLanding[] = [
         "Analyse, Keyword-Strategie, On-Page-Optimierung und technische Grundlage gehören zusammen.",
         "Wenn nötig, bauen wir fehlende Leistungs- und Ortsseiten so, dass sie Conversion und SEO gleichzeitig bedienen.",
       ],
+      note: {
+        text: "Die Leistung ohne Festlegung auf eine Stadt erkläre ich unter",
+        linkLabel: "lokale Suchmaschinenoptimierung",
+        href: "/lokale-seo",
+      },
+      alternative: {
+        text: "Wenn in Darmstadt zuerst die Website entstehen oder erneuert werden soll:",
+        linkLabel: "Website erstellen lassen in Darmstadt",
+        href: "/webdesign/darmstadt",
+      },
     },
     benefits: {
       eyebrow: "Vorteile",
@@ -616,6 +665,28 @@ export const serviceLandings: ServiceLanding[] = [
           "Nein. Saubere, nachhaltige Maßnahmen — riskante Tricks kommen nicht infrage.",
       },
     ],
+    related: {
+      eyebrow: "Ergänzende Leistungen",
+      title: "Mehr Möglichkeiten für deinen Online-Auftritt",
+      lead: "SEO Darmstadt greift dort, wo Profil, Website und konkrete Seiten zusammenpassen.",
+      items: [
+        {
+          label: "Google Unternehmensprofil",
+          text: "Profil, Kategorien, Fotos und Bewertungen so aufstellen, dass sie zur Website passen.",
+          href: "/leistungen/google-unternehmensprofil",
+        },
+        {
+          label: "Bestehende Website verbessern",
+          text: "Wenn die Seite bleiben soll und nur Kontaktweg oder eine Leistungsseite klarer werden muss.",
+          href: "/website-optimierung",
+        },
+        {
+          label: "Webdesign für Unternehmen",
+          text: "Der Neuaufbau, wenn Struktur und Technik eine Optimierung nicht mehr tragen.",
+          href: "/webdesign",
+        },
+      ],
+    },
     cta: {
       title: "Mehr lokale Anfragen über Google?",
       lead: "Im Erstgespräch schauen wir, wo du stehst und welche Hebel am schnellsten wirken.",
@@ -710,11 +781,33 @@ export const serviceLandings: ServiceLanding[] = [
           "In der Regel ja. Domain und wichtige URLs behalten wir möglichst — inklusive Redirects bei Änderungen.",
       },
       {
-        question: "Wie lange dauert ein Relaunch?",
+        question:         "Wie lange dauert ein Relaunch?",
         answer:
           "Abhängig vom Umfang meist einige Wochen bis ca. zwei Monate.",
       },
     ],
+    related: {
+      eyebrow: "Einordnung",
+      title: "Passende Leistungen für dein Unternehmen",
+      lead: "Ein Relaunch hängt davon ab, ob die Seite neu entstehen soll, nur eine Stelle besser werden muss oder regionale Sichtbarkeit dazugehört.",
+      items: [
+        {
+          label: "Webdesign für Unternehmen",
+          text: "Der allgemeine Ablauf, wenn Konzept, Design und Technik neu zusammenkommen.",
+          href: "/webdesign",
+        },
+        {
+          label: "Professionelles Webdesign in Darmstadt",
+          text: "Für Unternehmen, deren Kunden in Darmstadt nach der Leistung suchen.",
+          href: "/webdesign/darmstadt",
+        },
+        {
+          label: "Lokale Sichtbarkeit bei Google",
+          text: "Wenn der neue Auftritt auch bei regionalen Suchanfragen verständlich sein soll.",
+          href: "/lokale-seo",
+        },
+      ],
+    },
     cta: {
       title: "Zeit für den Neustart?",
       lead: "Wir schauen uns deine aktuelle Seite an und skizzieren den sinnvollsten Relaunch-Weg.",
@@ -906,15 +999,15 @@ export const serviceLandings: ServiceLanding[] = [
   {
     slug: "google-unternehmensprofil",
     title: "Google Unternehmensprofil",
-    metaTitle: "Google Unternehmensprofil optimieren · Darmstadt",
+    metaTitle: "Google Unternehmensprofil optimieren",
     metaDescription:
-      "Google Unternehmensprofil optimieren für mehr lokale Anfragen: Profil, Fotos, Kategorien, Bewertungen — klar und wirksam für Betriebe.",
+      "Google Unternehmensprofil einrichten und pflegen: Kategorien, Fotos, Leistungen und Bewertungen passend zur Website. Für regionale Betriebe, ohne Platz-Garantie.",
     hero: {
       eyebrow: "Google Unternehmensprofil",
       headline: "Mehr Anfragen über Google Maps & die lokale Suche",
       lead: "Dein Unternehmensprofil ist oft der erste Eindruck — wir machen ihn vollständig, glaubwürdig und anfragebereit.",
       primaryCta: "Kostenloses Erstgespräch",
-      secondaryCta: "SEO Darmstadt",
+      secondaryCta: "Lokale SEO",
       secondaryHref: "/lokale-seo",
     },
     problem: {
@@ -944,6 +1037,16 @@ export const serviceLandings: ServiceLanding[] = [
         "Kategorien, Beschreibung, Leistungen, Fotos und Call-to-Actions werden sauber aufgestellt.",
         "Optional verknüpfen wir das mit Local-SEO auf der Website — für ein stimmiges Gesamtbild.",
       ],
+      note: {
+        text: "Das Profil ist ein Bestandteil der",
+        linkLabel: "lokalen Suchmaschinenoptimierung",
+        href: "/lokale-seo",
+      },
+      alternative: {
+        text: "Für Betriebe, die in Darmstadt gefunden werden wollen, gibt es dazu eine eigene Seite:",
+        linkLabel: "SEO-Betreuung in Darmstadt",
+        href: "/seo-darmstadt",
+      },
     },
     benefits: {
       eyebrow: "Vorteile",
@@ -988,6 +1091,23 @@ export const serviceLandings: ServiceLanding[] = [
           "Das Grundsetup oft innerhalb weniger Tage. Fotos und Bewertungen sind ein laufender Prozess.",
       },
     ],
+    related: {
+      eyebrow: "Zusammenhang",
+      title: "Das könnte dich ebenfalls interessieren",
+      lead: "Ein gepflegtes Profil wirkt stärker, wenn Website und regionale Inhalte dazu passen.",
+      items: [
+        {
+          label: "Webdesign für Unternehmen",
+          text: "Die Website, auf die das Profil verweist – mit klaren Leistungen und Kontaktwegen.",
+          href: "/webdesign",
+        },
+        {
+          label: "Websites für Handwerksbetriebe",
+          text: "Wenn Anrufe, Einsatzgebiet und Projektfotos im Mittelpunkt stehen.",
+          href: "/webdesign-handwerker",
+        },
+      ],
+    },
     cta: {
       title: "Google-Profil auf ein neues Level?",
       lead: "Kurz checken, was fehlt — und gezielt nachziehen.",

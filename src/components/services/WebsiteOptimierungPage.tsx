@@ -5,6 +5,7 @@ import {
   Button,
   CtaBlock,
   FaqAccordion,
+  RelatedLinks,
   Reveal,
   SectionHeader,
 } from "@/components/ui";
@@ -19,6 +20,7 @@ import {
   websiteOptimierungOffer,
   websiteOptimierungOfferId,
   websiteOptimierungProcess,
+  websiteOptimierungRelated,
   websiteOptimierungReference,
   websiteOptimierungTitle,
 } from "@/data/website-optimierung";
@@ -271,6 +273,13 @@ export function WebsiteOptimierungPage() {
               </Link>
             </p>
           }
+        />
+
+        <RelatedLinks
+          eyebrow={websiteOptimierungRelated.eyebrow}
+          title={websiteOptimierungRelated.title}
+          lead={websiteOptimierungRelated.lead}
+          items={websiteOptimierungRelated.items}
         />
 
         <section className="border-b border-border bg-bg">

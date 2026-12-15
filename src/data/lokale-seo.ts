@@ -147,19 +147,52 @@ export const lokaleSeoLandingpages = {
   headline: "Die richtige Seite für die richtige Suchanfrage.",
   lead: "Wer mehrere Städte oder Regionen bedient, kann mit gezielten Standortseiten relevante Informationen für diese Gebiete bereitstellen.",
   examples: {
-    label: "Beispielstruktur",
-    paths: [
-      "/webdesign/darmstadt",
-      "/webdesign/trebur",
-      "/webdesign/gross-gerau",
+    label: "Vorhandene Seite",
+    links: [
+      {
+        label: "Webdesign für Darmstädter Unternehmen",
+        href: "/webdesign/darmstadt",
+      },
     ],
   },
   quality:
-    "Keine Ortsnamen einfach austauschen. Jede Standortseite sollte einen echten Mehrwert bieten und auf den jeweiligen Markt bzw. das Einzugsgebiet abgestimmt sein.",
+    "Keine Ortsnamen einfach austauschen. Eine eigene Standortseite entsteht nur, wenn sie eigenständige Inhalte hat. Für Darmstadt gibt es diese Seite bereits. Trebur ist der Sitz von 319Webdesign, weitere Orte bekommen keine leere Kopie.",
   tree: {
     root: "Hauptleistung",
-    children: ["Darmstadt", "Trebur", "Groß-Gerau"],
+    children: [
+      { label: "Darmstadt", href: "/webdesign/darmstadt" },
+      { label: "Trebur" },
+      { label: "Groß-Gerau" },
+    ],
   },
+} as const;
+
+export const lokaleSeoCluster = {
+  eyebrow: "Themen",
+  title: "Passende Leistungen für Ihr Unternehmen",
+  lead: "Lokale SEO verbindet die allgemeine Leistung mit regionalen Seiten und dem Google-Profil.",
+  items: [
+    {
+      label: "Suchmaschinenoptimierung in Darmstadt",
+      text: "Die regionale Seite für Betriebe, die in Darmstadt gefunden werden wollen.",
+      href: "/seo-darmstadt",
+    },
+    {
+      label: "Google Unternehmensprofil",
+      text: "Kategorien, Fotos und Bewertungen so aufstellen, dass sie zur Website passen.",
+      href: "/leistungen/google-unternehmensprofil",
+    },
+    {
+      label: "Bestehende Website verbessern",
+      text: "Wenn die Seite bleiben soll und Kontaktweg oder eine Leistungsseite klarer werden muss.",
+      href: "/website-optimierung",
+    },
+    {
+      label: "Websites für Handwerksbetriebe",
+      text: "Für Betriebe, deren Kunden nach einem Gewerk in der Region suchen.",
+      href: "/webdesign-handwerker",
+    },
+  ],
 } as const;
 
 export const lokaleSeoTechnical = {
@@ -270,6 +303,8 @@ export const lokaleSeoAudience = {
     "Regionale KMU",
   ],
   note: "Besonders sinnvoll ist lokale SEO für Unternehmen, deren potenzielle Kunden gezielt nach einer Leistung in einer bestimmten Stadt oder Region suchen.",
+  linkLabel: "Webdesign für Handwerker",
+  linkHref: "/webdesign-handwerker",
 } as const;
 
 export const lokaleSeoFaq = [

@@ -22,15 +22,16 @@ import {
   Wrench,
 } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "Leistungen · Webdesign, SEO & mehr in Darmstadt",
+  title: "Leistungen für Webdesign, SEO und Betreuung",
   description:
     "Leistungen von 319Webdesign: Webdesign, Corporate Design, Digitale Lösungen, SEO, Website-Betreuung, Website Relaunch, gezielte Verbesserung bestehender Websites, Homepage für Handwerker und Google Unternehmensprofil.",
   alternates: { canonical: "/leistungen" },
   openGraph: defaultOpenGraph(
-    "Leistungen · Webdesign, SEO & mehr in Darmstadt",
+    "Leistungen für Webdesign, SEO und Betreuung",
     "Leistungen von 319Webdesign: Webdesign, Corporate Design, Digitale Lösungen, SEO, Website-Betreuung, Website Relaunch, gezielte Verbesserung bestehender Websites, Homepage für Handwerker und Google Unternehmensprofil.",
     "/leistungen",
   ),
@@ -74,6 +75,32 @@ export default function LeistungenPage() {
                 as="h1"
                 className="mx-auto text-center md:mx-0 md:text-left"
               />
+            </Reveal>
+            <Reveal variant="fade" delay={0.08}>
+              <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-ink-muted md:mx-0 sm:text-lg">
+                Regionale Schwerpunkte sind{" "}
+                <Link
+                  href="/webdesign/darmstadt"
+                  className="font-medium text-brand underline-offset-4 transition-motion hover:underline"
+                >
+                  professionelles Webdesign in Darmstadt
+                </Link>{" "}
+                und{" "}
+                <Link
+                  href="/seo-darmstadt"
+                  className="font-medium text-brand underline-offset-4 transition-motion hover:underline"
+                >
+                  Suchmaschinenoptimierung in Darmstadt
+                </Link>
+                . Für Handwerksbetriebe gibt es{" "}
+                <Link
+                  href="/webdesign-handwerker"
+                  className="font-medium text-brand underline-offset-4 transition-motion hover:underline"
+                >
+                  Webdesign für Handwerker
+                </Link>
+                .
+              </p>
             </Reveal>
             <Reveal variant="fade" delay={0.1}>
               <div className="mt-10 flex justify-center md:justify-start">

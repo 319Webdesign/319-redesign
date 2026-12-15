@@ -20,11 +20,11 @@ const geist = Geist({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "319Webdesign · Webdesign Darmstadt",
+    default: "319Webdesign · Websites für regionale Unternehmen",
     template: "%s · 319Webdesign",
   },
   description:
-    "Premium Webdesign für Handwerksbetriebe und regionale Unternehmen im Raum Darmstadt — persönliche Betreuung, SEO von Anfang an.",
+    "Websites für Handwerk und regionale Unternehmen im Rhein-Main-Gebiet. Persönliche Betreuung aus Trebur.",
   robots: isIndexable()
     ? { index: true, follow: true }
     : { index: false, follow: false },

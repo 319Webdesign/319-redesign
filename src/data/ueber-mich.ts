@@ -210,9 +210,16 @@ export const ueberMichQuality = {
     },
   ],
   relatedLinks: [
-    { label: "Webdesign", href: "/webdesign" },
-    { label: "Betreuung", href: "/betreuung" },
-    { label: "Portfolio", href: "/portfolio" },
+    { label: "Webdesign für Unternehmen", href: "/webdesign" },
+    { label: "Webdesign für Handwerker", href: "/webdesign-handwerker" },
+    {
+      label: "Professionelles Webdesign in Darmstadt",
+      href: "/webdesign/darmstadt",
+    },
+    {
+      label: "Suchmaschinenoptimierung in Darmstadt",
+      href: "/seo-darmstadt",
+    },
   ],
 } as const;
 

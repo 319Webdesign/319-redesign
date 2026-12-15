@@ -2,12 +2,14 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import {
   Button,
   FaqAccordion,
+  RelatedLinks,
   Reveal,
   SectionHeader,
 } from "@/components/ui";
 import {
   lokaleSeoAudience,
   lokaleSeoClosing,
+  lokaleSeoCluster,
   lokaleSeoExpectations,
   lokaleSeoExplain,
   lokaleSeoFaq,
@@ -396,12 +398,14 @@ export function LokaleSeoPage() {
                     {lokaleSeoLandingpages.examples.label}
                   </p>
                   <ul className="mt-5 space-y-3">
-                    {lokaleSeoLandingpages.examples.paths.map((path) => (
-                      <li
-                        key={path}
-                        className="font-mono text-sm text-ink sm:text-base"
-                      >
-                        {path}
+                    {lokaleSeoLandingpages.examples.links.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          className="text-base font-medium text-brand underline-offset-4 transition-motion hover:underline sm:text-lg"
+                        >
+                          {link.label}
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -424,10 +428,19 @@ export function LokaleSeoPage() {
                     <ul className="grid gap-3 sm:grid-cols-3">
                       {lokaleSeoLandingpages.tree.children.map((child) => (
                         <li
-                          key={child}
+                          key={child.label}
                           className="border border-border px-4 py-3 text-center text-sm font-medium text-ink"
                         >
-                          {child}
+                          {"href" in child && child.href ? (
+                            <Link
+                              href={child.href}
+                              className="text-brand underline-offset-4 transition-motion hover:underline"
+                            >
+                              {child.label}
+                            </Link>
+                          ) : (
+                            child.label
+                          )}
                         </li>
                       ))}
                     </ul>
@@ -603,11 +616,25 @@ export function LokaleSeoPage() {
             </Reveal>
             <Reveal variant="fade" delay={0.1}>
               <p className="mt-12 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-                {lokaleSeoAudience.note}
+                {lokaleSeoAudience.note}{" "}
+                <Link
+                  href={lokaleSeoAudience.linkHref}
+                  className="font-medium text-brand underline-offset-4 transition-motion hover:underline"
+                >
+                  {lokaleSeoAudience.linkLabel}
+                </Link>{" "}
+                ist dafür eine eigene Seite.
               </p>
             </Reveal>
           </div>
         </section>
+
+        <RelatedLinks
+          eyebrow={lokaleSeoCluster.eyebrow}
+          title={lokaleSeoCluster.title}
+          lead={lokaleSeoCluster.lead}
+          items={lokaleSeoCluster.items}
+        />
 
         {/* 13 FAQ */}
         <section className="bg-bg">

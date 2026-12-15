@@ -157,7 +157,7 @@ export const webdesignSeo = {
     "Interne Verlinkung",
   ],
   note: "SEO-Grundlagen sind bei der Website-Erstellung enthalten. Weiterführende Suchmaschinenoptimierung ist eine separate Leistung.",
-  linkLabel: "Mehr über SEO erfahren",
+  linkLabel: "Lokale Suchmaschinenoptimierung",
   linkHref: "/lokale-seo",
 } as const;
 
@@ -263,14 +263,29 @@ export const webdesignAudience = {
     "Lokale Unternehmen",
     "KMU",
   ],
-  localNote:
-    "Für Unternehmen aus Darmstadt und dem Rhein-Main-Gebiet gibt es zusätzlich lokale Informationen zum Webdesign vor Ort.",
-  localLinkLabel: "Webdesign Darmstadt",
-  localLinkHref: "/webdesign/darmstadt",
-  handwerkNote:
-    "Für Handwerksbetriebe gibt es eine eigene Seite mit Leistungsumfang, Referenz und Kostenorientierung.",
-  handwerkLinkLabel: "Webdesign für Handwerker",
-  handwerkLinkHref: "/webdesign-handwerker",
+} as const;
+
+export const webdesignRegion = {
+  eyebrow: "Region",
+  title: "Professionelles Webdesign für Unternehmen aus der Region",
+  lead: "319Webdesign sitzt in Trebur und betreut Unternehmen aus Trebur, Darmstadt und dem Rhein-Main-Gebiet. Die Zusammenarbeit bleibt persönlich: ein Ansprechpartner, der den regionalen Markt kennt.",
+  items: [
+    {
+      label: "Professionelles Webdesign in Darmstadt",
+      text: "Eigene Seite für Unternehmen, die in Darmstadt eine Website planen oder erneuern lassen.",
+      href: "/webdesign/darmstadt",
+    },
+    {
+      label: "Websites für Handwerksbetriebe",
+      text: "Leistungen, Einsatzgebiet, Referenzen und ein kurzer Weg zur Anfrage.",
+      href: "/webdesign-handwerker",
+    },
+    {
+      label: "Website neu aufbauen",
+      text: "Wenn die bestehende Seite veraltet ist, startet ein Relaunch bei Struktur, Technik und Anfragen.",
+      href: "/website-relaunch",
+    },
+  ],
 } as const;
 
 export const webdesignFaq = [

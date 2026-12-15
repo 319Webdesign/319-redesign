@@ -9,6 +9,7 @@ import {
   SectionHeader,
 } from "@/components/ui";
 import {
+  handwerkerBridge,
   handwerkerCosts,
   handwerkerCostsId,
   handwerkerCta,
@@ -109,6 +110,19 @@ export function HandwerkerPage() {
           <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
             <Reveal variant="slide">
               <SectionHeader title={handwerkerOffers.title} />
+            </Reveal>
+            <Reveal variant="fade" delay={0.04}>
+              <p className="mt-6 max-w-3xl text-base leading-relaxed text-ink-muted sm:text-lg">
+                {handwerkerBridge.beforeWebdesign}{" "}
+                <Link href={handwerkerBridge.webdesignHref} className={textLink}>
+                  {handwerkerBridge.webdesignLabel}
+                </Link>
+                . {handwerkerBridge.beforeDarmstadt}{" "}
+                <Link href={handwerkerBridge.darmstadtHref} className={textLink}>
+                  {handwerkerBridge.darmstadtLabel}
+                </Link>
+                .
+              </p>
             </Reveal>
             <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-8">
               {handwerkerOffers.items.map((offer, index) => (

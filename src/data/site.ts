@@ -356,11 +356,22 @@ export const faqItems = [
     question: "Kannst du auch bestehende Websites überarbeiten?",
     answer:
       "Ja. Ich überarbeite bestehende Websites, modernisiere das Design und übernehme auf Wunsch vorhandene Inhalte. Auch der Umzug auf ein neues System oder die technische Migration gehören dazu.",
+    links: [
+      { label: "Website neu aufbauen", href: "/website-relaunch" },
+      { label: "Webdesign für Handwerker", href: "/webdesign-handwerker" },
+    ],
   },
   {
     question: "Ist Suchmaschinenoptimierung (SEO) bereits enthalten?",
     answer:
       "Ja. Jede Website wird technisch für Suchmaschinen optimiert und mit den wichtigsten SEO-Grundlagen erstellt. Dazu gehören unter anderem eine saubere Seitenstruktur, schnelle Ladezeiten und eine suchmaschinenfreundliche Umsetzung. Umfangreichere SEO-Maßnahmen, wie lokale Suchmaschinenoptimierung oder langfristige Strategien, können zusätzlich umgesetzt werden.",
+    links: [
+      { label: "Lokale Suchmaschinenoptimierung", href: "/lokale-seo" },
+      {
+        label: "Suchmaschinenoptimierung in Darmstadt",
+        href: "/seo-darmstadt",
+      },
+    ],
   },
 ];
 

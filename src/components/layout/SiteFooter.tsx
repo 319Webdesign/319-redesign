@@ -30,6 +30,17 @@ const footerColumns = [
   },
 ];
 
+const regionalLinks = [
+  {
+    label: "Professionelles Webdesign in Darmstadt",
+    href: "/webdesign/darmstadt",
+  },
+  {
+    label: "Suchmaschinenoptimierung in Darmstadt",
+    href: "/seo-darmstadt",
+  },
+];
+
 const legalLinks = [
   { label: "Impressum", href: "/impressum" },
   { label: "Datenschutz", href: "/datenschutz" },
@@ -186,6 +197,29 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
+
+      <nav
+        aria-label="Webdesign in deiner Region"
+        className="border-t border-border"
+      >
+        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+            Webdesign in deiner Region
+          </p>
+          <ul className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-2">
+            {regionalLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="text-sm text-ink-muted transition-motion hover:text-brand"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
 
       <div className="border-t border-border/80 bg-bg-muted/40">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-6 text-xs text-ink-subtle sm:flex-row sm:items-center sm:justify-between sm:px-8">
