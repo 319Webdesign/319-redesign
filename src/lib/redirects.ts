@@ -1,8 +1,3 @@
-/** Kanonische Produktionsdomain – identisch mit `SITE_URL` in `seo.ts`. */
-export const CANONICAL_ORIGIN = "https://www.319webdesign.de";
-export const APEX_HOST = "319webdesign.de";
-export const CANONICAL_HOST = "www.319webdesign.de";
-
 export type PermanentRedirect = {
   source: string;
   destination: string;
@@ -11,6 +6,8 @@ export type PermanentRedirect = {
 /**
  * Dauerhafte Pfad-Weiterleitungen alter, bereits bekannter URLs.
  * Ziele sind immer die endgültigen Seiten mit Status 200.
+ * Die Host-Weiterleitung von 319webdesign.de auf www.319webdesign.de
+ * bleibt bei Vercel und wird hier nicht wiederholt.
  */
 export const permanentRedirects: PermanentRedirect[] = [
   { source: "/ueber-mich", destination: "/uber-mich" },
@@ -56,16 +53,6 @@ export function stripTrailingSlash(pathname: string): string {
     return pathname.replace(/\/+$/, "") || "/";
   }
   return pathname;
-}
-
-export function resolveRedirectDestination(pathname: string): string | undefined {
-  return redirectMap.get(stripTrailingSlash(pathname));
-}
-
-/** Endgültiger Pfad nach Slash-Normalisierung und bekannter Weiterleitung. */
-export function resolveCanonicalPath(pathname: string): string {
-  const stripped = stripTrailingSlash(pathname);
-  return redirectMap.get(stripped) ?? stripped;
 }
 
 export function isRedirectSource(pathname: string): boolean {

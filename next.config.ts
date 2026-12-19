@@ -1,11 +1,5 @@
 import type { NextConfig } from "next";
-import {
-  APEX_HOST,
-  CANONICAL_ORIGIN,
-  permanentRedirects,
-} from "./src/lib/redirects";
-
-const apexHost = [{ type: "host" as const, value: APEX_HOST }];
+import { permanentRedirects } from "./src/lib/redirects";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -36,40 +30,7 @@ const nextConfig: NextConfig = {
       },
     ]);
 
-    // Greifen erst, wenn die Apex-Domain in Vercel an die Production-Umgebung
-    // angebunden ist. Solange Vercel die Apex per Domain-Redirect beantwortet,
-    // sieht die App diese Host-Anfragen nicht.
-    const apexRedirects = [
-      ...permanentRedirects.flatMap((redirect) => [
-        {
-          source: redirect.source,
-          has: apexHost,
-          destination: `${CANONICAL_ORIGIN}${redirect.destination}`,
-          permanent: true,
-        },
-        {
-          source: `${redirect.source}/`,
-          has: apexHost,
-          destination: `${CANONICAL_ORIGIN}${redirect.destination}`,
-          permanent: true,
-        },
-      ]),
-      {
-        source: "/",
-        has: apexHost,
-        destination: CANONICAL_ORIGIN,
-        permanent: true,
-      },
-      {
-        source: "/:path*",
-        has: apexHost,
-        destination: `${CANONICAL_ORIGIN}/:path*`,
-        permanent: true,
-      },
-    ];
-
     return [
-      ...apexRedirects,
       ...pathRedirects,
       {
         source: "/:path+/",
