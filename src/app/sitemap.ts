@@ -5,6 +5,7 @@ import {
   ratgeberPath,
 } from "@/data/ratgeber";
 import { serviceLandings, getServicePath } from "@/data/services";
+import { isRedirectSource } from "@/lib/redirects";
 import { SITE_URL } from "@/lib/seo";
 import type { MetadataRoute } from "next";
 
@@ -73,5 +74,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...extraServiceEntries,
     ...articleEntries,
     ...projectEntries,
-  ];
+  ].filter((item) => {
+    const path = item.url === SITE_URL ? "/" : item.url.slice(SITE_URL.length);
+    return !isRedirectSource(path);
+  });
 }

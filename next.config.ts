@@ -1,39 +1,18 @@
 import type { NextConfig } from "next";
+import {
+  APEX_HOST,
+  CANONICAL_ORIGIN,
+  permanentRedirects,
+} from "./src/lib/redirects";
 
-const permanentRedirects: { source: string; destination: string }[] = [
-  { source: "/ueber-mich", destination: "/uber-mich" },
-  { source: "/leistungen/webdesign", destination: "/webdesign" },
-  { source: "/leistungen/webdesign-launch", destination: "/webdesign" },
-  { source: "/leistungen/website-wartung", destination: "/betreuung" },
-  {
-    source: "/leistungen/strategische-begleitung",
-    destination: "/betreuung",
-  },
-  { source: "/leistungen/wachstum-seo", destination: "/lokale-seo" },
-  { source: "/leistungen/webdesign-darmstadt", destination: "/webdesign/darmstadt" },
-  { source: "/leistungen/seo-darmstadt", destination: "/seo-darmstadt" },
-  { source: "/leistungen/website-relaunch", destination: "/website-relaunch" },
-  {
-    source: "/leistungen/homepage-handwerker",
-    destination: "/webdesign-handwerker",
-  },
-  { source: "/unser-angebot", destination: "/leistungen" },
-  { source: "/angebot", destination: "/leistungen" },
-  { source: "/preise", destination: "/leistungen" },
-  { source: "/blog", destination: "/ratgeber" },
-  { source: "/webdesign/pfungstadt", destination: "/webdesign" },
-  { source: "/webdesign/griesheim", destination: "/webdesign" },
-  { source: "/webdesign/weiterstadt", destination: "/webdesign" },
-  { source: "/webdesign/trebur", destination: "/webdesign" },
-  { source: "/webdesign/gross-gerau", destination: "/webdesign" },
-  { source: "/webdesign/rhein-main", destination: "/webdesign" },
-  { source: "/webdesign/suedhessen", destination: "/webdesign" },
-  { source: "/portfolio/da-sound", destination: "/portfolio" },
-];
+const apexHost = [{ type: "host" as const, value: APEX_HOST }];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   trailingSlash: false,
+  // Die Standard-Slash-Weiterleitung hat Vorrang und würde /alt/ zuerst auf /alt
+  // schicken. Die Slash-Normalisierung übernehmen deshalb die Regeln unten.
+  skipTrailingSlashRedirect: true,
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
@@ -44,11 +23,60 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
-    return permanentRedirects.map((redirect) => ({
-      source: redirect.source,
-      destination: redirect.destination,
-      permanent: true,
-    }));
+    const pathRedirects = permanentRedirects.flatMap((redirect) => [
+      {
+        source: redirect.source,
+        destination: redirect.destination,
+        permanent: true,
+      },
+      {
+        source: `${redirect.source}/`,
+        destination: redirect.destination,
+        permanent: true,
+      },
+    ]);
+
+    // Greifen erst, wenn die Apex-Domain in Vercel an die Production-Umgebung
+    // angebunden ist. Solange Vercel die Apex per Domain-Redirect beantwortet,
+    // sieht die App diese Host-Anfragen nicht.
+    const apexRedirects = [
+      ...permanentRedirects.flatMap((redirect) => [
+        {
+          source: redirect.source,
+          has: apexHost,
+          destination: `${CANONICAL_ORIGIN}${redirect.destination}`,
+          permanent: true,
+        },
+        {
+          source: `${redirect.source}/`,
+          has: apexHost,
+          destination: `${CANONICAL_ORIGIN}${redirect.destination}`,
+          permanent: true,
+        },
+      ]),
+      {
+        source: "/",
+        has: apexHost,
+        destination: CANONICAL_ORIGIN,
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: apexHost,
+        destination: `${CANONICAL_ORIGIN}/:path*`,
+        permanent: true,
+      },
+    ];
+
+    return [
+      ...apexRedirects,
+      ...pathRedirects,
+      {
+        source: "/:path+/",
+        destination: "/:path+",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [
