@@ -1,3 +1,4 @@
+import { HeroBackdrop } from "@/components/home/HeroBackdrop";
 import { SiteShell } from "@/components/layout/SiteShell";
 import {
   Button,
@@ -56,20 +57,9 @@ export function BetreuungPage() {
     <SiteShell>
       <main>
         {/* 01 Hero */}
-        <section className="relative overflow-hidden bg-brand">
-          <div
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,#123a6b_0%,#1b4f8c_48%,#1f5a9e_100%)]"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute -left-24 top-0 h-[70%] w-[50%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08)_0%,transparent_70%)]"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute -right-16 bottom-0 h-[55%] w-[45%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.12)_0%,transparent_70%)]"
-            aria-hidden
-          />
-          <div className="relative mx-auto max-w-6xl px-6 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:pb-24">
+        <section className="relative min-h-[min(85vh,52rem)] overflow-hidden border-b border-border">
+          <HeroBackdrop />
+          <div className="relative mx-auto flex min-h-[min(85vh,52rem)] max-w-6xl flex-col justify-center px-6 py-20 sm:px-8 sm:py-28">
             <nav
               aria-label="Brotkrumen"
               className="mb-10 text-sm text-white/55 sm:mb-12"
@@ -115,7 +105,7 @@ export function BetreuungPage() {
                   <Button
                     href={betreuungHero.primaryHref}
                     variant="primary"
-                    size="lg"
+                    size="md"
                     className="w-full md:w-auto"
                   >
                     {betreuungHero.primaryCta}
@@ -123,7 +113,7 @@ export function BetreuungPage() {
                   <Button
                     href={betreuungHero.secondaryHref}
                     variant="secondary"
-                    size="lg"
+                    size="md"
                     className="w-full border-white/70 text-white hover:border-white hover:bg-white/10 hover:text-white md:w-auto"
                   >
                     {betreuungHero.secondaryCta}
@@ -242,30 +232,62 @@ export function BetreuungPage() {
                   </p>
                 </div>
                 <div className="lg:col-span-7 lg:col-start-6">
-                  <p className="text-sm font-medium uppercase tracking-[0.12em] text-white/55">
-                    Enthalten
-                  </p>
-                  <ul className="mt-5 space-y-4">
-                    {betreuungPackage.includes.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-3 text-lg text-white sm:text-xl"
-                      >
-                        <Check
-                          className="mt-1 size-4 shrink-0 text-cta"
-                          strokeWidth={2.25}
-                          aria-hidden
-                        />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="overflow-x-auto rounded-lg border border-white/15">
+                    <table className="w-full border-collapse text-left">
+                      <caption className="sr-only">
+                        Im Wartungspaket enthalten
+                      </caption>
+                      <thead>
+                        <tr className="border-b border-white/15 bg-white/10">
+                          <th
+                            scope="col"
+                            className="px-4 py-4 text-sm font-medium text-white/70 sm:px-5"
+                          >
+                            Leistung
+                          </th>
+                          <th
+                            scope="col"
+                            className="border-l border-white/20 px-4 py-4 text-center text-sm font-medium text-white sm:px-5"
+                          >
+                            Enthalten
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {betreuungPackage.includes.map((item, index) => (
+                          <tr
+                            key={item}
+                            className={
+                              index % 2 === 0
+                                ? "border-b border-white/10 bg-white/5 last:border-b-0"
+                                : "border-b border-white/10 bg-transparent last:border-b-0"
+                            }
+                          >
+                            <th
+                              scope="row"
+                              className="px-4 py-3 text-sm font-medium leading-snug text-white sm:px-5 sm:text-base"
+                            >
+                              {item}
+                            </th>
+                            <td className="border-l border-white/20 px-4 py-3 text-center">
+                              <Check
+                                className="mx-auto size-4 text-cta sm:size-5"
+                                strokeWidth={2.25}
+                                aria-hidden
+                              />
+                              <span className="sr-only">enthalten</span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
             </Reveal>
 
             <Reveal variant="fade" delay={0.1}>
-              <p className="mt-12 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
+              <p className="mt-12 w-full text-base leading-relaxed text-white/70 sm:text-lg">
                 {betreuungPackage.note}
               </p>
             </Reveal>

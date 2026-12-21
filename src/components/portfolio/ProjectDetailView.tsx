@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, Star } from "lucide-react";
 import { BeforeAfterCompare } from "@/components/home/BeforeAfterCompare";
+import { HeroBackdrop } from "@/components/home/HeroBackdrop";
 import { Button, Reveal } from "@/components/ui";
 import { GoogleIcon } from "@/components/ui/GoogleIcon";
 import { ProjectLivePreview } from "@/components/portfolio/ProjectLivePreview";
@@ -21,12 +22,19 @@ const screenshotShadow =
 function Eyebrow({
   children,
   as: Tag = "p",
+  className,
 }: {
   children: ReactNode;
   as?: "p" | "h2";
+  className?: string;
 }) {
   return (
-    <Tag className="text-sm font-medium uppercase tracking-[0.12em] text-brand">
+    <Tag
+      className={cn(
+        "text-sm font-medium uppercase tracking-[0.12em] text-brand",
+        className,
+      )}
+    >
       {children}
     </Tag>
   );
@@ -69,18 +77,43 @@ function Screenshot({
   );
 }
 
-function MetaList({ items }: { items: ProjectMetaItem[] }) {
+function MetaList({
+  items,
+  tone = "light",
+}: {
+  items: ProjectMetaItem[];
+  tone?: "light" | "dark";
+}) {
   if (items.length === 0) return null;
 
   return (
-    <dl className="divide-y divide-border border-y border-border">
+    <dl
+      className={cn(
+        "divide-y border-y",
+        tone === "dark"
+          ? "divide-white/20 border-white/20"
+          : "divide-border border-border",
+      )}
+    >
       {items.map((item) => (
         <div
           key={item.label}
           className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-[8.5rem_1fr] sm:items-baseline sm:gap-6"
         >
-          <dt className="text-sm text-ink-subtle">{item.label}</dt>
-          <dd className="text-base font-medium tracking-tight text-ink">
+          <dt
+            className={cn(
+              "text-sm",
+              tone === "dark" ? "text-white/60" : "text-ink-subtle",
+            )}
+          >
+            {item.label}
+          </dt>
+          <dd
+            className={cn(
+              "text-base font-medium tracking-tight",
+              tone === "dark" ? "text-white" : "text-ink",
+            )}
+          >
             {item.value}
           </dd>
         </div>
@@ -133,45 +166,51 @@ export function ProjectDetailView({ project }: { project: PortfolioProject }) {
 
   return (
     <main>
-      <section className="bg-bg">
-        <div className={cn(shell, "pb-12 pt-10 sm:pb-16 sm:pt-14 lg:pb-20")}>
-          <nav aria-label="Brotkrumen" className="mb-10 text-sm text-ink-subtle sm:mb-12">
+      <section className="relative min-h-[min(85vh,52rem)] overflow-hidden border-b border-border">
+        <HeroBackdrop />
+        <div
+          className={cn(
+            shell,
+            "relative flex min-h-[min(85vh,52rem)] flex-col justify-center py-20 sm:py-28",
+          )}
+        >
+          <nav aria-label="Brotkrumen" className="mb-10 text-sm text-white/55 sm:mb-12">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/" className="transition-colors hover:text-brand">
+                <Link href="/" className="transition-colors hover:text-white">
                   Startseite
                 </Link>
               </li>
-              <li aria-hidden className="text-border-strong">
+              <li aria-hidden className="text-white/35">
                 ›
               </li>
               <li>
                 <Link
                   href="/portfolio"
-                  className="transition-colors hover:text-brand"
+                  className="transition-colors hover:text-white"
                 >
                   Portfolio
                 </Link>
               </li>
-              <li aria-hidden className="text-border-strong">
+              <li aria-hidden className="text-white/35">
                 ›
               </li>
-              <li className="text-ink-muted">{project.shortTitle}</li>
+              <li className="text-white/80">{project.shortTitle}</li>
             </ol>
           </nav>
 
           <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14 xl:gap-16">
             <div className="relative z-10 min-w-0 text-center lg:col-span-5 lg:text-left">
               <Reveal variant="fade">
-                <Eyebrow>Ausgewähltes Projekt</Eyebrow>
+                <Eyebrow className="text-white/70">Ausgewähltes Projekt</Eyebrow>
               </Reveal>
               <Reveal variant="subtle" delay={0.04}>
-                <h1 className="mt-4 text-balance font-display text-4xl font-medium tracking-tight text-ink sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
+                <h1 className="mt-4 text-balance font-display text-4xl font-medium tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
                   {project.shortTitle}
                 </h1>
               </Reveal>
               <Reveal variant="fade" delay={0.08}>
-                <p className="mt-4 text-sm font-medium uppercase tracking-[0.12em] text-brand">
+                <p className="mt-4 text-sm font-medium uppercase tracking-[0.12em] text-white/70">
                   {project.heroLine ??
                     [project.industry, project.serviceLabel ?? project.service]
                       .filter(Boolean)
@@ -179,7 +218,7 @@ export function ProjectDetailView({ project }: { project: PortfolioProject }) {
                 </p>
               </Reveal>
               <Reveal variant="subtle" delay={0.1}>
-                <p className="mx-auto mt-5 max-w-md text-lg leading-relaxed text-ink-muted lg:mx-0">
+                <p className="mx-auto mt-5 max-w-md text-lg leading-relaxed text-white/80 lg:mx-0">
                   {project.summary}
                 </p>
               </Reveal>
@@ -193,7 +232,7 @@ export function ProjectDetailView({ project }: { project: PortfolioProject }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       icon={<ExternalLink className="size-4" aria-hidden />}
-                      className="w-full whitespace-nowrap md:w-auto"
+                      className="w-full whitespace-nowrap border-white/70 text-white hover:bg-white/10 hover:text-white md:w-auto"
                     >
                       Live-Website ansehen
                     </Button>
@@ -202,7 +241,7 @@ export function ProjectDetailView({ project }: { project: PortfolioProject }) {
               ) : null}
               <Reveal variant="subtle" delay={0.14}>
                 <div className="mx-auto mt-10 max-w-md text-left lg:mx-0">
-                  <MetaList items={heroMeta} />
+                  <MetaList items={heroMeta} tone="dark" />
                 </div>
               </Reveal>
             </div>

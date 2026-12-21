@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HeroBackdrop } from "@/components/home/HeroBackdrop";
 import { Button, Reveal } from "@/components/ui";
 import { getFeaturedProjects, type PortfolioProject } from "@/data/projects";
 import { cn } from "@/lib/cn";
@@ -48,21 +49,10 @@ export function PortfolioHero() {
   if (!primary || !leftSmall || !rightSmall) return null;
 
   return (
-    <section className="relative overflow-hidden border-b border-brand-dark bg-brand">
-      <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,#123a6b_0%,#1b4f8c_48%,#1f5a9e_100%)]"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute -left-24 top-0 h-[70%] w-[50%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08)_0%,transparent_70%)]"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute -right-16 bottom-0 h-[55%] w-[45%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.12)_0%,transparent_70%)]"
-        aria-hidden
-      />
+    <section className="relative min-h-[min(85vh,52rem)] overflow-hidden border-b border-border">
+      <HeroBackdrop />
 
-      <div className="relative mx-auto max-w-7xl px-6 py-14 sm:px-8 sm:py-20 lg:py-24">
+      <div className="relative mx-auto flex min-h-[min(85vh,52rem)] max-w-7xl flex-col justify-center px-6 py-20 sm:px-8 sm:py-28">
         <div className="grid items-center gap-9 lg:grid-cols-12 lg:gap-8 xl:gap-10">
           <div className="text-center lg:col-span-6 lg:text-left">
             <Reveal variant="fade">

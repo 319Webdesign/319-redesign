@@ -3,25 +3,25 @@ export const kontaktMeta = {
     absolute: "Kontakt & Projektanfrage | 319Webdesign",
   },
   description:
-    "Sie planen eine neue Website oder möchten Ihren digitalen Auftritt verbessern? Kontaktieren Sie 319Webdesign und besprechen Sie Ihr Projekt unverbindlich mit Maik Schmidt.",
+    "Schreib Maik Schmidt direkt per E-Mail oder WhatsApp. Kurze Nachricht reicht für den ersten Kontakt zu Website, Relaunch oder SEO-Optimierung.",
   ogTitle: "Kontakt & Projektanfrage | 319Webdesign",
   ogDescription:
-    "Sie planen eine neue Website oder möchten Ihren digitalen Auftritt verbessern? Kontaktieren Sie 319Webdesign und besprechen Sie Ihr Projekt unverbindlich mit Maik Schmidt.",
+    "Schreib Maik Schmidt direkt per E-Mail oder WhatsApp. Kurze Nachricht reicht für den ersten Kontakt.",
   canonical: "/kontakt",
 } as const;
 
 export const kontaktHero = {
   eyebrow: "Kontakt",
-  headline: "Lassen Sie uns über Ihr Projekt sprechen.",
-  lead: "Sie planen eine neue Website, möchten Ihren bestehenden Auftritt verbessern oder haben eine andere digitale Idee? Erzählen Sie mir kurz, worum es geht – gemeinsam schauen wir, welche Lösung sinnvoll ist.",
+  headline: "Schreib mir direkt zu deinem Vorhaben.",
+  lead: "Du planst eine neue Website, möchtest deinen bestehenden Auftritt verbessern oder eine Leistungsseite überarbeiten? Eine kurze Nachricht per E-Mail oder WhatsApp reicht für den ersten Kontakt.",
   trust: ["Unverbindlich", "Persönlich", "Direkter Ansprechpartner"],
 } as const;
 
 export const kontaktPerson = {
-  eyebrow: "Ihr Ansprechpartner",
+  eyebrow: "Dein Ansprechpartner",
   name: "Maik Schmidt",
   company: "319Webdesign",
-  text: "Ihre Anfrage landet direkt bei mir. Ich schaue mir Ihr Vorhaben persönlich an und melde mich anschließend bei Ihnen.",
+  text: "Deine Anfrage landet direkt bei mir. Ich schaue mir dein Vorhaben persönlich an und melde mich anschließend bei dir.",
   image: {
     src: "/maik.webp",
     alt: "Maik Schmidt – persönlicher Ansprechpartner bei 319Webdesign",
@@ -31,20 +31,20 @@ export const kontaktPerson = {
     "Unverbindliche Anfrage",
     "Persönlicher Ansprechpartner",
     "Individuelles Angebot",
-    "Keine Standardpakete",
+    "Klare Website-Pakete",
   ],
 } as const;
 
 export const kontaktFormContent = {
-  headline: "Erzählen Sie mir kurz von Ihrem Vorhaben.",
-  lead: "Sie müssen noch kein fertiges Konzept haben. Ein paar Informationen reichen für den ersten Austausch völlig aus.",
-  submitLabel: "Projekt unverbindlich anfragen",
+  headline: "Oder schreib kurz über das Formular.",
+  lead: "Name, E-Mail und eine kurze Nachricht reichen. Den Link zu deiner bestehenden Website kannst du optional angeben.",
+  submitLabel: "Nachricht senden",
   submitNote: "Unverbindlich und ohne Verpflichtung.",
-  privacyNote: "Mit dem Absenden nehmen Sie die Datenschutzerklärung zur Kenntnis.",
+  privacyNote: "Mit dem Absenden nimmst du die Datenschutzerklärung zur Kenntnis.",
   privacyHref: "/datenschutz",
   successTitle: "Danke für Ihre Anfrage.",
   successText:
-    "Ich habe Ihre Nachricht erhalten und schaue mir Ihr Vorhaben persönlich an. Ich melde mich anschließend bei Ihnen.",
+    "Ich habe deine Nachricht erhalten und schaue mir dein Vorhaben persönlich an. Ich melde mich anschließend bei dir.",
   successLinks: [
     { label: "Zur Startseite", href: "/" },
     { label: "Projekte ansehen", href: "/portfolio" },
@@ -140,7 +140,7 @@ export const kontaktFaq = [
   {
     question: "Was kostet eine Website?",
     answer:
-      "Der Preis hängt vom Umfang, den Funktionen und den Anforderungen des jeweiligen Projekts ab. Nach dem ersten Austausch erhalten Sie ein individuelles und transparentes Angebot.",
+      "Eine Landingpage startet ab 890 €, eine Firmenwebsite ab 1.340 €. Mehr Seiten oder zusätzliche Funktionen kalkuliere ich als Business-Website auf Anfrage. Die SEO-Optimierung einer bestehenden Leistungsseite startet ab 329 €.",
   },
   {
     question: "Arbeitest du nur mit Unternehmen aus der Region?",
@@ -150,8 +150,8 @@ export const kontaktFaq = [
 ] as const;
 
 export const kontaktClosing = {
-  headline: "Lieber direkt sprechen?",
-  lead: "Sie möchten Ihr Anliegen lieber persönlich besprechen? Dann können Sie mich auch direkt telefonisch oder per E-Mail erreichen.",
+  headline: "Lieber direkt schreiben?",
+  lead: "Du erreichst mich ohne Formular per E-Mail oder WhatsApp. Eine kurze Beschreibung deines Vorhabens reicht.",
   callCta: "Jetzt anrufen",
-  emailCta: "E-Mail schreiben",
+  emailCta: "Per E-Mail anfragen",
 } as const;

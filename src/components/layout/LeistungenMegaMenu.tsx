@@ -89,9 +89,18 @@ export function LeistungenMegaMenu({
         </div>
 
         <div className="flex flex-col items-start justify-between gap-3 border-t border-border px-5 py-4 sm:flex-row sm:items-center sm:px-6">
-          <p className="text-xs leading-relaxed text-ink-subtle">
-            {leistungenMegaMenu.footer.text}
-          </p>
+          <div className="space-y-1">
+            <p className="text-xs leading-relaxed text-ink-subtle">
+              {leistungenMegaMenu.footer.text}
+            </p>
+            <Link
+              href={leistungenMegaMenu.footer.overviewHref}
+              onClick={onNavigate}
+              className="inline-flex text-sm font-medium text-brand transition-colors hover:text-brand-dark"
+            >
+              {leistungenMegaMenu.footer.overviewLabel}
+            </Link>
+          </div>
           <Button
             href={leistungenMegaMenu.footer.ctaHref}
             variant="primary"
@@ -177,18 +186,22 @@ function DetailPanel({
         {category.description}
       </p>
 
-      <ul className="mt-5 space-y-2">
+      <ul className="mt-5 space-y-1">
         {category.features.map((feature) => (
-          <li
-            key={feature}
-            className="flex items-center gap-2.5 text-sm text-ink"
-          >
-            <Check
-              className="size-3.5 shrink-0 text-brand"
-              strokeWidth={2}
-              aria-hidden
-            />
-            {feature}
+          <li key={feature.href}>
+            <Link
+              href={feature.href}
+              role="menuitem"
+              onClick={onNavigate}
+              className="flex items-center gap-2.5 rounded-lg px-1 py-1.5 text-sm text-ink transition-colors hover:bg-[#F8FAFC] hover:text-brand"
+            >
+              <Check
+                className="size-3.5 shrink-0 text-brand"
+                strokeWidth={2}
+                aria-hidden
+              />
+              {feature.label}
+            </Link>
           </li>
         ))}
       </ul>

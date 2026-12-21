@@ -1,5 +1,7 @@
+import { HeroBackdrop } from "@/components/home/HeroBackdrop";
 import { ContactForm } from "@/components/kontakt/ContactForm";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { InquiryActions } from "@/components/offers/InquiryActions";
 import {
   Button,
   FaqAccordion,
@@ -13,23 +15,19 @@ import {
   kontaktNextSteps,
   kontaktPerson,
   kontaktUnsure,
-  type KontaktTopicId,
 } from "@/data/kontakt";
+import { inquiries, inquiryEmail } from "@/data/offers";
 import { siteConfig } from "@/data/site";
 import { Check, Mail, MessageCircle, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 export function KontaktPage({
-  initialTopic = "",
-  initialHasWebsite = "",
   formHeadline,
   formLead,
   messagePlaceholder,
   websiteLabel,
 }: {
-  initialTopic?: KontaktTopicId | "";
-  initialHasWebsite?: "" | "ja" | "nein";
   formHeadline?: string;
   formLead?: string;
   messagePlaceholder?: string;
@@ -39,20 +37,9 @@ export function KontaktPage({
     <SiteShell>
       <main>
         {/* 01 Hero */}
-        <section className="relative overflow-hidden bg-brand">
-          <div
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,#123a6b_0%,#1b4f8c_48%,#1f5a9e_100%)]"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute -left-24 top-0 h-[70%] w-[50%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08)_0%,transparent_70%)]"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute -right-16 bottom-0 h-[55%] w-[45%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.12)_0%,transparent_70%)]"
-            aria-hidden
-          />
-          <div className="relative mx-auto max-w-6xl px-6 pb-12 pt-10 sm:px-8 sm:pb-14 sm:pt-14">
+        <section className="relative min-h-[min(85vh,52rem)] overflow-hidden border-b border-border">
+          <HeroBackdrop />
+          <div className="relative mx-auto flex min-h-[min(85vh,52rem)] max-w-6xl flex-col justify-center px-6 py-20 sm:px-8 sm:py-28">
             <nav
               aria-label="Brotkrumen"
               className="mb-8 text-sm text-white/55 sm:mb-10"
@@ -87,6 +74,11 @@ export function KontaktPage({
                 {kontaktHero.lead}
               </p>
             </Reveal>
+            <Reveal variant="slide" delay={0.12}>
+              <div className="mt-8">
+                <InquiryActions inquiry={inquiries.allgemein} tone="dark" />
+              </div>
+            </Reveal>
             <Reveal variant="fade" delay={0.14}>
               <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm font-medium text-white/70 sm:text-base md:justify-start">
                 {kontaktHero.trust.map((item, index) => (
@@ -112,8 +104,6 @@ export function KontaktPage({
             <div className="order-1 lg:order-2 lg:col-span-7">
               <Reveal variant="slide">
                 <ContactForm
-                  initialTopic={initialTopic}
-                  initialHasWebsite={initialHasWebsite}
                   headline={formHeadline}
                   lead={formLead}
                   messagePlaceholder={messagePlaceholder}
@@ -167,11 +157,11 @@ export function KontaktPage({
                         E-Mail
                       </p>
                       <a
-                        href={`mailto:${siteConfig.email}`}
+                        href={`mailto:${inquiryEmail}`}
                         className="mt-1.5 inline-flex min-h-11 items-center gap-2 break-all text-base font-medium text-ink transition-motion hover:text-brand sm:text-lg"
                       >
                         <Mail className="size-4 shrink-0 text-brand" aria-hidden />
-                        {siteConfig.email}
+                        {inquiryEmail}
                       </a>
                     </div>
                     <div>
@@ -179,7 +169,7 @@ export function KontaktPage({
                         WhatsApp
                       </p>
                       <a
-                        href={siteConfig.whatsappHref}
+                        href={`${siteConfig.whatsappHref}?text=${encodeURIComponent(inquiries.allgemein.whatsappText)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="mt-1.5 inline-flex min-h-11 items-center gap-2 text-lg font-medium text-ink transition-motion hover:text-brand"
@@ -309,7 +299,7 @@ export function KontaktPage({
             <Reveal variant="slide">
               <SectionHeader
                 eyebrow="Vor dem ersten Gespräch"
-                title="Sie müssen nicht perfekt vorbereitet sein."
+                title="Du musst nicht perfekt vorbereitet sein."
               />
             </Reveal>
             <Reveal variant="slide" delay={0.08}>
@@ -353,10 +343,10 @@ export function KontaktPage({
                     <dt className="text-sm text-white/55">E-Mail</dt>
                     <dd>
                       <a
-                        href={`mailto:${siteConfig.email}`}
+                        href={`mailto:${inquiryEmail}`}
                         className="mt-1 inline-flex min-h-11 items-center justify-center break-all text-lg font-medium text-white transition-motion hover:text-cta"
                       >
-                        {siteConfig.email}
+                        {inquiryEmail}
                       </a>
                     </dd>
                   </div>
@@ -375,7 +365,7 @@ export function KontaktPage({
                   {kontaktClosing.callCta}
                 </Button>
                 <Button
-                  href={`mailto:${siteConfig.email}`}
+                  href={`mailto:${inquiryEmail}`}
                   variant="secondary"
                   size="lg"
                   icon={<Mail className="size-5" aria-hidden />}

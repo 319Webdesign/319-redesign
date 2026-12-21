@@ -1,11 +1,12 @@
+import { HeroSection } from "@/components/home/HeroSection";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { CompactOfferCards } from "@/components/offers";
 import {
-  Button,
   CtaBlock,
   Reveal,
-  SectionHeader,
   ServiceItem,
 } from "@/components/ui";
+import { inquiries } from "@/data/offers";
 import { getServicePath, serviceLandings } from "@/data/services";
 import { siteConfig } from "@/data/site";
 import { breadcrumbJsonLd, JsonLd } from "@/lib/json-ld";
@@ -69,57 +70,49 @@ export default function LeistungenPage() {
         ])}
       />
       <main>
-        <section className="border-b border-border bg-[linear-gradient(180deg,#ffffff_0%,#f4f7fb_100%)]">
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-28">
-            <Reveal variant="slide">
-              <SectionHeader
-                eyebrow="Leistungen"
-                title="Was ich für deinen Betrieb umsetze"
-                lead="Klare Angebote für Handwerk und regionale Unternehmen — von Webdesign bis lokaler Sichtbarkeit."
-                as="h1"
-                className="mx-auto text-center md:mx-0 md:text-left"
-              />
-            </Reveal>
-            <Reveal variant="fade" delay={0.08}>
-              <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-ink-muted md:mx-0 sm:text-lg">
-                Regionale Schwerpunkte sind{" "}
-                <Link
-                  href="/webdesign/darmstadt"
-                  className="font-medium text-brand underline-offset-4 transition-motion hover:underline"
-                >
-                  professionelles Webdesign in Darmstadt
-                </Link>{" "}
-                und{" "}
-                <Link
-                  href="/seo-darmstadt"
-                  className="font-medium text-brand underline-offset-4 transition-motion hover:underline"
-                >
-                  Suchmaschinenoptimierung in Darmstadt
-                </Link>
-                . Für Handwerksbetriebe gibt es{" "}
-                <Link
-                  href="/webdesign-handwerker"
-                  className="font-medium text-brand underline-offset-4 transition-motion hover:underline"
-                >
-                  Webdesign für Handwerker
-                </Link>
-                .
-              </p>
-            </Reveal>
-            <Reveal variant="fade" delay={0.1}>
-              <div className="mt-10 flex justify-center md:justify-start">
-                <Button
-                  href="/kontakt"
-                  variant="primary"
-                  size="lg"
-                  className="w-full md:w-auto"
-                >
-                  Kostenloses Erstgespräch
-                </Button>
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        <HeroSection
+          eyebrow="Leistungen"
+          headline="Was ich für deinen Betrieb umsetze"
+          lead="Klare Angebote für Handwerk und regionale Unternehmen — von Webdesign bis lokaler Sichtbarkeit."
+          inquiry={inquiries.allgemein}
+          showTrust={false}
+          breadcrumbs={[
+            { label: "Start", href: "/" },
+            { label: "Leistungen" },
+          ]}
+        >
+          <Reveal variant="fade" delay={0.08}>
+            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/75 md:mx-0 sm:text-lg">
+              Regionale Schwerpunkte sind{" "}
+              <Link
+                href="/webdesign/darmstadt"
+                className="font-medium text-white underline-offset-4 transition-motion hover:underline"
+              >
+                professionelles Webdesign in Darmstadt
+              </Link>{" "}
+              und{" "}
+              <Link
+                href="/seo-darmstadt"
+                className="font-medium text-white underline-offset-4 transition-motion hover:underline"
+              >
+                Suchmaschinenoptimierung in Darmstadt
+              </Link>
+              . Für Handwerksbetriebe gibt es{" "}
+              <Link
+                href="/webdesign-handwerker"
+                className="font-medium text-white underline-offset-4 transition-motion hover:underline"
+              >
+                Webdesign für Handwerker
+              </Link>
+              .
+            </p>
+          </Reveal>
+        </HeroSection>
+
+        <CompactOfferCards
+          title="Angebote schnell unterscheiden"
+          lead="Preis, Ergebnis und der Weg zur passenden Detailseite."
+        />
 
         <section className="border-b border-border bg-bg">
           <div className="mx-auto max-w-6xl px-6 py-10 sm:px-8 sm:py-14">
@@ -139,8 +132,8 @@ export default function LeistungenPage() {
 
         <CtaBlock
           title="Nicht sicher, welche Leistung du brauchst?"
-          lead="Im Erstgespräch klären wir das in 20 Minuten — ehrlich und ohne Verkaufsshow."
-          whatsappHref={siteConfig.whatsappHref}
+          lead="Schreib mir kurz dein Vorhaben. Ich sage dir, welches Angebot dazu passt."
+          inquiry={inquiries.allgemein}
           phoneHref={siteConfig.phoneHref}
           phoneLabel={siteConfig.phone}
         />

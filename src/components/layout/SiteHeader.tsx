@@ -271,68 +271,83 @@ export function SiteHeader() {
                             key={category.id}
                             className="overflow-hidden rounded-xl"
                           >
-                            <button
-                              type="button"
+                            <div
                               className={cn(
-                                "flex w-full items-start gap-3 px-3 py-3 text-left transition-colors",
-                                isOpen
-                                  ? "bg-[#F8FAFC] text-brand"
-                                  : "text-ink hover:bg-[#F8FAFC]",
+                                "flex items-start gap-1 rounded-xl",
+                                isOpen ? "bg-[#F8FAFC]" : "hover:bg-[#F8FAFC]",
                               )}
-                              aria-expanded={isOpen}
-                              onClick={() =>
-                                setMobileActiveCategory(
-                                  isOpen ? null : category.id,
-                                )
-                              }
                             >
-                              <Icon
+                              <Link
+                                href={category.href}
+                                onClick={closeMobile}
                                 className={cn(
-                                  "mt-0.5 size-[18px] shrink-0",
-                                  isOpen ? "text-brand" : "text-ink-muted",
+                                  "flex min-w-0 flex-1 items-start gap-3 px-3 py-3 text-left transition-colors",
+                                  isOpen ? "text-brand" : "text-ink",
                                 )}
-                                strokeWidth={1.5}
-                                aria-hidden
-                              />
-                              <span className="min-w-0 flex-1">
-                                <span
+                              >
+                                <Icon
                                   className={cn(
-                                    "block text-base font-medium",
-                                    isOpen ? "text-brand" : "text-ink",
+                                    "mt-0.5 size-[18px] shrink-0",
+                                    isOpen ? "text-brand" : "text-ink-muted",
                                   )}
-                                >
-                                  {category.title}
+                                  strokeWidth={1.5}
+                                  aria-hidden
+                                />
+                                <span className="min-w-0 flex-1">
+                                  <span
+                                    className={cn(
+                                      "block text-base font-medium",
+                                      isOpen ? "text-brand" : "text-ink",
+                                    )}
+                                  >
+                                    {category.title}
+                                  </span>
+                                  <span className="mt-0.5 block text-sm text-ink-muted">
+                                    {category.shortDescription}
+                                  </span>
                                 </span>
-                                <span className="mt-0.5 block text-sm text-ink-muted">
-                                  {category.shortDescription}
-                                </span>
-                              </span>
-                              <ChevronDown
-                                className={cn(
-                                  "mt-1 size-4 shrink-0 text-ink-subtle transition-motion",
-                                  isOpen && "rotate-180 text-brand",
-                                )}
-                                aria-hidden
-                              />
-                            </button>
+                              </Link>
+                              <button
+                                type="button"
+                                className="mr-2 mt-2 inline-flex size-9 shrink-0 items-center justify-center rounded-md text-ink-subtle"
+                                aria-expanded={isOpen}
+                                aria-label={`${category.title} Unterleistungen`}
+                                onClick={() =>
+                                  setMobileActiveCategory(
+                                    isOpen ? null : category.id,
+                                  )
+                                }
+                              >
+                                <ChevronDown
+                                  className={cn(
+                                    "size-4 transition-motion",
+                                    isOpen && "rotate-180 text-brand",
+                                  )}
+                                  aria-hidden
+                                />
+                              </button>
+                            </div>
 
                             {isOpen ? (
                               <div className="space-y-4 bg-[#F8FAFC] px-3 pb-4 pt-1">
                                 <p className="pl-[30px] text-sm leading-relaxed text-ink-muted">
                                   {category.description}
                                 </p>
-                                <ul className="space-y-2 pl-[30px]">
+                                <ul className="space-y-1 pl-[30px]">
                                   {category.features.map((feature) => (
-                                    <li
-                                      key={feature}
-                                      className="flex items-center gap-2 text-sm text-ink"
-                                    >
-                                      <Check
-                                        className="size-3.5 shrink-0 text-brand"
-                                        strokeWidth={2}
-                                        aria-hidden
-                                      />
-                                      {feature}
+                                    <li key={feature.href}>
+                                      <Link
+                                        href={feature.href}
+                                        onClick={closeMobile}
+                                        className="flex items-center gap-2 rounded-lg py-1.5 text-sm text-ink transition-colors hover:text-brand"
+                                      >
+                                        <Check
+                                          className="size-3.5 shrink-0 text-brand"
+                                          strokeWidth={2}
+                                          aria-hidden
+                                        />
+                                        {feature.label}
+                                      </Link>
                                     </li>
                                   ))}
                                 </ul>
@@ -355,6 +370,13 @@ export function SiteHeader() {
                         <p className="text-xs leading-relaxed text-ink-subtle">
                           {leistungenMegaMenu.footer.text}
                         </p>
+                        <Link
+                          href={leistungenMegaMenu.footer.overviewHref}
+                          onClick={closeMobile}
+                          className="inline-flex text-sm font-medium text-brand"
+                        >
+                          {leistungenMegaMenu.footer.overviewLabel}
+                        </Link>
                         <Button
                           href={leistungenMegaMenu.footer.ctaHref}
                           variant="primary"

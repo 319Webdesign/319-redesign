@@ -1,3 +1,4 @@
+import { HeroBackdrop } from "@/components/home/HeroBackdrop";
 import { SiteShell } from "@/components/layout/SiteShell";
 import {
   Button,
@@ -33,20 +34,9 @@ export function UeberMichPage() {
     <SiteShell>
       <main>
         {/* 01 Hero */}
-        <section className="relative overflow-hidden bg-brand">
-          <div
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,#123a6b_0%,#1b4f8c_48%,#1f5a9e_100%)]"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute -left-24 top-0 h-[70%] w-[50%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08)_0%,transparent_70%)]"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute -right-16 bottom-0 h-[55%] w-[45%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.12)_0%,transparent_70%)]"
-            aria-hidden
-          />
-          <div className="relative mx-auto max-w-6xl px-6 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:pb-24">
+        <section className="relative min-h-[min(85vh,52rem)] overflow-hidden border-b border-border">
+          <HeroBackdrop />
+          <div className="relative mx-auto flex min-h-[min(85vh,52rem)] max-w-6xl flex-col justify-center px-6 py-20 sm:px-8 sm:py-28">
             <nav
               aria-label="Brotkrumen"
               className="mb-10 text-sm text-white/55 sm:mb-12"

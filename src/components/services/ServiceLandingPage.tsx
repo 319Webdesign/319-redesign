@@ -6,7 +6,10 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { SiteShell } from "@/components/layout/SiteShell";
 import {
-  Button,
+  getServiceOfferConfig,
+  ServiceOfferSection,
+} from "@/components/offers";
+import {
   CtaBlock,
   FaqAccordion,
   ProjectCard,
@@ -20,6 +23,7 @@ import {
   serviceProcessSteps,
   type ServiceLanding,
 } from "@/data/services";
+import { inquiries } from "@/data/offers";
 import { siteConfig } from "@/data/site";
 import { serviceSections } from "@/components/services/sections";
 import Link from "next/link";
@@ -28,100 +32,29 @@ export function ServiceLandingPage({ service }: { service: ServiceLanding }) {
   const related = getRelatedProjects(service.relatedProjectHrefs);
   const hideHeroMedia = service.hero.hideMedia === true;
   const ExtraSections = serviceSections[service.slug];
+  const offer = getServiceOfferConfig(service.slug);
+  const inquiry = offer?.inquiry ?? inquiries.allgemein;
 
   return (
     <SiteShell>
       <main>
-        {hideHeroMedia ? (
-          <HeroSection
-            eyebrow={service.hero.eyebrow}
-            headline={service.hero.headline}
-            lead={service.hero.lead}
-            primaryCta={service.hero.primaryCta}
-            secondaryCta={service.hero.secondaryCta}
-            secondaryHref={service.hero.secondaryHref}
-            equalButtons
-            breadcrumbs={[
-              { label: "Start", href: "/" },
-              { label: "Leistungen", href: "/leistungen" },
-              { label: service.title },
-            ]}
-          />
-        ) : (
-        <section className="relative overflow-hidden border-b border-border">
-          <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_80%_0%,_#d6e4f5_0%,_transparent_55%),linear-gradient(180deg,_#ffffff_0%,_#f4f7fb_100%)]"
-            aria-hidden
-          />
-          <div className="relative mx-auto max-w-6xl px-6 pb-16 pt-10 sm:px-8 sm:pb-24 sm:pt-14">
-            <nav aria-label="Brotkrumen" className="mb-8 text-sm text-ink-subtle">
-              <ol className="flex flex-wrap items-center gap-2">
-                <li>
-                  <Link href="/" className="transition-motion hover:text-brand">
-                    Start
-                  </Link>
-                </li>
-                <li aria-hidden>/</li>
-                <li>
-                  <Link
-                    href="/leistungen"
-                    className="transition-motion hover:text-brand"
-                  >
-                    Leistungen
-                  </Link>
-                </li>
-                <li aria-hidden>/</li>
-                <li className="text-ink-muted">{service.title}</li>
-              </ol>
-            </nav>
+        <HeroSection
+          eyebrow={service.hero.eyebrow}
+          headline={service.hero.headline}
+          lead={service.hero.lead}
+          primaryCta={service.hero.primaryCta}
+          secondaryCta={service.hero.secondaryCta}
+          secondaryHref={service.hero.secondaryHref}
+          inquiry={inquiry}
+          equalButtons
+          breadcrumbs={[
+            { label: "Start", href: "/" },
+            { label: "Leistungen", href: "/leistungen" },
+            { label: service.title },
+          ]}
+        />
 
-            <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
-              <div className="text-center lg:col-span-6 lg:text-left">
-                <Reveal variant="fade">
-                  <p className="text-sm font-medium uppercase tracking-[0.12em] text-brand">
-                    {service.hero.eyebrow}
-                  </p>
-                </Reveal>
-                <Reveal variant="slide" delay={0.05}>
-                  <h1 className="mt-4 text-balance font-display text-4xl font-medium tracking-tight text-ink sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
-                    {service.hero.headline}
-                  </h1>
-                </Reveal>
-                <Reveal variant="slide" delay={0.1}>
-                  <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-ink-muted sm:text-xl lg:mx-0">
-                    {service.hero.lead}
-                  </p>
-                </Reveal>
-                <Reveal variant="slide" delay={0.16}>
-                  <div className="mt-8 flex flex-col gap-3 md:flex-row md:flex-wrap">
-                    <Button
-                      href="/kontakt"
-                      variant="primary"
-                      size="lg"
-                      className="w-full md:w-auto"
-                    >
-                      {service.hero.primaryCta}
-                    </Button>
-                    <Button
-                      href={service.hero.secondaryHref}
-                      variant="secondary"
-                      size="lg"
-                      className="w-full md:w-auto"
-                    >
-                      {service.hero.secondaryCta}
-                    </Button>
-                  </div>
-                </Reveal>
-              </div>
-              <div className="lg:col-span-6">
-                <Reveal variant="scale" delay={0.12}>
-                  <DeviceMockup variant="brand" label={service.title} />
-                </Reveal>
-              </div>
-            </div>
-          </div>
-        </section>
-        )}
+        <ServiceOfferSection slug={service.slug} />
 
         {/* Problem */}
         <section className="border-b border-border bg-bg-soft">
@@ -340,8 +273,7 @@ export function ServiceLandingPage({ service }: { service: ServiceLanding }) {
         <CtaBlock
           title={service.cta.title}
           lead={service.cta.lead}
-          primaryLabel={service.cta.primaryLabel ?? service.hero.primaryCta}
-          whatsappHref={siteConfig.whatsappHref}
+          inquiry={inquiry}
           phoneHref={siteConfig.phoneHref}
           phoneLabel={siteConfig.phone}
         />

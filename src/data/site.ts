@@ -37,6 +37,11 @@ export type LeistungenMegaIcon =
   | "settings"
   | "shield";
 
+export type LeistungenMegaLink = {
+  label: string;
+  href: string;
+};
+
 export type LeistungenMegaCategory = {
   id: string;
   title: string;
@@ -45,7 +50,7 @@ export type LeistungenMegaCategory = {
   href: string;
   headline: string;
   description: string;
-  features: readonly string[];
+  features: readonly LeistungenMegaLink[];
   ctaLabel: string;
 };
 
@@ -63,10 +68,14 @@ export const leistungenMegaMenu = {
       description:
         "Individuelle Unternehmenswebsites, die professionell wirken, gefunden werden können und Besucher zur Kontaktaufnahme führen.",
       features: [
-        "Unternehmenswebsites",
-        "Landingpages",
-        "Onepager",
-        "Website-Redesign",
+        { label: "Webdesign", href: "/webdesign" },
+        { label: "Website Relaunch", href: "/website-relaunch" },
+        { label: "Webdesign für Handwerker", href: "/webdesign-handwerker" },
+        {
+          label: "Webdesign für Immobilienmakler",
+          href: "/immobilienmakler-webdesign",
+        },
+        { label: "Webdesign Darmstadt", href: "/webdesign/darmstadt" },
       ],
       ctaLabel: "Mehr über Webdesign",
     },
@@ -80,10 +89,16 @@ export const leistungenMegaMenu = {
       description:
         "Lokale Suchmaschinenoptimierung für Unternehmen, die regional gefunden werden möchten – verständlich und ohne Ranking-Garantien.",
       features: [
-        "Lokale SEO",
-        "Google Unternehmensprofil",
-        "Keyword-Recherche",
-        "Standortseiten",
+        { label: "Lokale SEO", href: "/lokale-seo" },
+        {
+          label: "Google Unternehmensprofil",
+          href: "/leistungen/google-unternehmensprofil",
+        },
+        {
+          label: "Bestehende Website verbessern",
+          href: "/website-optimierung",
+        },
+        { label: "SEO Darmstadt", href: "/seo-darmstadt" },
       ],
       ctaLabel: "Mehr über SEO",
     },
@@ -96,13 +111,7 @@ export const leistungenMegaMenu = {
       headline: "Ein professioneller Markenauftritt.",
       description:
         "Vom Logo bis zur HTML-E-Mail-Signatur entsteht ein einheitlicher Unternehmensauftritt.",
-      features: [
-        "Corporate Design",
-        "Farbwelt",
-        "Typografie",
-        "HTML-E-Mail-Signaturen",
-        "Visitenkarten",
-      ],
+      features: [{ label: "Corporate Design", href: "/corporate-design" }],
       ctaLabel: "Mehr über Corporate Design",
     },
     {
@@ -114,13 +123,7 @@ export const leistungenMegaMenu = {
       headline: "Digitale Prozesse vereinfachen.",
       description:
         "Praktische Lösungen für mehr Effizienz im Arbeitsalltag.",
-      features: [
-        "Kontaktformulare",
-        "Terminbuchung",
-        "Newsletter",
-        "CRM-Anbindungen",
-        "Automatisierungen",
-      ],
+      features: [{ label: "Digitale Lösungen", href: "/digitale-loesungen" }],
       ctaLabel: "Mehr über digitale Lösungen",
     },
     {
@@ -132,12 +135,14 @@ export const leistungenMegaMenu = {
       headline: "Auch nach dem Livegang für Sie da.",
       description:
         "Langfristige Betreuung, Wartung und technische Unterstützung.",
-      features: ["Updates", "Backups", "Wartung", "Hosting-Beratung", "Support"],
+      features: [{ label: "Website-Betreuung", href: "/betreuung" }],
       ctaLabel: "Betreuung ansehen",
     },
   ] satisfies readonly LeistungenMegaCategory[],
   footer: {
     text: "Nicht sicher, welche Leistung zu Ihrem Projekt passt?",
+    overviewLabel: "Alle Leistungen ansehen",
+    overviewHref: "/leistungen",
     ctaLabel: "Kostenloses Erstgespräch vereinbaren",
     ctaHref: "/kontakt",
   },

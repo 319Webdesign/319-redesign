@@ -1,9 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
+import { HeroBackdrop } from "@/components/home/HeroBackdrop";
+import { InquiryActions } from "@/components/offers/InquiryActions";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import type { OfferInquiry } from "@/data/offers";
 import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/cn";
+import type { ReactNode } from "react";
 
 export type HeroBreadcrumb = {
   label: string;
@@ -21,6 +24,8 @@ export type HeroSectionProps = {
   showTrust?: boolean;
   breadcrumbs?: readonly HeroBreadcrumb[];
   equalButtons?: boolean;
+  inquiry?: OfferInquiry;
+  children?: ReactNode;
 };
 
 export function HeroSection({
@@ -34,22 +39,12 @@ export function HeroSection({
   showTrust = true,
   breadcrumbs,
   equalButtons = false,
+  inquiry,
+  children,
 }: HeroSectionProps = {}) {
   return (
     <section className="relative min-h-[min(85vh,52rem)] overflow-hidden border-b border-border">
-      <Image
-        src="/hero.png"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        quality={75}
-        className="object-cover object-[68%_85%]"
-      />
-      <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(105deg,_rgba(18,58,107,0.94)_0%,_rgba(27,79,140,0.82)_38%,_rgba(27,79,140,0.4)_68%,_rgba(15,30,55,0.25)_100%)]"
-        aria-hidden
-      />
+      <HeroBackdrop />
       <div className="relative mx-auto flex min-h-[min(85vh,52rem)] max-w-6xl flex-col justify-center px-6 py-20 sm:px-8 sm:py-28">
         {breadcrumbs && breadcrumbs.length > 0 ? (
           <nav
@@ -99,35 +94,42 @@ export function HeroSection({
               {lead}
             </p>
           </Reveal>
+          {children}
           <Reveal variant="slide" delay={0.12}>
-            <div
-              className={cn(
-                "mt-8 gap-3",
-                equalButtons
-                  ? "mx-auto grid w-full max-w-xl grid-cols-1 sm:grid-cols-2 md:mx-0"
-                  : "flex flex-col md:flex-row md:flex-wrap",
-              )}
-            >
-              <Button
-                href={primaryHref}
-                variant="primary"
-                size="md"
-                className={equalButtons ? "w-full" : "w-full md:w-auto"}
-              >
-                {primaryCta}
-              </Button>
-              <Button
-                href={secondaryHref}
-                variant="secondary"
-                size="md"
+            {inquiry ? (
+              <div className="mt-8">
+                <InquiryActions inquiry={inquiry} tone="dark" size="md" />
+              </div>
+            ) : (
+              <div
                 className={cn(
-                  "border-white/70 text-white hover:bg-white/10 hover:text-white",
-                  equalButtons ? "w-full" : "w-full md:w-auto",
+                  "mt-8 gap-3",
+                  equalButtons
+                    ? "mx-auto grid w-full max-w-xl grid-cols-1 sm:grid-cols-2 md:mx-0"
+                    : "flex flex-col md:flex-row md:flex-wrap",
                 )}
               >
-                {secondaryCta}
-              </Button>
-            </div>
+                <Button
+                  href={primaryHref}
+                  variant="primary"
+                  size="md"
+                  className={equalButtons ? "w-full" : "w-full md:w-auto"}
+                >
+                  {primaryCta}
+                </Button>
+                <Button
+                  href={secondaryHref}
+                  variant="secondary"
+                  size="md"
+                  className={cn(
+                    "border-white/70 text-white hover:bg-white/10 hover:text-white",
+                    equalButtons ? "w-full" : "w-full md:w-auto",
+                  )}
+                >
+                  {secondaryCta}
+                </Button>
+              </div>
+            )}
           </Reveal>
           {showTrust ? (
             <Reveal variant="fade" delay={0.22}>

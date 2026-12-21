@@ -1,6 +1,6 @@
 /**
  * Inhalte der Landingpage /website-optimierung.
- * Sie-Ansprache, aus Maiks Ich-Perspektive.
+ * Du-Ansprache, aus Maiks Ich-Perspektive.
  */
 
 export const websiteOptimierungPath = "/website-optimierung";
@@ -13,17 +13,17 @@ export const websiteOptimierungContactHref =
 export const websiteOptimierungMeta = {
   title: "Bestehende Website verbessern lassen | 319Webdesign",
   description:
-    "Ihre Website steht bereits? Ich verbessere Leistungsseiten, Kontaktwege und Formulare. Anfrageweg ab 229 € einmalig. Für Betriebe im Raum Trebur und Groß-Gerau.",
+    "Bestehende Leistungsseite überarbeiten lassen: Prüfung, konkrete Änderungen an Titel, Inhalt und internen Links. SEO-Optimierung ab 329 €.",
 } as const;
 
 /** Kurztext für die Leistungsübersicht. */
 export const websiteOptimierungCardLead =
-  "Ihre Website steht bereits? Ich verbessere gezielt den Anfrageweg, eine Leistungsseite oder einen anderen vereinbarten Bereich. Einstieg ab 229 € einmalig.";
+  "Deine Website steht bereits? Ich prüfe eine bestehende Leistungsseite und überarbeite sie konkret. SEO-Optimierung ab 329 €.";
 
 export const websiteOptimierungHero = {
-  headline: "Bestehende Website verbessern lassen",
-  lead: "Ihre Website steht bereits? Ich helfe Ihnen, konkrete Stellen zu verbessern. Zum Beispiel mache ich den Weg zur Anfrage einfacher, überarbeite eine unklare Leistungsseite oder ergänze passende Projektbeispiele. Nach einem kurzen Blick auf Ihre Website sage ich Ihnen, was sich in Ihrem aktuellen System umsetzen lässt.",
-  primaryCta: "Website und Anliegen schicken",
+  headline: "Bestehende Leistungsseite überarbeiten lassen",
+  lead: "Deine Website steht bereits? Ich prüfe eine bestehende Leistungsseite und verbessere Titel, Überschriften, Inhalte und interne Links. Du bekommst die überarbeitete Seite und eine kurze Zusammenfassung der Änderungen.",
+  primaryCta: "Per E-Mail anfragen",
   primaryHref: websiteOptimierungContactHref,
   secondaryCta: "Beispiel ansehen",
   secondaryHref: "#praxisbeispiel",
@@ -34,8 +34,8 @@ export const websiteOptimierungExampleId = "praxisbeispiel";
 export const websiteOptimierungOfferId = "anfrageweg";
 
 export const websiteOptimierungCases = {
-  title: "Was möchten Sie auf Ihrer Website verbessern?",
-  lead: "Sie können Ihre Website überarbeiten lassen, ohne sie neu zu bauen. Oft reicht es, eine Firmenwebsite an genau der Stelle zu verbessern, die im Alltag stört.",
+  title: "Was möchtest du auf deiner Website verbessern?",
+  lead: "Du kannst deine Website überarbeiten lassen, ohne sie neu zu bauen. Oft reicht es, eine Firmenwebsite an genau der Stelle zu verbessern, die im Alltag stört.",
   items: [
     {
       title: "Anfrageweg vereinfachen",
@@ -44,7 +44,7 @@ export const websiteOptimierungCases = {
       change:
         "Ich setze einen passenden Anfrage-Button direkt bei der Leistung. Wenn das System es unterstützt, wähle ich das Anliegen im vorhandenen Formular vor.",
       benefit:
-        "So lässt sich der Anfrageweg auf der Website verbessern. Sie erkennen beim Eingang, welche Leistung gemeint ist.",
+        "So lässt sich der Anfrageweg auf der Website verbessern. Du erkennst beim Eingang, welche Leistung gemeint ist.",
     },
     {
       title: "Eine Leistung verständlicher darstellen",
@@ -53,7 +53,7 @@ export const websiteOptimierungCases = {
       change:
         "Ich überarbeite die vorhandene Leistungsseite so, dass Interessenten den Leistungsumfang und das Einsatzgebiet einschätzen und gezielt anfragen können.",
       benefit:
-        "Wer die Leistung sucht, erkennt schneller, ob Ihr Betrieb passt, und findet direkt den passenden Anfrageweg.",
+        "Wer die Leistung sucht, erkennt schneller, ob dein Betrieb passt, und findet direkt den passenden Anfrageweg.",
     },
     {
       title: "Projekte oder Stellen besser zeigen",
@@ -68,23 +68,23 @@ export const websiteOptimierungCases = {
     },
   ],
   feasibility:
-    "Eine WordPress-Website überarbeiten, eine Next.js-Seite anpassen oder einen Website-Baukasten ergänzen kommt grundsätzlich infrage. Auch selbst erstellte oder KI-unterstützt erstellte Websites. Sie können Ihre Homepage optimieren lassen, wenn sich die gewünschte Änderung umsetzen lässt. Das hängt von System, Zugängen und vorhandenen Funktionen ab.",
+    "Eine WordPress-Website überarbeiten, eine Next.js-Seite anpassen oder einen Website-Baukasten ergänzen kommt grundsätzlich infrage. Auch selbst erstellte oder KI-unterstützt erstellte Websites. Du kannst deine Homepage optimieren lassen, wenn sich die gewünschte Änderung umsetzen lässt. Das hängt von System, Zugängen und vorhandenen Funktionen ab.",
   region:
     "Ich unterstütze damit regionale Unternehmen im Rhein-Main-Gebiet, vor allem mit Website-Optimierung für Handwerksbetriebe in Trebur und im Raum Groß-Gerau und Darmstadt.",
 } as const;
 
 export const websiteOptimierungOffer = {
-  title: "Anfrageweg auf einer Leistungsseite verbessern",
-  price: "Ab 229 € einmalig für einen einfachen Fall.",
-  includesLabel: "Vereinbarter Umfang",
+  title: "SEO-Optimierung einer bestehenden Leistungsseite",
+  price: "Ab 329 €",
+  includesLabel: "Das bekommst du",
   includes: [
-    "Eine bestehende Leistungsseite und ihren Anfrageweg am Smartphone prüfen.",
-    "Einen kurzen Hinweis und einen passenden Anfrage-Button ergänzen.",
-    "Das Anliegen im vorhandenen Formular vorauswählen, sofern das technisch möglich ist.",
-    "Den Weg vom Klick am Smartphone bis zum Eingang einer Testanfrage prüfen.",
+    "Prüfung einer bestehenden Leistungsseite.",
+    "Je nach Befund: Seitentitel, Meta-Beschreibung, Überschriften, Inhalte und interne Links.",
+    "Ergänzung relevanter Kundenfragen, Einsatzgebiete oder echter Projektbeispiele, wenn passende Informationen vorliegen.",
+    "Eine kurze Zusammenfassung der umgesetzten Änderungen.",
   ],
-  note: "Den Festpreis bestätige ich, nachdem ich Website, Zugang und Formular geprüft habe. Ein neues Formular, individuelle Entwicklung und Änderungen an mehreren Seiten kalkuliere ich separat. Der Einstiegspreis gilt für dieses konkrete Paket. Andere Optimierungen bekommen ein Angebot nach Aufwand.",
-  cta: "Anfrageweg besprechen",
+  note: "Der Einstieg gilt für eine bestehende Leistungsseite. Weitere Seiten, ein neues Formular oder technische Sonderfälle kalkuliere ich nach Sichtung. Google und KI-Suchen lesen Titel, Überschriften und Seitentext. Eine bestimmte Platzierung oder Empfehlung lässt sich daraus nicht ableiten.",
+  cta: "Per E-Mail anfragen",
   ctaHref: websiteOptimierungContactHref,
 } as const;
 
@@ -154,24 +154,24 @@ export const websiteOptimierungFaq: WebsiteOptimierungFaqItem[] = [
   {
     question: "Kann ich meine bestehende Website behalten?",
     answer:
-      "Ja. Sie können Ihre bestehende Website optimieren lassen und behalten Domain, System und alle Seiten, die wir nicht anfassen. Einen kompletten Neubau brauche ich dafür nicht.",
+      "Ja. Du kannst deine bestehende Website optimieren lassen und behältst Domain, System und alle Seiten, die ich nicht anfasse. Einen kompletten Neubau brauche ich dafür nicht.",
   },
   {
     question:
-      "Arbeiten Sie auch mit WordPress, Next.js und Website-Baukästen?",
+      "Arbeitest du auch mit WordPress, Next.js und Website-Baukästen?",
     answer:
       "Ja. WordPress, Next.js, Website-Baukästen und auch selbst oder mit KI erstellte Seiten kommen grundsätzlich infrage. Ob sich die gewünschte Änderung umsetzen lässt, hängt vom System, den Zugängen und den vorhandenen Funktionen ab.",
   },
   {
     question:
-      "Kann ich nur eine einzelne Leistungsseite oder mein Kontaktformular verbessern lassen?",
+      "Kann ich nur eine einzelne Leistungsseite verbessern lassen?",
     answer:
       "Ja. Sie können nur eine einzelne Leistungsseite verbessern oder das Kontaktformular optimieren. Die übrige Website bleibt, wie sie ist.",
   },
   {
-    question: "Was ist im Preis ab 229 € enthalten?",
+    question: "Was ist im Preis ab 329 € enthalten?",
     answer:
-      "Der Preis gilt für einen einfachen Anfrageweg auf einer bestehenden Leistungsseite. Ich prüfe die Seite am Smartphone, ergänze einen kurzen Hinweis und einen passenden Anfrage-Button und wähle das Anliegen im vorhandenen Formular vor, wenn das technisch möglich ist. Danach prüfe ich den Weg bis zum Eingang einer Testanfrage. Den Festpreis bestätige ich nach einem Blick auf Website, Zugang und Formular. Ein neues Formular, individuelle Entwicklung und Änderungen an mehreren Seiten kalkuliere ich separat.",
+      "Der Einstieg umfasst die Prüfung und konkrete Überarbeitung einer bestehenden Leistungsseite. Je nach Befund verbessere ich Seitentitel, Meta-Beschreibung, Überschriften, Inhalte und interne Links. Wenn passende Informationen vorliegen, kann ich Kundenfragen, Einsatzgebiete oder echte Projektbeispiele ergänzen. Eine kurze Zusammenfassung der Änderungen ist enthalten.",
     links: [
       {
         label: "Umfang des Einstiegsangebots",
@@ -180,9 +180,9 @@ export const websiteOptimierungFaq: WebsiteOptimierungFaqItem[] = [
     ],
   },
   {
-    question: "Welche Zugänge brauchen Sie für die Umsetzung?",
+    question:       "Welche Zugänge brauchst du für die Umsetzung?",
     answer:
-      "In der Regel Zugang zum Website-System, also zum Beispiel zu WordPress oder zum Baukasten, und bei Bedarf zum Formular. Welche Zugänge genau nötig sind, sage ich Ihnen nach der Prüfung. Zugangsdaten brauche ich erst, wenn Sie den Umfang freigegeben haben.",
+      "In der Regel Zugang zum Website-System, also zum Beispiel zu WordPress oder zum Baukasten. Welche Zugänge genau nötig sind, sage ich dir nach der Prüfung. Zugangsdaten brauche ich erst, wenn du den Umfang freigegeben hast.",
   },
   {
     question: "Kann ich nach der Änderung meine Inhalte weiterhin selbst pflegen?",
@@ -215,8 +215,8 @@ export const websiteOptimierungRelated = {
 } as const;
 
 export const websiteOptimierungClosing = {
-  title: "Was soll auf Ihrer Website einfacher werden?",
-  lead: "Schicken Sie mir den Link zu Ihrer Website und schreiben Sie in ein bis zwei Sätzen, was Sie verbessern möchten.",
-  cta: "Website und Anliegen schicken",
+  title: "Welche Leistungsseite soll ich mir ansehen?",
+  lead: "Schick mir den Link zu deiner Website und schreib kurz, welche Seite ich überarbeiten soll.",
+  cta: "Per E-Mail anfragen",
   ctaHref: websiteOptimierungContactHref,
 } as const;

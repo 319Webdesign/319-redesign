@@ -41,8 +41,6 @@ export default async function KontaktRoutePage({
       />
       <JsonLd data={faqJsonLd(kontaktFaq)} />
       <KontaktPage
-        initialTopic={initialTopic}
-        initialHasWebsite={fromWebsiteOptimierung ? "ja" : ""}
         formHeadline={
           fromWebsiteOptimierung
             ? "Website und Anliegen schicken."
@@ -50,16 +48,16 @@ export default async function KontaktRoutePage({
         }
         formLead={
           fromWebsiteOptimierung
-            ? "Schicken Sie mir den Link zu Ihrer Website und schreiben Sie in ein bis zwei Sätzen, was Sie verbessern möchten."
+            ? "Schick mir den Link zu deiner Website und schreib kurz, welche Leistungsseite ich mir ansehen soll."
             : undefined
         }
         messagePlaceholder={
           fromWebsiteOptimierung
-            ? "In ein bis zwei Sätzen: Was soll auf Ihrer Website einfacher werden?"
+            ? "Welche Leistungsseite soll ich überarbeiten?"
             : undefined
         }
         websiteLabel={
-          fromWebsiteOptimierung ? "Link zu Ihrer Website" : undefined
+          fromWebsiteOptimierung ? "Link zu deiner Website" : undefined
         }
       />
     </>

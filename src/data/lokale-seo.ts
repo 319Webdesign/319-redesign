@@ -10,9 +10,9 @@ export const lokaleSeoMeta = {
 
 export const lokaleSeoHero = {
   eyebrow: "Lokale Suchmaschinenoptimierung",
-  headline: "Lokale SEO für Unternehmen, die bei Google gefunden werden wollen.",
-  lead: "Mit lokaler Suchmaschinenoptimierung unterstütze ich Unternehmen dabei, bei relevanten Suchanfragen in ihrer Region besser sichtbar zu werden – in der Google-Suche und rund um das Google Unternehmensprofil.",
-  primaryCta: "SEO-Potenzial besprechen",
+  headline: "Bestehende Leistungsseite für Google und KI-Suchen überarbeiten.",
+  lead: "Ich prüfe eine bestehende Leistungsseite und verbessere Titel, Überschriften, Inhalte und interne Links. So wird klarer, welche Leistung du anbietest und in welchem Gebiet. Ohne Ranking-Versprechen.",
+  primaryCta: "Per E-Mail anfragen",
   primaryHref: "/kontakt",
   secondaryCta: "SEO-Leistungen entdecken",
   secondaryHref: "#leistungen",
@@ -345,7 +345,7 @@ export const lokaleSeoFaq = [
   {
     question: "Kann auch eine bestehende Website für SEO optimiert werden?",
     answer:
-      "Ja. Bestehende Websites können analysiert und hinsichtlich Technik, Struktur, Inhalten und lokaler Relevanz optimiert werden.",
+      "Ja. Der Einstieg ist die SEO-Optimierung einer bestehenden Leistungsseite ab 329 €. Ich prüfe die Seite und überarbeite je nach Befund Titel, Beschreibung, Überschriften, Inhalte und interne Links. Eine umfangreichere Betreuung kalkuliere ich nach Sichtung.",
   },
   {
     question: "Muss SEO dauerhaft gemacht werden?",
@@ -356,9 +356,9 @@ export const lokaleSeoFaq = [
 
 export const lokaleSeoClosing = {
   eyebrow: "Lokale Sichtbarkeit",
-  headline: "Werden Sie dort sichtbar, wo Ihre Kunden suchen.",
-  lead: "Lassen Sie uns gemeinsam prüfen, wie Ihr Unternehmen aktuell bei Google aufgestellt ist und welche Maßnahmen für mehr lokale Sichtbarkeit sinnvoll sind.",
-  primaryCta: "SEO-Potenzial besprechen",
+  headline: "Welche Leistungsseite soll ich mir ansehen?",
+  lead: "Schick mir den Link zu deiner Website und schreib kurz, welche Seite ich überarbeiten soll.",
+  primaryCta: "Per E-Mail anfragen",
   primaryHref: "/kontakt",
   secondaryCta: "Kontakt aufnehmen",
   secondaryHref: "/kontakt",

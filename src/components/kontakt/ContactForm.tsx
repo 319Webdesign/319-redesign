@@ -1,21 +1,15 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import {
-  kontaktFormContent,
-  kontaktTopics,
-  type KontaktTopicId,
-} from "@/data/kontakt";
+import { kontaktFormContent } from "@/data/kontakt";
 import { trackRequestQuote } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import Link from "next/link";
 import { useId, useRef, useState, type FormEvent } from "react";
 
 type FieldErrors = Partial<
-  Record<"name" | "email" | "phone" | "message" | "topic" | "websiteUrl", string>
+  Record<"name" | "email" | "message" | "websiteUrl", string>
 >;
-
-type HasWebsite = "" | "ja" | "nein";
 
 const fieldClass =
   "h-12 w-full rounded-md border border-white/25 bg-white/10 px-4 text-white outline-none transition-motion placeholder:text-white/40 focus:border-white/60 focus:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70";
@@ -25,12 +19,7 @@ const textareaClass =
 
 const labelClass = "mb-2 block text-sm font-medium text-white";
 
-const chipBase =
-  "min-h-11 rounded-md border px-4 py-2.5 text-left text-sm font-medium transition-motion focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70";
-
 export type ContactFormProps = {
-  initialTopic?: KontaktTopicId | "";
-  initialHasWebsite?: HasWebsite;
   headline?: string;
   lead?: string;
   messagePlaceholder?: string;
@@ -38,20 +27,15 @@ export type ContactFormProps = {
 };
 
 export function ContactForm({
-  initialTopic = "",
-  initialHasWebsite = "",
   headline = kontaktFormContent.headline,
   lead = kontaktFormContent.lead,
-  messagePlaceholder = "Was möchten Sie umsetzen oder verbessern? Ein paar Stichpunkte reichen völlig aus.",
-  websiteLabel = "Website-Adresse",
+  messagePlaceholder = "Was möchtest du umsetzen oder verbessern? Ein paar Stichpunkte reichen.",
+  websiteLabel = "Link zu deiner bestehenden Website",
 }: ContactFormProps = {}) {
   const formId = useId();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
-  const [topic, setTopic] = useState<KontaktTopicId | "">(initialTopic);
-  const [hasWebsite, setHasWebsite] = useState<HasWebsite>(initialHasWebsite);
   const [websiteUrl, setWebsiteUrl] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -63,14 +47,24 @@ export function ContactForm({
   function validateClient(): FieldErrors {
     const errors: FieldErrors = {};
     if (name.trim().length < 2) {
-      errors.name = "Bitte geben Sie Ihren Namen an.";
+      errors.name = "Bitte gib deinen Namen an.";
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      errors.email = "Bitte geben Sie eine gültige E-Mail-Adresse an.";
+      errors.email = "Bitte gib eine gültige E-Mail-Adresse an.";
     }
     if (message.trim().length < 10) {
       errors.message =
-        "Bitte beschreiben Sie Ihr Vorhaben mit mindestens ein paar Worten.";
+        "Bitte beschreibe dein Vorhaben mit mindestens ein paar Worten.";
+    }
+    if (websiteUrl.trim()) {
+      try {
+        const normalized = websiteUrl.trim().startsWith("http")
+          ? websiteUrl.trim()
+          : `https://${websiteUrl.trim()}`;
+        new URL(normalized);
+      } catch {
+        errors.websiteUrl = "Bitte gib eine gültige Website-Adresse an.";
+      }
     }
     return errors;
   }
@@ -93,10 +87,7 @@ export function ContactForm({
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
-          phone: phone.trim(),
           message: message.trim(),
-          topic,
-          hasWebsite,
           websiteUrl: websiteUrl.trim(),
           hp_field: honeypot,
         }),
@@ -115,7 +106,7 @@ export function ContactForm({
         }
         setFormError(
           data.error ||
-            "Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+            "Die Anfrage konnte nicht gesendet werden. Bitte versuch es erneut.",
         );
         return;
       }
@@ -125,14 +116,13 @@ export function ContactForm({
         trackRequestQuote({
           form_name: "contact_form",
           lead_type: "quote",
-          ...(topic ? { topic } : {}),
         });
       }
 
       setSuccess(true);
     } catch {
       setFormError(
-        "Die Anfrage konnte nicht gesendet werden. Bitte prüfen Sie Ihre Verbindung oder kontaktieren Sie mich direkt.",
+        "Die Anfrage konnte nicht gesendet werden. Bitte prüf deine Verbindung oder schreib mir direkt.",
       );
     } finally {
       setPending(false);
@@ -267,130 +257,42 @@ export function ContactForm({
         </div>
 
         <div>
-          <label htmlFor={`${formId}-phone`} className={labelClass}>
-            Telefon{" "}
+          <label htmlFor={`${formId}-website`} className={labelClass}>
+            {websiteLabel}{" "}
             <span className="font-normal text-white/50">(optional)</span>
           </label>
           <input
-            id={`${formId}-phone`}
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            inputMode="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            className={fieldClass}
+            id={`${formId}-website`}
+            name="websiteUrl"
+            type="url"
+            inputMode="url"
+            autoComplete="url"
+            placeholder="www.beispiel.de"
+            value={websiteUrl}
+            onChange={(e) => setWebsiteUrl(e.target.value)}
+            aria-invalid={Boolean(fieldErrors.websiteUrl)}
+            aria-describedby={
+              fieldErrors.websiteUrl ? `${formId}-website-error` : undefined
+            }
+            className={cn(
+              fieldClass,
+              fieldErrors.websiteUrl && "border-red-300",
+            )}
           />
+          {fieldErrors.websiteUrl ? (
+            <p
+              id={`${formId}-website-error`}
+              className="mt-2 text-sm text-red-200"
+              role="alert"
+            >
+              {fieldErrors.websiteUrl}
+            </p>
+          ) : null}
         </div>
-
-        <fieldset>
-          <legend className={labelClass}>Worum geht es?</legend>
-          <div className="flex flex-wrap gap-2">
-            {kontaktTopics.map((item) => {
-              const selected = topic === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() =>
-                    setTopic((current) =>
-                      current === item.id ? "" : item.id,
-                    )
-                  }
-                  className={cn(
-                    chipBase,
-                    selected
-                      ? "border-white bg-white text-brand"
-                      : "border-white/30 bg-transparent text-white hover:border-white/60 hover:bg-white/10",
-                  )}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend className={labelClass}>
-            Gibt es bereits eine Website?{" "}
-            <span className="font-normal text-white/50">(optional)</span>
-          </legend>
-          <div className="flex flex-wrap gap-2">
-            {(
-              [
-                { id: "ja", label: "Ja" },
-                { id: "nein", label: "Nein" },
-              ] as const
-            ).map((option) => {
-              const selected = hasWebsite === option.id;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() =>
-                    setHasWebsite((current) =>
-                      current === option.id ? "" : option.id,
-                    )
-                  }
-                  className={cn(
-                    chipBase,
-                    "min-w-[5.5rem]",
-                    selected
-                      ? "border-white bg-white text-brand"
-                      : "border-white/30 bg-transparent text-white hover:border-white/60 hover:bg-white/10",
-                  )}
-                >
-                  {option.label}
-                </button>
-              );
-            })}
-          </div>
-        </fieldset>
-
-        {hasWebsite === "ja" ? (
-          <div>
-            <label htmlFor={`${formId}-website`} className={labelClass}>
-              {websiteLabel}{" "}
-              <span className="font-normal text-white/50">(optional)</span>
-            </label>
-            <input
-              id={`${formId}-website`}
-              name="websiteUrl"
-              type="url"
-              inputMode="url"
-              autoComplete="url"
-              placeholder="www.beispiel.de"
-              value={websiteUrl}
-              onChange={(e) => setWebsiteUrl(e.target.value)}
-              aria-invalid={Boolean(fieldErrors.websiteUrl)}
-              aria-describedby={
-                fieldErrors.websiteUrl
-                  ? `${formId}-website-error`
-                  : undefined
-              }
-              className={cn(
-                fieldClass,
-                fieldErrors.websiteUrl && "border-red-300",
-              )}
-            />
-            {fieldErrors.websiteUrl ? (
-              <p
-                id={`${formId}-website-error`}
-                className="mt-2 text-sm text-red-200"
-                role="alert"
-              >
-                {fieldErrors.websiteUrl}
-              </p>
-            ) : null}
-          </div>
-        ) : null}
 
         <div>
           <label htmlFor={`${formId}-message`} className={labelClass}>
-            Erzählen Sie mir kurz von Ihrem Vorhaben{" "}
+            Kurze Nachricht{" "}
             <span className="text-cta">*</span>
           </label>
           <textarea
@@ -436,7 +338,7 @@ export function ContactForm({
           {kontaktFormContent.submitNote}
         </p>
         <p className="mt-4 text-sm leading-relaxed text-white/55">
-          Mit dem Absenden nehmen Sie die{" "}
+          Mit dem Absenden nimmst du die{" "}
           <Link
             href={kontaktFormContent.privacyHref}
             className="font-medium text-white underline-offset-2 transition-colors hover:text-cta hover:underline"

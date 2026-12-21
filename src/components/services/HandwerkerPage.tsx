@@ -1,6 +1,8 @@
 import { HeroSection } from "@/components/home/HeroSection";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { WebsitePackagesSection } from "@/components/offers/WebsitePackagesSection";
+import { inquiries } from "@/data/offers";
 import {
   Button,
   CtaBlock,
@@ -10,7 +12,6 @@ import {
   SectionHeader,
 } from "@/components/ui";
 import {
-  handwerkerBridge,
   handwerkerCareer,
   handwerkerCosts,
   handwerkerCostsId,
@@ -21,7 +22,6 @@ import {
   handwerkerFaq,
   handwerkerFaqTitle,
   handwerkerHero,
-  handwerkerOffers,
   handwerkerProcess,
   handwerkerReference,
   handwerkerReferenceId,
@@ -101,6 +101,7 @@ export function HandwerkerPage() {
           primaryHref={handwerkerHero.primaryHref}
           secondaryCta={handwerkerHero.secondaryCta}
           secondaryHref={handwerkerHero.secondaryHref}
+          inquiry={inquiries.handwerker}
           showTrust={false}
           equalButtons
           breadcrumbs={[
@@ -110,71 +111,10 @@ export function HandwerkerPage() {
           ]}
         />
 
-        {/* Zwei Angebote */}
-        <section className="border-b border-border bg-bg">
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
-            <Reveal variant="slide">
-              <SectionHeader title={handwerkerOffers.title} />
-            </Reveal>
-            <Reveal variant="fade" delay={0.04}>
-              <p className="mt-6 max-w-3xl text-base leading-relaxed text-ink-muted sm:text-lg">
-                {handwerkerBridge.beforeWebdesign}{" "}
-                <Link href={handwerkerBridge.webdesignHref} className={textLink}>
-                  {handwerkerBridge.webdesignLabel}
-                </Link>
-                . {handwerkerBridge.beforeDarmstadt}{" "}
-                <Link href={handwerkerBridge.darmstadtHref} className={textLink}>
-                  {handwerkerBridge.darmstadtLabel}
-                </Link>
-                .
-              </p>
-            </Reveal>
-            <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-8">
-              {handwerkerOffers.items.map((offer, index) => (
-                <Reveal key={offer.id} variant="slide" delay={index * 0.06}>
-                  <article className="flex h-full flex-col rounded-lg border border-border bg-bg-soft p-6 sm:p-8">
-                    <h3 className="font-display text-2xl font-medium tracking-tight text-ink sm:text-3xl">
-                      {offer.title}
-                    </h3>
-                    <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
-                      {offer.text}
-                      {offer.textBeforeLink}
-                      {offer.link ? (
-                        <Link href={offer.link.href} className={textLink}>
-                          {offer.link.label}
-                        </Link>
-                      ) : null}
-                      {offer.textAfterLink}
-                    </p>
-                    {offer.note ? (
-                      <p className="mt-4 text-sm leading-relaxed text-ink-subtle sm:text-base">
-                        {offer.note}
-                      </p>
-                    ) : null}
-                    {offer.followLink ? (
-                      <p className="mt-4 text-base leading-relaxed text-ink-muted">
-                        {offer.followUp}{" "}
-                        <Link href={offer.followLink.href} className={textLink}>
-                          {offer.followLink.label}
-                        </Link>
-                      </p>
-                    ) : null}
-                    <div className="mt-auto pt-8">
-                      <Button
-                        href={offer.href}
-                        variant="secondary"
-                        size="md"
-                        className="w-full sm:w-auto"
-                      >
-                        {offer.cta}
-                      </Button>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
+        <WebsitePackagesSection
+          title="Was eine Handwerker-Website kostet"
+          lead="Leistungen, Einsatzgebiet und Projektfotos brauchen oft mehr als eine einzelne Seite. Die Tabelle zeigt, was bei welchem Preis enthalten ist."
+        />
 
         {/* Aufgaben der Website */}
         <section className="border-b border-border bg-bg">
@@ -554,8 +494,7 @@ export function HandwerkerPage() {
         <CtaBlock
           title={handwerkerCta.title}
           lead={handwerkerCta.lead}
-          primaryLabel={handwerkerCta.primaryLabel}
-          whatsappHref={siteConfig.whatsappHref}
+          inquiry={inquiries.handwerker}
           phoneHref={siteConfig.phoneHref}
           phoneLabel={siteConfig.phone}
         />

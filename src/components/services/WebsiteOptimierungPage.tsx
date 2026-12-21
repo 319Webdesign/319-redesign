@@ -1,6 +1,8 @@
 import { HeroSection } from "@/components/home/HeroSection";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { InquiryActions } from "@/components/offers/InquiryActions";
+import { OfferIncludes } from "@/components/offers/OfferIncludes";
 import {
   Button,
   CtaBlock,
@@ -9,6 +11,7 @@ import {
   Reveal,
   SectionHeader,
 } from "@/components/ui";
+import { inquiries, seoOffer, seoPriceLabel } from "@/data/offers";
 import {
   websiteOptimierungCases,
   websiteOptimierungClosing,
@@ -46,12 +49,20 @@ export function WebsiteOptimierungPage() {
           primaryHref={websiteOptimierungHero.primaryHref}
           secondaryCta={websiteOptimierungHero.secondaryCta}
           secondaryHref={websiteOptimierungHero.secondaryHref}
+          inquiry={inquiries.seo}
           showTrust={false}
           breadcrumbs={[
             { label: "Start", href: "/" },
             { label: "Leistungen", href: "/leistungen" },
             { label: websiteOptimierungTitle },
           ]}
+        />
+
+        <OfferIncludes
+          items={seoOffer.includes}
+          lead={`${seoOffer.result} Bearbeitet wird eine bestehende Leistungsseite.`}
+          note={[seoOffer.googleNote, seoOffer.extraNote]}
+          priceLabel={seoPriceLabel}
         />
 
         <section className="border-b border-border bg-bg">
@@ -126,50 +137,17 @@ export function WebsiteOptimierungPage() {
           className="scroll-mt-24 border-b border-border bg-bg-soft outline-none"
         >
           <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
-            <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-              <div className="lg:col-span-6">
-                <Reveal variant="slide">
-                  <SectionHeader title={websiteOptimierungOffer.title} />
-                </Reveal>
-                <Reveal variant="slide" delay={0.06}>
-                  <p className="mt-6 font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl">
-                    {websiteOptimierungOffer.price}
-                  </p>
-                  <p className="mt-6 text-base leading-relaxed text-ink-muted sm:text-lg">
-                    {websiteOptimierungOffer.note}
-                  </p>
-                  <div className="mt-8">
-                    <Button
-                      href={websiteOptimierungOffer.ctaHref}
-                      variant="secondary"
-                      size="md"
-                      className="w-full sm:w-auto"
-                    >
-                      {websiteOptimierungOffer.cta}
-                    </Button>
-                  </div>
-                </Reveal>
+            <Reveal variant="slide">
+              <SectionHeader title={websiteOptimierungOffer.title} />
+            </Reveal>
+            <Reveal variant="slide" delay={0.06}>
+              <p className="mt-6 max-w-3xl text-base leading-relaxed text-ink-muted sm:text-lg">
+                {websiteOptimierungOffer.note}
+              </p>
+              <div className="mt-8">
+                <InquiryActions inquiry={inquiries.seo} />
               </div>
-              <div className="lg:col-span-5 lg:col-start-8">
-                <Reveal variant="slide" delay={0.08}>
-                  <div className="rounded-lg border border-border bg-bg p-6 sm:p-8">
-                    <h3 className="font-display text-xl font-medium tracking-tight text-ink sm:text-2xl">
-                      {websiteOptimierungOffer.includesLabel}
-                    </h3>
-                    <ul className="mt-5 space-y-4">
-                      {websiteOptimierungOffer.includes.map((item) => (
-                        <li
-                          key={item}
-                          className="border-t border-border pt-4 text-base leading-relaxed text-ink-muted first:border-t-0 first:pt-0"
-                        >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </Reveal>
-              </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -298,9 +276,7 @@ export function WebsiteOptimierungPage() {
         <CtaBlock
           title={websiteOptimierungClosing.title}
           lead={websiteOptimierungClosing.lead}
-          primaryLabel={websiteOptimierungClosing.cta}
-          primaryHref={websiteOptimierungClosing.ctaHref}
-          whatsappHref={siteConfig.whatsappHref}
+          inquiry={inquiries.seo}
           phoneHref={siteConfig.phoneHref}
           phoneLabel={siteConfig.phone}
         />

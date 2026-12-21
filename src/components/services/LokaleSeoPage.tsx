@@ -1,11 +1,14 @@
+import { HeroBackdrop } from "@/components/home/HeroBackdrop";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { InquiryActions } from "@/components/offers/InquiryActions";
+import { OfferIncludes } from "@/components/offers/OfferIncludes";
 import {
-  Button,
   FaqAccordion,
   RelatedLinks,
   Reveal,
   SectionHeader,
 } from "@/components/ui";
+import { inquiries, seoOffer, seoPriceLabel } from "@/data/offers";
 import {
   lokaleSeoAudience,
   lokaleSeoClosing,
@@ -23,8 +26,7 @@ import {
   lokaleSeoTechnical,
   lokaleSeoWebdesign,
 } from "@/data/lokale-seo";
-import { siteConfig } from "@/data/site";
-import { ArrowRight, Check, MessageCircle } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 
 function GbpCard() {
@@ -60,20 +62,9 @@ export function LokaleSeoPage() {
     <SiteShell>
       <main>
         {/* 01 Hero */}
-        <section className="relative overflow-hidden bg-brand">
-          <div
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,#123a6b_0%,#1b4f8c_48%,#1f5a9e_100%)]"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute -left-24 top-0 h-[70%] w-[50%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08)_0%,transparent_70%)]"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute -right-16 bottom-0 h-[55%] w-[45%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.12)_0%,transparent_70%)]"
-            aria-hidden
-          />
-          <div className="relative mx-auto max-w-6xl px-6 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:pb-24">
+        <section className="relative min-h-[min(85vh,52rem)] overflow-hidden border-b border-border">
+          <HeroBackdrop />
+          <div className="relative mx-auto flex min-h-[min(85vh,52rem)] max-w-6xl flex-col justify-center px-6 py-20 sm:px-8 sm:py-28">
             <nav aria-label="Brotkrumen" className="mb-10 text-sm text-white/55 sm:mb-12">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
@@ -112,23 +103,8 @@ export function LokaleSeoPage() {
                 </p>
               </Reveal>
               <Reveal variant="slide" delay={0.14}>
-                <div className="mt-8 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
-                  <Button
-                    href={lokaleSeoHero.primaryHref}
-                    variant="primary"
-                    size="lg"
-                    className="w-full md:w-auto"
-                  >
-                    {lokaleSeoHero.primaryCta}
-                  </Button>
-                  <Button
-                    href={lokaleSeoHero.secondaryHref}
-                    variant="secondary"
-                    size="lg"
-                    className="w-full border-white/70 text-white hover:border-white hover:bg-white/10 hover:text-white md:w-auto"
-                  >
-                    {lokaleSeoHero.secondaryCta}
-                  </Button>
+                <div className="mt-8">
+                  <InquiryActions inquiry={inquiries.seo} tone="dark" size="md" />
                 </div>
               </Reveal>
               <Reveal variant="fade" delay={0.18}>
@@ -151,6 +127,13 @@ export function LokaleSeoPage() {
             </div>
           </div>
         </section>
+
+        <OfferIncludes
+          items={seoOffer.includes}
+          lead={`${seoOffer.result} Bearbeitet wird eine bestehende Leistungsseite.`}
+          note={[seoOffer.googleNote, seoOffer.extraNote]}
+          priceLabel={seoPriceLabel}
+        />
 
         {/* 02 Problem */}
         <section className="bg-bg">
@@ -683,23 +666,12 @@ export function LokaleSeoPage() {
               </p>
             </Reveal>
             <Reveal variant="slide" delay={0.14}>
-              <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:justify-center">
-                <Button
-                  href={lokaleSeoClosing.primaryHref}
-                  variant="primary"
-                  size="lg"
-                >
-                  {lokaleSeoClosing.primaryCta}
-                </Button>
-                <Button
-                  href={siteConfig.whatsappHref}
-                  variant="ghost"
-                  size="lg"
-                  icon={<MessageCircle className="size-5" aria-hidden />}
-                  className="!bg-[#25D366] font-semibold !text-white hover:!bg-[#20BD5A] hover:!text-white"
-                >
-                  WhatsApp
-                </Button>
+              <div className="mt-10 flex justify-center">
+                <InquiryActions
+                  inquiry={inquiries.seo}
+                  tone="dark"
+                  className="justify-center"
+                />
               </div>
             </Reveal>
             <Reveal variant="fade" delay={0.18}>

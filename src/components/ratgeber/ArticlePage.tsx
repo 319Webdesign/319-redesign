@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { HeroBackdrop } from "@/components/home/HeroBackdrop";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { ArticleBlocks } from "@/components/ratgeber/ArticleBlocks";
 import { CtaBlock } from "@/components/ui/CtaBlock";
@@ -30,48 +31,45 @@ export function ArticlePage({ article }: { article: RatgeberArticle }) {
   return (
     <SiteShell>
       <main>
-        <header className="relative overflow-hidden border-b border-border">
-          <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_80%_0%,_#d6e4f5_0%,_transparent_55%),linear-gradient(180deg,_#ffffff_0%,_#f4f7fb_100%)]"
-            aria-hidden
-          />
-          <div className="relative mx-auto max-w-6xl px-6 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-14">
-            <nav aria-label="Brotkrumen" className="mb-8 text-sm text-ink-subtle">
+        <header className="relative min-h-[min(85vh,52rem)] overflow-hidden border-b border-border">
+          <HeroBackdrop />
+          <div className="relative mx-auto flex min-h-[min(85vh,52rem)] max-w-6xl flex-col justify-center px-6 py-20 sm:px-8 sm:py-28">
+            <nav aria-label="Brotkrumen" className="mb-8 text-sm text-white/55">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
-                  <Link href="/" className="transition-motion hover:text-brand">
+                  <Link href="/" className="transition-motion hover:text-white">
                     Start
                   </Link>
                 </li>
                 <li aria-hidden>/</li>
                 <li>
-                  <Link href={ratgeberPath} className="transition-motion hover:text-brand">
+                  <Link href={ratgeberPath} className="transition-motion hover:text-white">
                     Ratgeber
                   </Link>
                 </li>
                 <li aria-hidden>/</li>
-                <li className="line-clamp-1 text-ink-muted">{category.label}</li>
+                <li className="line-clamp-1 text-white/80">{category.label}</li>
               </ol>
             </nav>
 
             <div className="max-w-3xl">
               <Link
                 href={`${ratgeberPath}#thema-${category.slug}`}
-                className="text-sm font-medium uppercase tracking-[0.12em] text-brand transition-motion hover:text-brand-dark"
+                className="text-sm font-medium uppercase tracking-[0.12em] text-white/70 transition-motion hover:text-white"
               >
                 {category.label}
               </Link>
-              <h1 className="mt-4 text-balance font-display text-[2rem] font-medium leading-[1.15] tracking-tight text-ink sm:text-5xl sm:leading-[1.1]">
+              <h1 className="mt-4 text-balance font-display text-[2rem] font-medium leading-[1.15] tracking-tight text-white sm:text-5xl sm:leading-[1.1]">
                 {article.title}
               </h1>
-              <p className="mt-6 text-lg leading-relaxed text-ink-muted sm:text-xl">
+              <p className="mt-6 text-lg leading-relaxed text-white/80 sm:text-xl">
                 {article.intro}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-ink-muted">
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/70">
                 <Link
                   href="/uber-mich"
-                  className="flex items-center gap-3 transition-motion hover:text-brand"
+                  className="flex items-center gap-3 transition-motion hover:text-white"
                 >
                   <Image
                     src="/maik.webp"
@@ -81,7 +79,7 @@ export function ArticlePage({ article }: { article: RatgeberArticle }) {
                     className="size-10 rounded-full object-cover"
                   />
                   <span>
-                    <span className="block font-medium text-ink">Maik Schmidt</span>
+                    <span className="block font-medium text-white">Maik Schmidt</span>
                     <span className="block text-xs">Webdesigner, {siteConfig.name}</span>
                   </span>
                 </Link>

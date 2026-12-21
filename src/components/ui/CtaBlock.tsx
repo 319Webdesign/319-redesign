@@ -1,4 +1,6 @@
+import { InquiryActions } from "@/components/offers/InquiryActions";
 import { Button } from "@/components/ui/Button";
+import type { OfferInquiry } from "@/data/offers";
 import { cn } from "@/lib/cn";
 import { MessageCircle, Phone } from "lucide-react";
 
@@ -10,6 +12,7 @@ export type CtaBlockProps = {
   whatsappHref?: string;
   phoneHref?: string;
   phoneLabel?: string;
+  inquiry?: OfferInquiry;
   className?: string;
 };
 
@@ -21,6 +24,7 @@ export function CtaBlock({
   whatsappHref = "https://wa.me/491773236454",
   phoneHref = "tel:+491773236454",
   phoneLabel = "+49 177 3236454",
+  inquiry,
   className,
 }: CtaBlockProps) {
   return (
@@ -33,20 +37,30 @@ export function CtaBlock({
           {lead}
         </p>
 
-        <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:justify-center">
-          <Button href={primaryHref} variant="primary" size="lg">
-            {primaryLabel}
-          </Button>
-          <Button
-            href={whatsappHref}
-            variant="ghost"
-            size="lg"
-            icon={<MessageCircle className="size-5" aria-hidden />}
-            className="!bg-[#25D366] font-semibold !text-white hover:!bg-[#20BD5A] hover:!text-white"
-          >
-            WhatsApp
-          </Button>
-        </div>
+        {inquiry ? (
+          <div className="mt-10 flex justify-center">
+            <InquiryActions
+              inquiry={inquiry}
+              tone="dark"
+              className="justify-center"
+            />
+          </div>
+        ) : (
+          <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:justify-center">
+            <Button href={primaryHref} variant="primary" size="lg">
+              {primaryLabel}
+            </Button>
+            <Button
+              href={whatsappHref}
+              variant="ghost"
+              size="lg"
+              icon={<MessageCircle className="size-5" aria-hidden />}
+              className="!bg-[#25D366] font-semibold !text-white hover:!bg-[#20BD5A] hover:!text-white"
+            >
+              WhatsApp
+            </Button>
+          </div>
+        )}
 
         <a
           href={phoneHref}

@@ -176,7 +176,7 @@ export const serviceLandings: ServiceLanding[] = [
       {
         question: "Was kostet eine professionelle Website?",
         answer:
-          "Jedes Projekt ist individuell, daher gibt es keinen festen Pauschalpreis. Nach einem unverbindlichen Erstgespräch erhalten Sie ein transparentes Angebot.",
+          "Eine Landingpage startet ab 890 €, eine Firmenwebsite mit bis zu fünf Inhaltsseiten ab 1.340 €. Mehr Seiten oder zusätzliche Funktionen kalkuliere ich als Business-Website auf Anfrage.",
       },
       {
         question: "Wie lange dauert die Erstellung einer Website?",
@@ -466,8 +466,8 @@ export const serviceLandings: ServiceLanding[] = [
     hero: {
       eyebrow: "Webdesign Darmstadt",
       headline: "Websites, die lokal Vertrauen aufbauen und Anfragen bringen",
-      lead: "Premium Webdesign für Handwerksbetriebe und regionale Unternehmen im Raum Darmstadt — persönlich betreut, ohne Baukasten.",
-      primaryCta: "Kostenloses Erstgespräch",
+      lead: "Individuelle Websites für Handwerksbetriebe und regionale Unternehmen im Raum Darmstadt — persönlich betreut, ohne Baukasten.",
+      primaryCta: "Per E-Mail anfragen",
       secondaryCta: "Referenzen ansehen",
       secondaryHref: "/portfolio",
       hideMedia: true,
@@ -541,7 +541,7 @@ export const serviceLandings: ServiceLanding[] = [
       {
         question: "Was kostet Webdesign in Darmstadt bei dir?",
         answer:
-          "Das hängt vom Umfang ab. Im Erstgespräch klären wir Ziele und Seitenumfang — danach bekommst du ein klares Angebot.",
+          "Dieselben Pakete wie auf der Webdesign-Seite: Landingpage ab 890 €, Firmenwebsite ab 1.340 €, Business-Website auf Anfrage. Der Basispreis gilt für den beschriebenen Umfang.",
       },
       {
         question: "Wie lange dauert ein neues Webdesign-Projekt?",
@@ -583,7 +583,7 @@ export const serviceLandings: ServiceLanding[] = [
     },
     cta: {
       title: "Bereit für Webdesign, das wirkt?",
-      lead: "Lass uns in einem kostenlosen Erstgespräch klären, was deine Website wirklich leisten soll.",
+      lead: "Schreib mir kurz dein Vorhaben. Wenn schon eine Website existiert, reicht zusätzlich der Link.",
     },
   },
   {
@@ -595,9 +595,9 @@ export const serviceLandings: ServiceLanding[] = [
       "Suchmaschinenoptimierung in Darmstadt für regionale Unternehmen: Struktur, Inhalte und Google-Unternehmensprofil. Persönlich und ohne Ranking-Garantien.",
     hero: {
       eyebrow: "SEO Darmstadt",
-      headline: "Lokal gefunden werden — wenn Kunden nach dir suchen",
-      lead: "Suchmaschinenoptimierung für Betriebe im Raum Darmstadt: Struktur, Inhalte und Technik, die Sichtbarkeit aufbauen.",
-      primaryCta: "Kostenloses Erstgespräch",
+      headline: "Bestehende Leistungsseite für Darmstadt überarbeiten",
+      lead: "Ich prüfe eine bestehende Leistungsseite und überarbeite Titel, Texte und interne Links so, dass Leistung und Region klarer werden. Ohne Ranking-Versprechen.",
+      primaryCta: "Per E-Mail anfragen",
       secondaryCta: "Leistungen ansehen",
       secondaryHref: "/leistungen",
     },
@@ -676,7 +676,7 @@ export const serviceLandings: ServiceLanding[] = [
       {
         question: "Was kostet SEO in Darmstadt?",
         answer:
-          "Das hängt vom Umfang ab. Nach einer ersten Analyse bekommst du ein Angebot mit klar beschriebenen Maßnahmen, entweder als einmalige Optimierung oder als laufende Betreuung. Preise für feste Rankings gibt es nicht, weil sich Rankings nicht kaufen lassen.",
+          "Die SEO-Optimierung einer bestehenden Leistungsseite startet ab 329 €. Ich prüfe die Seite und überarbeite je nach Befund Titel, Beschreibung, Überschriften, Inhalte und interne Links. Eine umfangreichere Betreuung kalkuliere ich nach Sichtung. Rankings oder KI-Empfehlungen kann ich nicht zusagen.",
       },
       {
         question: "Woran erkenne ich eine seriöse SEO-Agentur?",
@@ -755,8 +755,8 @@ export const serviceLandings: ServiceLanding[] = [
       ],
     },
     cta: {
-      title: "Mehr lokale Anfragen über Google?",
-      lead: "Im Erstgespräch schauen wir, wo du stehst und welche Hebel am schnellsten wirken.",
+      title: "Welche Leistungsseite soll ich mir ansehen?",
+      lead: "Schick mir den Link zu deiner Website und schreib kurz, welche Seite ich überarbeiten soll.",
     },
   },
   {
@@ -770,7 +770,7 @@ export const serviceLandings: ServiceLanding[] = [
       eyebrow: "Website Relaunch",
       headline: "Deine alte Website verdient einen echten Neustart",
       lead: "Relaunch heißt: Design, Technik und Conversion neu denken — nicht nur Farben tauschen.",
-      primaryCta: "Kostenloses Erstgespräch",
+      primaryCta: "Per E-Mail anfragen",
       secondaryCta: "Vorher/Nachher-Idee",
       secondaryHref: "/#vorher-nachher",
     },
@@ -917,7 +917,7 @@ export const serviceLandings: ServiceLanding[] = [
       {
         question: "Was kostet der Relaunch einer Firmenwebsite?",
         answer:
-          "Einen Pauschalpreis gibt es nicht. Nach dem Erstgespräch bekommst du ein transparentes Angebot für den vereinbarten Umfang. Der Preis hängt vor allem von Seitenzahl, Funktionen, Inhalten und dem Migrationsaufwand ab.",
+          "Bei vergleichbarem Umfang startet die Firmenwebsite ab 1.340 €. Es gibt keinen separaten pauschalen Aufpreis für den Relaunch. Zusätzliche Migration, viele Weiterleitungen oder der Nachbau von Funktionen kalkuliere ich nach Sichtung. Schick in der Anfrage bitte den Link zur bestehenden Seite.",
       },
       {
         question: "Wann lohnt sich ein Website-Relaunch?",
@@ -971,8 +971,8 @@ export const serviceLandings: ServiceLanding[] = [
     },
     cta: {
       title: "Deine Website ist nicht mehr auf dem aktuellen Stand?",
-      lead: "Schick mir den Link zu deiner aktuellen Seite. Im Erstgespräch schauen wir, welcher Relaunch-Weg sinnvoll ist und welche Seiten wir erhalten sollten.",
-      primaryLabel: "Website-Relaunch besprechen",
+      lead: "Schick mir den Link zu deiner aktuellen Seite und kurz dein Vorhaben. Ich prüfe Inhalte, Adressen und Funktionen und sage dir, welcher Umfang passt.",
+      primaryLabel: "Per E-Mail anfragen",
     },
   },
   {
@@ -981,7 +981,7 @@ export const serviceLandings: ServiceLanding[] = [
     path: websiteOptimierungPath,
     metaTitle: "Bestehende Website verbessern lassen | 319Webdesign",
     metaDescription:
-      "Ihre Website steht bereits? Ich verbessere Leistungsseiten, Kontaktwege und Formulare. Anfrageweg ab 229 € einmalig. Für Betriebe im Raum Trebur und Groß-Gerau.",
+      "Deine Website steht bereits? Ich prüfe eine bestehende Leistungsseite und überarbeite Titel, Inhalt und interne Links. SEO-Optimierung ab 329 €.",
     hero: {
       eyebrow: websiteOptimierungTitle,
       headline: "Bestehende Website verbessern lassen",
@@ -1000,7 +1000,7 @@ export const serviceLandings: ServiceLanding[] = [
     solution: {
       eyebrow: "",
       title: "Anfrageweg auf einer Leistungsseite verbessern",
-      lead: "Ab 229 € einmalig für einen einfachen Fall.",
+      lead: "SEO-Optimierung ab 329 € für eine bestehende Leistungsseite.",
       paragraphs: [],
     },
     benefits: {
@@ -1350,7 +1350,7 @@ export const serviceLandings: ServiceLanding[] = [
       eyebrow: "Webdesign für Immobilienmakler",
       headline: "Eine Makler-Website, die Objekte zeigt und Eigentümer überzeugt.",
       lead: "Für Maklerbüros, die Immobilien ohne doppelte Pflege präsentieren und gleichzeitig neue Verkaufsaufträge über die Website gewinnen wollen.",
-      primaryCta: "Kostenloses Erstgespräch",
+      primaryCta: "Per E-Mail anfragen",
       secondaryCta: "Referenz ansehen",
       secondaryHref: "#referenz-immobilien",
     },

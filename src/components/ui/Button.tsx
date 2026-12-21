@@ -59,6 +59,25 @@ export function Button({
 
   if ("href" in props && props.href) {
     const { href, ...linkProps } = props;
+    const isNativeHref = /^(mailto:|tel:|https?:|sms:)/i.test(href);
+
+    if (isNativeHref) {
+      const isExternalHttp = /^https?:/i.test(href);
+      return (
+        <a
+          href={href}
+          className={classes}
+          {...(isExternalHttp
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
+          {...(linkProps as ComponentPropsWithoutRef<"a">)}
+        >
+          {icon}
+          {children}
+        </a>
+      );
+    }
+
     return (
       <Link href={href} className={classes} {...linkProps}>
         {icon}

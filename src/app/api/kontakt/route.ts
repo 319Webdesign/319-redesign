@@ -75,7 +75,7 @@ export async function POST(request: Request) {
 
   if (isRateLimited(ip)) {
     return NextResponse.json(
-      { ok: false, error: "Zu viele Anfragen. Bitte versuchen Sie es später erneut." },
+      { ok: false, error: "Zu viele Anfragen. Bitte versuch es später erneut." },
       { status: 429 },
     );
   }
@@ -109,19 +109,19 @@ export async function POST(request: Request) {
   const fieldErrors: Record<string, string> = {};
 
   if (!name || name.length < 2) {
-    fieldErrors.name = "Bitte geben Sie Ihren Namen an.";
+    fieldErrors.name = "Bitte gib deinen Namen an.";
   }
   if (!email || !isValidEmail(email)) {
-    fieldErrors.email = "Bitte geben Sie eine gültige E-Mail-Adresse an.";
+    fieldErrors.email = "Bitte gib eine gültige E-Mail-Adresse an.";
   }
   if (!message || message.length < 10) {
     fieldErrors.message =
-      "Bitte beschreiben Sie Ihr Vorhaben mit mindestens ein paar Worten.";
+      "Bitte beschreibe dein Vorhaben mit mindestens ein paar Worten.";
   }
   if (topic && !TOPIC_IDS.has(topic as KontaktTopicId)) {
-    fieldErrors.topic = "Bitte wählen Sie ein gültiges Thema.";
+    fieldErrors.topic = "Bitte wähle ein gültiges Thema.";
   }
-  if (hasWebsite === "ja" && websiteUrl) {
+  if (websiteUrl) {
     try {
       // Allow domains without protocol
       const normalized = websiteUrl.startsWith("http")
@@ -129,13 +129,13 @@ export async function POST(request: Request) {
         : `https://${websiteUrl}`;
       new URL(normalized);
     } catch {
-      fieldErrors.websiteUrl = "Bitte geben Sie eine gültige Website-Adresse an.";
+      fieldErrors.websiteUrl = "Bitte gib eine gültige Website-Adresse an.";
     }
   }
 
   if (Object.keys(fieldErrors).length > 0) {
     return NextResponse.json(
-      { ok: false, error: "Bitte prüfen Sie Ihre Angaben.", fieldErrors },
+      { ok: false, error: "Bitte prüf deine Angaben.", fieldErrors },
       { status: 400 },
     );
   }
@@ -146,16 +146,17 @@ export async function POST(request: Request) {
       {
         ok: false,
         error:
-          "Das Formular ist momentan nicht erreichbar. Bitte schreiben Sie mir direkt eine E-Mail oder rufen Sie an.",
+          "Das Formular ist momentan nicht erreichbar. Bitte schreib mir direkt eine E-Mail oder ruf an.",
       },
       { status: 503 },
     );
   }
 
   const topicLine = topic ? topicLabel(topic) : "Nicht angegeben";
-  const websiteLine =
-    hasWebsite === "ja"
-      ? websiteUrl || "Ja (keine URL angegeben)"
+  const websiteLine = websiteUrl
+    ? websiteUrl
+    : hasWebsite === "ja"
+      ? "Ja (keine URL angegeben)"
       : hasWebsite === "nein"
         ? "Nein"
         : "Nicht angegeben";
@@ -202,7 +203,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         error:
-          "Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder kontaktieren Sie mich direkt.",
+          "Die Anfrage konnte nicht gesendet werden. Bitte versuch es erneut oder schreib mir direkt.",
       },
       { status: 502 },
     );

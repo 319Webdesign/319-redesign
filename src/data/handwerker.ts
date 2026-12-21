@@ -26,7 +26,7 @@ export const handwerkerBridge = {
 export const handwerkerHero = {
   headline: handwerkerTitle,
   lead: "Ich erstelle und überarbeite Websites für Handwerksbetriebe rund um Trebur, Groß-Gerau und im Rhein-Main-Gebiet. Deine Kunden sehen schnell, welche Arbeiten du übernimmst, wo du im Einsatz bist und wie sie dich erreichen.",
-  primaryCta: "Kostenloses Erstgespräch",
+  primaryCta: "Per E-Mail anfragen",
   primaryHref: "/kontakt",
   secondaryCta: "Handwerker-Projekt ansehen",
   secondaryHref: "#referenz-mager",
@@ -53,7 +53,7 @@ export const handwerkerOffers: { title: string; items: HandwerkerOffer[] } = {
       id: "neue-website",
       title: "Neue Website für deinen Handwerksbetrieb",
       text: "Wenn du eine neue Homepage für deinen Betrieb brauchst, entwickle ich eine Website mit klaren Leistungsseiten, echten Projektbeispielen und einem einfachen Kontaktweg. Bei Bedarf kommen eine Karriereseite und ein Bewerbungsformular dazu.",
-      cta: "Neue Website anfragen",
+      cta: "Per E-Mail anfragen",
       href: "/kontakt",
     },
     {
@@ -70,7 +70,7 @@ export const handwerkerOffers: { title: string; items: HandwerkerOffer[] } = {
         label: "Bestehende Website gezielt verbessern lassen",
         href: "/website-optimierung",
       },
-      cta: "Bestehende Website besprechen",
+      cta: "Per E-Mail anfragen",
       href: "/kontakt",
     },
   ],
@@ -300,7 +300,7 @@ export const handwerkerCosts: {
   blocks: { title: string; text: string; link?: HandwerkerScopeLink }[];
 } = {
   title: "Was kostet eine Website für Handwerker?",
-  text: "Eine kompakte Website mit Leistungen, Projekten und Kontakt hat einen anderen Umfang als ein mehrseitiger Auftritt mit einzelnen Leistungsseiten und Karrierebereich. Im Erstgespräch klären wir, welche Seiten und Funktionen dein Betrieb braucht. Danach bekommst du ein Festpreisangebot für den vereinbarten Umfang.",
+  text: "Eine Landingpage startet ab 890 €, eine Firmenwebsite mit bis zu fünf Inhaltsseiten ab 1.340 €. Mehr Leistungsseiten, ein Karrierebereich oder ein Bewerbungsformular gehören zur Business-Website und werden auf Anfrage kalkuliert. Dieselben Pakete gelten auch, wenn ich deine bestehende Handwerker-Website überarbeite.",
   existingText:
     "Bei einer bestehenden Website richtet sich der Aufwand nach dem System und den gewünschten Änderungen.",
   blocks: [
@@ -394,7 +394,7 @@ export const handwerkerFaq: HandwerkerFaqItem[] = [
   {
     question: "Was kostet eine Handwerker-Website?",
     answer:
-      "Das hängt vom Umfang ab. Eine kompakte Seite mit Leistungen, Projekten und Kontakt ist etwas anderes als ein mehrseitiger Auftritt mit Leistungsseiten und Karrierebereich. Nach dem Erstgespräch bekommst du ein Festpreisangebot für den vereinbarten Umfang.",
+      "Eine Landingpage startet ab 890 €, eine Firmenwebsite ab 1.340 €. Mehr Seiten, Karrierebereich oder Bewerbungsformular kalkuliere ich als Business-Website auf Anfrage. Der Basispreis gilt für den beschriebenen Umfang.",
     links: [
       { label: "Kosten im Überblick", href: `#${handwerkerCostsId}` },
     ],
@@ -452,5 +452,5 @@ export const handwerkerFaq: HandwerkerFaqItem[] = [
 export const handwerkerCta = {
   title: "Neue Website geplant oder bestehende Seite verbessern?",
   lead: "Schick mir kurz dein Gewerk, deinen Standort und, falls vorhanden, den Link zu deiner Website. Dann schauen wir gemeinsam, welche Lösung für deinen Betrieb sinnvoll ist.",
-  primaryLabel: "Kostenloses Erstgespräch",
+  primaryLabel: "Per E-Mail anfragen",
 } as const;
