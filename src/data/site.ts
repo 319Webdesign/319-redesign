@@ -15,6 +15,9 @@ export const siteConfig = {
   },
   googleRating: "5,0",
   projectCount: "15+",
+  /** Öffentliches Google-Profil für Bewertungslinks */
+  googleMapsReviewUrl:
+    "https://www.google.com/maps/search/?api=1&query=319Webdesign&query_place_id=ChIJqZqjwJRbXmERT_KSs7dtkw8",
   social: {
     instagram: "https://instagram.com/319webdesign",
     whatsapp: "https://wa.me/491773236454",
@@ -22,131 +25,111 @@ export const siteConfig = {
   },
 };
 
-export const navLinks = [
-  { label: "Leistungen", href: "/leistungen", megaMenu: true },
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Über mich", href: "/uber-mich" },
-  { label: "Ratgeber", href: "/ratgeber" },
-  { label: "Kontakt", href: "/kontakt" },
-] as const;
-
-export type LeistungenMegaIcon =
-  | "globe"
-  | "search"
-  | "palette"
-  | "settings"
-  | "shield";
-
-export type LeistungenMegaLink = {
+export type NavMegaLink = {
   label: string;
   href: string;
 };
 
-export type LeistungenMegaCategory = {
-  id: string;
+export type NavMegaColumn = {
   title: string;
-  shortDescription: string;
-  icon: LeistungenMegaIcon;
-  href: string;
-  headline: string;
-  description: string;
-  features: readonly LeistungenMegaLink[];
-  ctaLabel: string;
+  links: readonly NavMegaLink[];
 };
 
+export type NavMegaMenuConfig = {
+  ariaLabel: string;
+  columns: readonly NavMegaColumn[];
+  footer?: {
+    overviewLabel: string;
+    overviewHref: string;
+  };
+};
+
+export type NavLink =
+  | { label: string; href: string }
+  | { label: string; href: string; megaMenu: "leistungen" };
+
+export const navLinks: readonly NavLink[] = [
+  { label: "Leistungen", href: "/leistungen", megaMenu: "leistungen" },
+  { label: "Referenzen", href: "/portfolio" },
+  { label: "Über mich", href: "/uber-mich" },
+  { label: "Ratgeber", href: "/ratgeber" },
+  { label: "Kontakt", href: "/kontakt" },
+];
+
 export const leistungenMegaMenu = {
-  label: "Leistungen",
-  href: "/leistungen",
-  categories: [
+  ariaLabel: "Leistungen",
+  columns: [
     {
-      id: "webdesign",
       title: "Webdesign",
-      shortDescription: "Moderne Unternehmenswebsites",
-      icon: "globe" as const,
-      href: "/webdesign",
-      headline: "Websites, die Vertrauen schaffen und Kunden gewinnen.",
-      description:
-        "Individuelle Unternehmenswebsites, die professionell wirken, gefunden werden können und Besucher zur Kontaktaufnahme führen.",
-      features: [
-        { label: "Webdesign", href: "/webdesign" },
-        { label: "Website Relaunch", href: "/website-relaunch" },
-        { label: "Webdesign für Handwerker", href: "/webdesign-handwerker" },
+      links: [
+        { label: "Website erstellen lassen", href: "/webdesign" },
         {
-          label: "Webdesign für Immobilienmakler",
-          href: "/immobilienmakler-webdesign",
+          label: "Landingpage erstellen lassen",
+          href: "/webdesign#landingpage",
         },
-        { label: "Webdesign Darmstadt", href: "/webdesign/darmstadt" },
+        { label: "Website-Relaunch", href: "/website-relaunch" },
       ],
-      ctaLabel: "Mehr über Webdesign",
     },
     {
-      id: "seo",
-      title: "Lokale SEO",
-      shortDescription: "Mehr Sichtbarkeit bei Google",
-      icon: "search" as const,
-      href: "/lokale-seo",
-      headline: "Mehr Sichtbarkeit bei Google.",
-      description:
-        "Lokale Suchmaschinenoptimierung für Unternehmen, die regional gefunden werden möchten – verständlich und ohne Ranking-Garantien.",
-      features: [
+      title: "Sichtbarkeit",
+      links: [
         { label: "Lokale SEO", href: "/lokale-seo" },
+        { label: "SEO Darmstadt", href: "/seo-darmstadt" },
         {
           label: "Google Unternehmensprofil",
           href: "/leistungen/google-unternehmensprofil",
         },
-        {
-          label: "Bestehende Website verbessern",
-          href: "/website-optimierung",
-        },
-        { label: "SEO Darmstadt", href: "/seo-darmstadt" },
       ],
-      ctaLabel: "Mehr über SEO",
     },
     {
-      id: "branding",
-      title: "Markenauftritt",
-      shortDescription: "Corporate Design & Gestaltung",
-      icon: "palette" as const,
-      href: "/corporate-design",
-      headline: "Ein professioneller Markenauftritt.",
-      description:
-        "Vom Logo bis zur HTML-E-Mail-Signatur entsteht ein einheitlicher Unternehmensauftritt.",
-      features: [{ label: "Corporate Design", href: "/corporate-design" }],
-      ctaLabel: "Mehr über Corporate Design",
+      title: "Weitere Leistungen",
+      links: [
+        { label: "Betreuung & Wartung", href: "/betreuung" },
+        { label: "Corporate Design", href: "/corporate-design" },
+        { label: "Digitale Lösungen", href: "/digitale-loesungen" },
+      ],
     },
     {
-      id: "digital",
-      title: "Digitale Lösungen",
-      shortDescription: "Automatisierungen & Formulare",
-      icon: "settings" as const,
-      href: "/digitale-loesungen",
-      headline: "Digitale Prozesse vereinfachen.",
-      description:
-        "Praktische Lösungen für mehr Effizienz im Arbeitsalltag.",
-      features: [{ label: "Digitale Lösungen", href: "/digitale-loesungen" }],
-      ctaLabel: "Mehr über digitale Lösungen",
+      title: "Branchen",
+      links: [
+        { label: "Handwerker", href: "/webdesign-handwerker" },
+        { label: "Immobilienmakler", href: "/immobilienmakler-webdesign" },
+      ],
     },
-    {
-      id: "care",
-      title: "Betreuung",
-      shortDescription: "Wartung & Support",
-      icon: "shield" as const,
-      href: "/betreuung",
-      headline: "Auch nach dem Livegang für Sie da.",
-      description:
-        "Langfristige Betreuung, Wartung und technische Unterstützung.",
-      features: [{ label: "Website-Betreuung", href: "/betreuung" }],
-      ctaLabel: "Betreuung ansehen",
-    },
-  ] satisfies readonly LeistungenMegaCategory[],
+  ],
   footer: {
-    text: "Nicht sicher, welche Leistung zu Ihrem Projekt passt?",
     overviewLabel: "Alle Leistungen ansehen",
     overviewHref: "/leistungen",
-    ctaLabel: "Kostenloses Erstgespräch vereinbaren",
-    ctaHref: "/kontakt",
   },
-} as const;
+} satisfies NavMegaMenuConfig;
+
+/** Pfad ohne Hash — für aktive Zustände in der Navigation. */
+export function navLinkPath(href: string) {
+  return href.split("#")[0] || href;
+}
+
+export function isMainNavLinkActive(pathname: string, href: string) {
+  const path = navLinkPath(href);
+  if (path === "/portfolio") {
+    return pathname === "/portfolio" || pathname.startsWith("/portfolio/");
+  }
+  if (path === "/ratgeber") {
+    return pathname === "/ratgeber" || pathname.startsWith("/ratgeber/");
+  }
+  return pathname === path;
+}
+
+export function isLeistungenNavActive(pathname: string) {
+  if (pathname === "/leistungen" || pathname.startsWith("/leistungen/")) {
+    return true;
+  }
+  return leistungenMegaMenu.columns.some((column) =>
+    column.links.some((link) => {
+      const path = navLinkPath(link.href);
+      return pathname === path || pathname.startsWith(`${path}/`);
+    }),
+  );
+}
 
 export const processSteps = [
   {

@@ -43,7 +43,10 @@ export function ProcessSection({
   }));
 
   return (
-    <section className="overflow-hidden bg-brand">
+    <section
+      id="ablauf"
+      className="scroll-mt-[4.75rem] overflow-hidden bg-brand lg:scroll-mt-20"
+    >
       <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24 lg:py-28">
         <div className="max-w-3xl">
           {eyebrow ? (

@@ -2,11 +2,8 @@ import Link from "next/link";
 import { Star } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Testimonial } from "@/components/ui/Testimonial";
-import { testimonials } from "@/data/site";
+import { siteConfig, testimonials } from "@/data/site";
 import { getGoogleReviews } from "@/lib/google-reviews";
-
-const googleMapsUrl =
-  "https://www.google.com/maps/search/?api=1&query=319Webdesign&query_place_id=ChIJqZqjwJRbXmERT_KSs7dtkw8";
 
 export async function TestimonialsSection() {
   const data = await getGoogleReviews();
@@ -31,7 +28,7 @@ export async function TestimonialsSection() {
 
             {data.rating != null && data.userRatingsTotal != null ? (
               <Link
-                href={googleMapsUrl}
+                href={siteConfig.googleMapsReviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-6 inline-flex items-center gap-2.5 text-sm font-medium text-ink transition-colors hover:text-brand"
@@ -95,7 +92,7 @@ export async function TestimonialsSection() {
           <Reveal variant="fade" delay={0.1}>
             <div className="mt-10">
               <Link
-                href={googleMapsUrl}
+                href={siteConfig.googleMapsReviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm font-semibold text-brand transition-colors hover:text-brand-dark"

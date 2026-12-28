@@ -1,51 +1,38 @@
-import { Button } from "@/components/ui/Button";
 import { CookieSettingsButton } from "@/components/legal/CookieSettingsButton";
 import { siteConfig } from "@/data/site";
 import { Mail, Phone } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-const footerColumns = [
-  {
-    title: "Leistungen",
-    links: [
-      { label: "Webdesign", href: "/webdesign" },
-      { label: "Corporate Design", href: "/corporate-design" },
-      { label: "Digitale Lösungen", href: "/digitale-loesungen" },
-      { label: "Lokale SEO", href: "/lokale-seo" },
-      { label: "Website Relaunch", href: "/website-relaunch" },
-      { label: "Bestehende Website verbessern", href: "/website-optimierung" },
-      { label: "Homepage Handwerker", href: "/webdesign-handwerker" },
-      { label: "Webdesign für Immobilienmakler", href: "/immobilienmakler-webdesign" },
-      { label: "Betreuung", href: "/betreuung" },
-      { label: "Google Unternehmensprofil", href: "/leistungen/google-unternehmensprofil" },
-    ],
-  },
-  {
-    title: "Unternehmen",
-    links: [
-      { label: "Portfolio", href: "/portfolio" },
-      { label: "Über mich", href: "/uber-mich" },
-      { label: "Ratgeber", href: "/ratgeber" },
-      { label: "Kontakt", href: "/kontakt" },
-    ],
-  },
+const leistungenLinks = [
+  { label: "Webdesign", href: "/webdesign" },
+  { label: "Lokale SEO", href: "/lokale-seo" },
+  { label: "Website-Relaunch", href: "/website-relaunch" },
+  { label: "Corporate Design", href: "/corporate-design" },
+  { label: "Digitale Lösungen", href: "/digitale-loesungen" },
+  { label: "Betreuung & Wartung", href: "/betreuung" },
+  { label: "Alle Leistungen", href: "/leistungen" },
 ];
 
-const regionalLinks = [
-  {
-    label: "Professionelles Webdesign in Darmstadt",
-    href: "/webdesign/darmstadt",
-  },
-  {
-    label: "Suchmaschinenoptimierung in Darmstadt",
-    href: "/seo-darmstadt",
-  },
+const unternehmenLinks = [
+  { label: "Referenzen", href: "/portfolio" },
+  { label: "Über mich", href: "/uber-mich" },
+  { label: "Ratgeber", href: "/ratgeber" },
+  { label: "Kontakt", href: "/kontakt" },
 ];
 
-const legalLinks = [
-  { label: "Impressum", href: "/impressum" },
-  { label: "Datenschutz", href: "/datenschutz" },
+const branchenLinks = [
+  { label: "Homepage Handwerker", href: "/webdesign-handwerker" },
+  {
+    label: "Webdesign für Immobilienmakler",
+    href: "/immobilienmakler-webdesign",
+  },
+  {
+    label: "Bestehende Website verbessern",
+    href: "/website-optimierung",
+  },
+  { label: "Webdesign in Darmstadt", href: "/webdesign/darmstadt" },
+  { label: "SEO in Darmstadt", href: "/seo-darmstadt" },
 ];
 
 function SocialIcon({
@@ -106,7 +93,7 @@ const socialLinks: {
 
 function SocialLinks() {
   return (
-    <div className="flex items-center gap-2">
+    <div className="mt-6 flex items-center gap-2">
       {socialLinks.map(({ label, href, icon }) => (
         <a
           key={label}
@@ -114,7 +101,7 @@ function SocialLinks() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={label}
-          className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-bg text-ink-muted transition-motion hover:border-brand hover:text-brand"
+          className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-bg text-ink-muted transition-motion hover:border-brand hover:text-brand"
         >
           {icon}
         </a>
@@ -123,12 +110,18 @@ function SocialLinks() {
   );
 }
 
+const footerColumns = [
+  { title: "Leistungen", links: leistungenLinks },
+  { title: "Unternehmen", links: unternehmenLinks },
+  { title: "Branchen & Regionen", links: branchenLinks },
+];
+
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-bg-soft">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 sm:px-8 lg:grid-cols-12 lg:gap-10 xl:gap-12">
-        <div className="lg:col-span-5">
-          <p className="font-display text-2xl font-medium tracking-tight text-ink">
+      <div className="site-container grid gap-10 py-12 md:py-14 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-4">
+          <p className="font-display text-xl font-medium tracking-tight text-brand-dark sm:text-2xl">
             {siteConfig.name}
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-muted">
@@ -140,7 +133,7 @@ export function SiteFooter() {
             <br />
             {siteConfig.address.zip} {siteConfig.address.city}
           </p>
-          <div className="mt-6 flex flex-col gap-2.5 text-sm text-ink-muted">
+          <div className="mt-5 flex flex-col gap-2.5 text-sm text-ink-muted">
             <a
               href={siteConfig.phoneHref}
               className="inline-flex items-center gap-2.5 transition-motion hover:text-brand"
@@ -156,10 +149,11 @@ export function SiteFooter() {
               {siteConfig.email}
             </a>
           </div>
+          <SocialLinks />
         </div>
 
         {footerColumns.map((col) => (
-          <div key={col.title} className="lg:col-span-2">
+          <div key={col.title} className="lg:col-span-2 lg:col-start-auto">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
               {col.title}
             </p>
@@ -177,69 +171,22 @@ export function SiteFooter() {
             </ul>
           </div>
         ))}
-
-        <div className="lg:col-span-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
-            Starten
-          </p>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">
-            Unverbindlich sprechen — über Ziele, Umfang und den nächsten Schritt.
-          </p>
-          <div className="mt-5">
-            <Button
-              href="/kontakt"
-              size="md"
-              className="!border-brand !bg-brand !text-white hover:!bg-brand-dark hover:!text-white"
-            >
-              Kostenloses Erstgespräch
-            </Button>
-          </div>
-          <div className="mt-5">
-            <SocialLinks />
-          </div>
-        </div>
       </div>
 
-      <nav
-        aria-label="Webdesign in deiner Region"
-        className="border-t border-border"
-      >
-        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
-            Webdesign in deiner Region
-          </p>
-          <ul className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-2">
-            {regionalLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="text-sm text-ink-muted transition-motion hover:text-brand"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </nav>
-
       <div className="border-t border-border/80 bg-bg-muted/40">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-6 text-xs text-ink-subtle sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="site-container flex flex-col gap-3 py-6 text-xs text-ink-subtle sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {siteConfig.name}
             <span className="mx-2 text-border-strong">·</span>
             {siteConfig.region}
           </p>
           <nav aria-label="Rechtliches" className="flex flex-wrap items-center gap-4">
-            {legalLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="transition-motion hover:text-brand"
-              >
-                {link.label}
-              </Link>
-            ))}
+            <Link href="/impressum" className="transition-motion hover:text-brand">
+              Impressum
+            </Link>
+            <Link href="/datenschutz" className="transition-motion hover:text-brand">
+              Datenschutz
+            </Link>
             <CookieSettingsButton />
           </nav>
         </div>

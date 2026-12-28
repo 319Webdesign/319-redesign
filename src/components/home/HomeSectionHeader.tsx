@@ -1,0 +1,57 @@
+import { cn } from "@/lib/cn";
+
+type HomeSectionHeaderProps = {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  titleId?: string;
+  className?: string;
+  onDark?: boolean;
+};
+
+export function HomeSectionHeader({
+  eyebrow,
+  title,
+  lead,
+  titleId,
+  className,
+  onDark = false,
+}: HomeSectionHeaderProps) {
+  return (
+    <header className={cn("max-w-3xl text-left", className)}>
+      <p
+        className={cn(
+          "flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em]",
+          onDark ? "text-white/80" : "text-brand-dark",
+        )}
+      >
+        <span
+          className={cn("h-px w-8 shrink-0", onDark ? "bg-cta" : "bg-cta")}
+          aria-hidden
+        />
+        {eyebrow}
+      </p>
+
+      <h2
+        id={titleId}
+        className={cn(
+          "mt-4 font-display text-[2rem] font-medium leading-[1.12] tracking-tight sm:text-[2.5rem] lg:text-[2.75rem]",
+          onDark ? "text-white" : "text-brand-dark",
+        )}
+      >
+        {title}
+      </h2>
+
+      {lead ? (
+        <p
+          className={cn(
+            "mt-4 max-w-2xl text-pretty text-base leading-relaxed sm:text-lg",
+            onDark ? "text-white/75" : "text-ink-muted",
+          )}
+        >
+          {lead}
+        </p>
+      ) : null}
+    </header>
+  );
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
 import Link from "next/link";
 import { useId, useState } from "react";
@@ -15,11 +15,18 @@ export type FaqItem = {
 export type FaqAccordionProps = {
   items: FaqItem[];
   className?: string;
+  indicator?: "chevron" | "plus-minus";
+  defaultOpenIndex?: number | null;
 };
 
-export function FaqAccordion({ items, className }: FaqAccordionProps) {
+export function FaqAccordion({
+  items,
+  className,
+  indicator = "chevron",
+  defaultOpenIndex = 0,
+}: FaqAccordionProps) {
   const baseId = useId();
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(defaultOpenIndex);
 
   return (
     <div className={cn("divide-y divide-border border-y border-border", className)}>
@@ -45,13 +52,29 @@ export function FaqAccordion({ items, className }: FaqAccordionProps) {
                 <span className="font-display text-base font-medium tracking-tight text-ink sm:text-lg">
                   {item.question}
                 </span>
-                <ChevronDown
-                  className={cn(
-                    "size-5 shrink-0 text-brand transition-motion",
-                    isOpen && "rotate-180",
-                  )}
-                  aria-hidden
-                />
+                {indicator === "plus-minus" ? (
+                  isOpen ? (
+                    <Minus
+                      className="size-5 shrink-0 text-brand"
+                      strokeWidth={1.75}
+                      aria-hidden
+                    />
+                  ) : (
+                    <Plus
+                      className="size-5 shrink-0 text-brand"
+                      strokeWidth={1.75}
+                      aria-hidden
+                    />
+                  )
+                ) : (
+                  <ChevronDown
+                    className={cn(
+                      "size-5 shrink-0 text-brand transition-motion",
+                      isOpen && "rotate-180",
+                    )}
+                    aria-hidden
+                  />
+                )}
               </button>
             </h3>
             <div

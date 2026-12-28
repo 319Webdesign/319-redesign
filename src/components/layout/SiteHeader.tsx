@@ -3,58 +3,90 @@
 import { LeistungenMegaMenu } from "@/components/layout/LeistungenMegaMenu";
 import { Button } from "@/components/ui/Button";
 import {
+  isLeistungenNavActive,
+  isMainNavLinkActive,
   leistungenMegaMenu,
   navLinks,
   siteConfig,
-  type LeistungenMegaIcon,
+  type NavLink,
 } from "@/data/site";
 import { cn } from "@/lib/cn";
-import {
-  Check,
-  ChevronDown,
-  Globe,
-  Menu,
-  Palette,
-  Search,
-  Settings2,
-  Shield,
-  X,
-} from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
-import {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type ComponentType,
-} from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
 
-const megaIcons: Record<
-  LeistungenMegaIcon,
-  ComponentType<{ className?: string; strokeWidth?: number }>
-> = {
-  globe: Globe,
-  search: Search,
-  palette: Palette,
-  settings: Settings2,
-  shield: Shield,
-};
+function hasMegaMenu(
+  item: NavLink,
+): item is NavLink & { megaMenu: "leistungen" } {
+  return "megaMenu" in item && item.megaMenu === "leistungen";
+}
 
-export function SiteHeader() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [desktopLeistungenOpen, setDesktopLeistungenOpen] = useState(false);
-  const [mobileLeistungenOpen, setMobileLeistungenOpen] = useState(false);
-  const [mobileActiveCategory, setMobileActiveCategory] = useState<
-    string | null
-  >(null);
-  const menuId = useId();
-  const leistungenRef = useRef<HTMLDivElement>(null);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+function useLeistungenDropdown(
+  open: boolean,
+  setOpen: (value: boolean) => void,
+) {
   const openedAt = useRef(0);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    return () => {
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+    };
+  }, []);
+
+  const openMenu = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+    if (!open) openedAt.current = Date.now();
+    setOpen(true);
+  };
+
+  const scheduleClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => {
+      setOpen(false);
+    }, 140);
+  };
+
+  const toggleClick = () => {
+    if (open && Date.now() - openedAt.current < 350) return;
+    if (open) {
+      setOpen(false);
+      return;
+    }
+    openedAt.current = Date.now();
+    setOpen(true);
+  };
+
+  const close = () => setOpen(false);
+
+  return { openMenu, scheduleClose, toggleClick, close };
+}
+
+export function SiteHeader() {
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [leistungenOpen, setLeistungenOpen] = useState(false);
+  const [mobileLeistungenOpen, setMobileLeistungenOpen] = useState(false);
+  const menuId = useId();
+  const headerRef = useRef<HTMLElement>(null);
+
+  const leistungenDropdown = useLeistungenDropdown(
+    leistungenOpen,
+    setLeistungenOpen,
+  );
+
+  const closeMobile = () => {
+    setMobileOpen(false);
+    setMobileLeistungenOpen(false);
+  };
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -68,346 +100,243 @@ export function SiteHeader() {
   }, [mobileOpen]);
 
   useEffect(() => {
-    if (!mobileOpen) {
-      setMobileLeistungenOpen(false);
-      setMobileActiveCategory(null);
-    }
-  }, [mobileOpen]);
-
-  useEffect(() => {
-    if (!desktopLeistungenOpen) return;
-    const onPointerDown = (e: MouseEvent) => {
-      if (
-        leistungenRef.current &&
-        !leistungenRef.current.contains(e.target as Node)
-      ) {
-        setDesktopLeistungenOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", onPointerDown);
-    return () => document.removeEventListener("mousedown", onPointerDown);
-  }, [desktopLeistungenOpen]);
-
-  useEffect(() => {
-    if (!mobileOpen && !desktopLeistungenOpen) return;
+    if (!mobileOpen && !leistungenOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setMobileOpen(false);
-        setDesktopLeistungenOpen(false);
+        setMobileLeistungenOpen(false);
+        setLeistungenOpen(false);
       }
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [mobileOpen, desktopLeistungenOpen]);
+  }, [mobileOpen, leistungenOpen]);
 
   useEffect(() => {
-    return () => {
-      if (closeTimer.current) clearTimeout(closeTimer.current);
+    if (!leistungenOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(e.target as Node)
+      ) {
+        setLeistungenOpen(false);
+      }
     };
-  }, []);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => document.removeEventListener("mousedown", onPointerDown);
+  }, [leistungenOpen]);
 
-  const openDesktop = () => {
-    if (closeTimer.current) {
-      clearTimeout(closeTimer.current);
-      closeTimer.current = null;
-    }
-    setDesktopLeistungenOpen((wasOpen) => {
-      if (!wasOpen) openedAt.current = Date.now();
-      return true;
-    });
-  };
+  const navItemClass =
+    "inline-flex items-center gap-1 rounded-md px-4 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus";
 
-  const scheduleCloseDesktop = () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => {
-      setDesktopLeistungenOpen(false);
-    }, 120);
-  };
-
-  const onLeistungenTriggerClick = () => {
-    // Nur den Klick der Hover-Öffnen-Geste ignorieren — nicht spätere Klicks
-    if (
-      desktopLeistungenOpen &&
-      Date.now() - openedAt.current < 350
-    ) {
-      return;
-    }
-    setDesktopLeistungenOpen((open) => {
-      if (!open) openedAt.current = Date.now();
-      return !open;
-    });
-  };
-
-  const closeMobile = () => setMobileOpen(false);
+  const leistungenActive = isLeistungenNavActive(pathname);
 
   return (
     <header
+      ref={headerRef}
       className={cn(
-        "sticky top-0 z-50 border-b transition-[padding,background-color,border-color,backdrop-filter] duration-300",
-        scrolled
-          ? "border-border/80 bg-bg/80 py-2 backdrop-blur-xl"
-          : "border-transparent bg-bg/70 py-4 backdrop-blur-md",
+        "sticky top-0 z-50 border-b border-border bg-bg transition-[padding,box-shadow] duration-300",
+        scrolled && "shadow-[0_1px_0_0_var(--color-border)]",
       )}
+      onMouseLeave={leistungenDropdown.scheduleClose}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 sm:px-8">
+      <div
+        className={cn(
+          "site-container flex items-center justify-between gap-4 transition-[min-height] duration-300",
+          scrolled ? "min-h-[3.75rem]" : "min-h-[4.25rem]",
+          "lg:grid lg:grid-cols-[1fr_auto_1fr]",
+        )}
+      >
         <Link
           href="/"
-          className="font-display text-xl font-medium tracking-tight text-ink transition-motion hover:text-brand sm:text-2xl"
+          className="font-display text-xl font-semibold tracking-tight text-ink transition-colors duration-150 hover:text-brand lg:justify-self-start"
         >
           {siteConfig.name}
         </Link>
 
         <nav
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center justify-center gap-0.5 lg:flex"
           aria-label="Hauptnavigation"
         >
-          {navLinks.map((item) =>
-            "megaMenu" in item && item.megaMenu ? (
-              <div
-                key={item.href}
-                ref={leistungenRef}
-                className="relative"
-                onMouseEnter={openDesktop}
-                onMouseLeave={scheduleCloseDesktop}
-              >
-                <button
-                  type="button"
-                  className={cn(
-                    "inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-motion",
-                    desktopLeistungenOpen
-                      ? "text-ink"
-                      : "text-ink-muted hover:text-ink",
-                  )}
-                  aria-expanded={desktopLeistungenOpen}
-                  aria-haspopup="menu"
-                  onClick={onLeistungenTriggerClick}
+          {navLinks.map((item) => {
+            if (hasMegaMenu(item)) {
+              return (
+                <div
+                  key={item.href}
+                  className="relative"
+                  onMouseEnter={leistungenDropdown.openMenu}
                 >
-                  {item.label}
-                  <ChevronDown
+                  <button
+                    type="button"
                     className={cn(
-                      "size-4 transition-motion",
-                      desktopLeistungenOpen && "rotate-180",
+                      navItemClass,
+                      "nav-primary-link",
+                      (leistungenOpen || leistungenActive) &&
+                        "text-ink shadow-[inset_0_-2px_0_0_var(--color-brand)]",
                     )}
-                    aria-hidden
-                  />
-                </button>
-                <LeistungenMegaMenu
-                  open={desktopLeistungenOpen}
-                  onClose={() => setDesktopLeistungenOpen(false)}
-                  onNavigate={() => setDesktopLeistungenOpen(false)}
-                />
-              </div>
-            ) : (
+                    aria-expanded={leistungenOpen}
+                    aria-haspopup="menu"
+                    data-active={leistungenActive || leistungenOpen}
+                    onClick={leistungenDropdown.toggleClick}
+                  >
+                    {item.label}
+                    <ChevronDown
+                      className={cn(
+                        "size-4 text-ink-subtle transition-transform duration-200",
+                        leistungenOpen && "rotate-180",
+                      )}
+                      aria-hidden
+                    />
+                  </button>
+                </div>
+              );
+            }
+
+            const active = isMainNavLinkActive(pathname, item.href);
+
+            return (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-md px-3 py-2 text-sm font-medium text-ink-muted transition-motion hover:text-ink"
+                className={cn(navItemClass, "nav-primary-link")}
+                data-active={active}
+                aria-current={active ? "page" : undefined}
               >
                 {item.label}
               </Link>
-            ),
-          )}
+            );
+          })}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <div className="hidden md:block">
+        <div className="flex items-center gap-2 lg:justify-self-end">
+          <div className="hidden lg:block">
             <Button
               href="/kontakt"
               variant="primary"
               size={scrolled ? "sm" : "md"}
+              className="nav-header-cta px-6"
             >
               Kostenloses Erstgespräch
             </Button>
           </div>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-md text-ink md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-md text-ink transition-colors hover:bg-bg-soft lg:hidden"
             aria-expanded={mobileOpen}
             aria-controls={menuId}
             aria-label={mobileOpen ? "Menü schließen" : "Menü öffnen"}
-            onClick={() => setMobileOpen((v) => !v)}
+            onClick={() => {
+              setMobileOpen((v) => {
+                if (v) setMobileLeistungenOpen(false);
+                return !v;
+              });
+            }}
           >
             {mobileOpen ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
         </div>
       </div>
 
+      <LeistungenMegaMenu
+        open={leistungenOpen}
+        onClose={leistungenDropdown.close}
+        onNavigate={() => setLeistungenOpen(false)}
+      />
+
       {mobileOpen ? (
         <div
           id={menuId}
-          className="border-t border-border bg-bg md:hidden"
+          className="border-t border-border bg-bg lg:hidden"
         >
           <nav
-            className="mx-auto flex max-h-[calc(100dvh-4.5rem)] max-w-6xl flex-col gap-1 overflow-y-auto px-6 py-6 sm:px-8"
+            className="site-container flex max-h-[calc(100dvh-4rem)] flex-col gap-0 overflow-y-auto overflow-x-hidden py-4"
             aria-label="Mobile Navigation"
           >
-            {navLinks.map((item) =>
-              "megaMenu" in item && item.megaMenu ? (
-                <div key={item.href} className="border-b border-border py-3">
-                  <button
-                    type="button"
-                    className="flex w-full items-center justify-between gap-4 py-1 text-left text-lg font-medium text-ink"
-                    aria-expanded={mobileLeistungenOpen}
-                    onClick={() => setMobileLeistungenOpen((v) => !v)}
-                  >
-                    {item.label}
-                    <ChevronDown
+            {navLinks.map((item) => {
+              if (hasMegaMenu(item)) {
+                const active = leistungenActive;
+
+                return (
+                  <div key={item.href} className="border-b border-border py-3">
+                    <button
+                      type="button"
                       className={cn(
-                        "size-5 shrink-0 text-brand transition-motion",
-                        mobileLeistungenOpen && "rotate-180",
+                        "flex w-full items-center justify-between gap-4 py-2 text-left text-base font-semibold",
+                        active ? "text-brand" : "text-ink",
                       )}
-                      aria-hidden
-                    />
-                  </button>
+                      aria-expanded={mobileLeistungenOpen}
+                      onClick={() =>
+                        setMobileLeistungenOpen((v) => !v)
+                      }
+                    >
+                      {item.label}
+                      <ChevronDown
+                        className={cn(
+                          "size-5 shrink-0 text-ink-subtle transition-transform duration-200",
+                          mobileLeistungenOpen && "rotate-180",
+                        )}
+                        aria-hidden
+                      />
+                    </button>
 
-                  {mobileLeistungenOpen ? (
-                    <div className="mt-3 space-y-1">
-                      {leistungenMegaMenu.categories.map((category) => {
-                        const Icon = megaIcons[category.icon];
-                        const isOpen = mobileActiveCategory === category.id;
-
-                        return (
-                          <div
-                            key={category.id}
-                            className="overflow-hidden rounded-xl"
-                          >
-                            <div
-                              className={cn(
-                                "flex items-start gap-1 rounded-xl",
-                                isOpen ? "bg-[#F8FAFC]" : "hover:bg-[#F8FAFC]",
-                              )}
-                            >
-                              <Link
-                                href={category.href}
-                                onClick={closeMobile}
-                                className={cn(
-                                  "flex min-w-0 flex-1 items-start gap-3 px-3 py-3 text-left transition-colors",
-                                  isOpen ? "text-brand" : "text-ink",
-                                )}
-                              >
-                                <Icon
-                                  className={cn(
-                                    "mt-0.5 size-[18px] shrink-0",
-                                    isOpen ? "text-brand" : "text-ink-muted",
-                                  )}
-                                  strokeWidth={1.5}
-                                  aria-hidden
-                                />
-                                <span className="min-w-0 flex-1">
-                                  <span
-                                    className={cn(
-                                      "block text-base font-medium",
-                                      isOpen ? "text-brand" : "text-ink",
-                                    )}
-                                  >
-                                    {category.title}
-                                  </span>
-                                  <span className="mt-0.5 block text-sm text-ink-muted">
-                                    {category.shortDescription}
-                                  </span>
-                                </span>
-                              </Link>
-                              <button
-                                type="button"
-                                className="mr-2 mt-2 inline-flex size-9 shrink-0 items-center justify-center rounded-md text-ink-subtle"
-                                aria-expanded={isOpen}
-                                aria-label={`${category.title} Unterleistungen`}
-                                onClick={() =>
-                                  setMobileActiveCategory(
-                                    isOpen ? null : category.id,
-                                  )
-                                }
-                              >
-                                <ChevronDown
-                                  className={cn(
-                                    "size-4 transition-motion",
-                                    isOpen && "rotate-180 text-brand",
-                                  )}
-                                  aria-hidden
-                                />
-                              </button>
-                            </div>
-
-                            {isOpen ? (
-                              <div className="space-y-4 bg-[#F8FAFC] px-3 pb-4 pt-1">
-                                <p className="pl-[30px] text-sm leading-relaxed text-ink-muted">
-                                  {category.description}
-                                </p>
-                                <ul className="space-y-1 pl-[30px]">
-                                  {category.features.map((feature) => (
-                                    <li key={feature.href}>
-                                      <Link
-                                        href={feature.href}
-                                        onClick={closeMobile}
-                                        className="flex items-center gap-2 rounded-lg py-1.5 text-sm text-ink transition-colors hover:text-brand"
-                                      >
-                                        <Check
-                                          className="size-3.5 shrink-0 text-brand"
-                                          strokeWidth={2}
-                                          aria-hidden
-                                        />
-                                        {feature.label}
-                                      </Link>
-                                    </li>
-                                  ))}
-                                </ul>
-                                <div className="pl-[30px]">
+                    {mobileLeistungenOpen ? (
+                      <div className="mt-2 space-y-5 pb-2">
+                        {leistungenMegaMenu.columns.map((column) => (
+                          <div key={column.title}>
+                            <p className="nav-mega-category">{column.title}</p>
+                            <ul className="mt-2 space-y-0.5">
+                              {column.links.map((link) => (
+                                <li key={`${link.href}-${link.label}`}>
                                   <Link
-                                    href={category.href}
+                                    href={link.href}
                                     onClick={closeMobile}
-                                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand"
+                                    className="block rounded-md py-2.5 text-base font-medium text-ink transition-colors hover:text-brand"
                                   >
-                                    {category.ctaLabel}
+                                    {link.label}
                                   </Link>
-                                </div>
-                              </div>
-                            ) : null}
+                                </li>
+                              ))}
+                            </ul>
                           </div>
-                        );
-                      })}
-
-                      <div className="mt-4 space-y-3 border-t border-border pt-4">
-                        <p className="text-xs leading-relaxed text-ink-subtle">
-                          {leistungenMegaMenu.footer.text}
-                        </p>
+                        ))}
                         <Link
-                          href={leistungenMegaMenu.footer.overviewHref}
+                          href="/leistungen"
                           onClick={closeMobile}
-                          className="inline-flex text-sm font-medium text-brand"
+                          className="inline-flex text-sm font-semibold text-brand"
                         >
-                          {leistungenMegaMenu.footer.overviewLabel}
+                          Alle Leistungen ansehen →
                         </Link>
-                        <Button
-                          href={leistungenMegaMenu.footer.ctaHref}
-                          variant="primary"
-                          size="md"
-                          className="w-full"
-                          onClick={closeMobile}
-                        >
-                          {leistungenMegaMenu.footer.ctaLabel}
-                        </Button>
                       </div>
-                    </div>
-                  ) : null}
-                </div>
-              ) : (
+                    ) : null}
+                  </div>
+                );
+              }
+
+              const active = isMainNavLinkActive(pathname, item.href);
+
+              return (
                 <div key={item.href} className="border-b border-border py-3">
                   <Link
                     href={item.href}
-                    className="block py-1 text-lg font-medium text-ink"
+                    className={cn(
+                      "block py-2 text-base font-semibold",
+                      active ? "text-brand" : "text-ink",
+                    )}
+                    aria-current={active ? "page" : undefined}
                     onClick={closeMobile}
                   >
                     {item.label}
                   </Link>
                 </div>
-              ),
-            )}
-            <div className="pt-4">
+              );
+            })}
+
+            <div className="pt-5 pb-2">
               <Button
                 href="/kontakt"
                 variant="primary"
                 size="lg"
-                className="w-full"
+                className="nav-header-cta w-full"
                 onClick={closeMobile}
               >
                 Kostenloses Erstgespräch
