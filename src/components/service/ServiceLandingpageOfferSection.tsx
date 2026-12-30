@@ -9,7 +9,6 @@ export function ServiceLandingpageOfferSection({
   title,
   priceLabel,
   features,
-  inquiry,
   ctaLabel,
   trustLine,
   clientNote,

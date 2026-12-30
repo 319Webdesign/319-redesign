@@ -50,7 +50,7 @@ export function ReferenceReview({
             !expanded && needsToggle && "line-clamp-4",
           )}
         >
-          „{quote}"
+          „{quote}&quot;
         </blockquote>
         {needsToggle ? (
           <button

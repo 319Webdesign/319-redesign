@@ -1,8 +1,8 @@
 import type { FaqItem } from "@/components/ui/FaqAccordion";
-import { contactBetreuungPaket, contactLeistungOnly } from "@/lib/build-contact-url";
+import { contactLeistungOnly } from "@/lib/build-contact-url";
 import type { HomeProcessSectionContent } from "@/components/home/HomeProcessSection";
 import type { ServiceFeatureContent } from "@/data/webdesign-page";
-import { inquiries, mailtoHref, maintenancePackages } from "@/data/offers";
+import { inquiries, maintenancePackages } from "@/data/offers";
 
 export const betreuungMeta = {
   title: "Website-Betreuung und Wartung für Unternehmen",

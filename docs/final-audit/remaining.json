@@ -1,0 +1,306 @@
+{
+  "generatedAt": "2026-12-30T16:13:50.260Z",
+  "headers": {
+    "xContentTypeOptions": "nosniff",
+    "referrerPolicy": "strict-origin-when-cross-origin",
+    "xFrameOptions": "SAMEORIGIN",
+    "permissionsPolicy": "camera=(), microphone=(), geolocation=(), payment=()",
+    "csp": null,
+    "hsts": null,
+    "xRobots": null
+  },
+  "sitemap": {
+    "status": 200,
+    "count": 30,
+    "urls": [
+      "https://www.319webdesign.de",
+      "https://www.319webdesign.de/leistungen",
+      "https://www.319webdesign.de/webdesign",
+      "https://www.319webdesign.de/landingpage-erstellen-lassen",
+      "https://www.319webdesign.de/lokale-seo",
+      "https://www.319webdesign.de/corporate-design",
+      "https://www.319webdesign.de/digitale-loesungen",
+      "https://www.319webdesign.de/betreuung",
+      "https://www.319webdesign.de/portfolio",
+      "https://www.319webdesign.de/uber-mich",
+      "https://www.319webdesign.de/kontakt",
+      "https://www.319webdesign.de/impressum",
+      "https://www.319webdesign.de/datenschutz",
+      "https://www.319webdesign.de/ratgeber",
+      "https://www.319webdesign.de/webdesign/darmstadt",
+      "https://www.319webdesign.de/seo-darmstadt",
+      "https://www.319webdesign.de/website-relaunch",
+      "https://www.319webdesign.de/website-optimierung",
+      "https://www.319webdesign.de/webdesign-handwerker",
+      "https://www.319webdesign.de/leistungen/google-unternehmensprofil",
+      "https://www.319webdesign.de/immobilienmakler-webdesign",
+      "https://www.319webdesign.de/ratgeber/wie-lange-dauert-seo",
+      "https://www.319webdesign.de/ratgeber/website-relaunch-ohne-seo-verluste",
+      "https://www.319webdesign.de/ratgeber/was-braucht-eine-handwerker-website",
+      "https://www.319webdesign.de/portfolio/he-immologis",
+      "https://www.319webdesign.de/portfolio/heinerfilm",
+      "https://www.319webdesign.de/portfolio/elektrotechnik-betrieb",
+      "https://www.319webdesign.de/portfolio/baudienstleistungen-hofmann",
+      "https://www.319webdesign.de/portfolio/tierhotel-rhein-main",
+      "https://www.319webdesign.de/portfolio/da-sound"
+    ],
+    "hasQuery": false,
+    "hasApi": false,
+    "duplicates": []
+  },
+  "robots": {
+    "status": 200,
+    "body": "User-Agent: *\nAllow: /\nDisallow: /api/\nDisallow: /design-system\n\nHost: https://www.319webdesign.de\nSitemap: https://www.319webdesign.de/sitemap.xml\n"
+  },
+  "notFound": {
+    "status": 404
+  },
+  "unknownProject": {
+    "status": 404
+  },
+  "unknownArticle": {
+    "status": 404
+  },
+  "designSystemRobots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+  "kontaktCanonical": "<link rel=\"canonical\" href=\"https://www.319webdesign.de/kontakt\"/>",
+  "reviews": {
+    "status": 200,
+    "reviewCount": 4,
+    "keys": [
+      "reviews",
+      "placeName",
+      "rating",
+      "userRatingsTotal",
+      "usedFallback",
+      "translatedToDe"
+    ]
+  },
+  "live": {
+    "sitemapCount": 30,
+    "sitemapUrls": [
+      "https://www.319webdesign.de",
+      "https://www.319webdesign.de/leistungen",
+      "https://www.319webdesign.de/webdesign",
+      "https://www.319webdesign.de/landingpage-erstellen-lassen",
+      "https://www.319webdesign.de/lokale-seo",
+      "https://www.319webdesign.de/corporate-design",
+      "https://www.319webdesign.de/digitale-loesungen",
+      "https://www.319webdesign.de/betreuung",
+      "https://www.319webdesign.de/portfolio",
+      "https://www.319webdesign.de/uber-mich",
+      "https://www.319webdesign.de/kontakt",
+      "https://www.319webdesign.de/impressum",
+      "https://www.319webdesign.de/datenschutz",
+      "https://www.319webdesign.de/ratgeber",
+      "https://www.319webdesign.de/webdesign/darmstadt",
+      "https://www.319webdesign.de/seo-darmstadt",
+      "https://www.319webdesign.de/website-relaunch",
+      "https://www.319webdesign.de/website-optimierung",
+      "https://www.319webdesign.de/webdesign-handwerker",
+      "https://www.319webdesign.de/leistungen/google-unternehmensprofil",
+      "https://www.319webdesign.de/immobilienmakler-webdesign",
+      "https://www.319webdesign.de/ratgeber/wie-lange-dauert-seo",
+      "https://www.319webdesign.de/ratgeber/website-relaunch-ohne-seo-verluste",
+      "https://www.319webdesign.de/ratgeber/was-braucht-eine-handwerker-website",
+      "https://www.319webdesign.de/portfolio/he-immologis",
+      "https://www.319webdesign.de/portfolio/heinerfilm",
+      "https://www.319webdesign.de/portfolio/elektrotechnik-betrieb",
+      "https://www.319webdesign.de/portfolio/baudienstleistungen-hofmann",
+      "https://www.319webdesign.de/portfolio/tierhotel-rhein-main",
+      "https://www.319webdesign.de/portfolio/da-sound"
+    ],
+    "homeHasOgImage": false,
+    "liveLokaleSeoTitle": "Lokale SEO · Suchmaschinenoptimierung für Handwerk &amp; Unternehmen · 319Webdesign · 319Webdesign"
+  },
+  "redirects": [
+    {
+      "source": "/ueber-mich",
+      "localStatus": 308,
+      "localLocation": "/uber-mich",
+      "liveStatus": 308,
+      "liveLocation": "/uber-mich"
+    },
+    {
+      "source": "/leistungen/webdesign",
+      "localStatus": 308,
+      "localLocation": "/webdesign",
+      "liveStatus": 308,
+      "liveLocation": "/webdesign"
+    },
+    {
+      "source": "/leistungen/webdesign-launch",
+      "localStatus": 308,
+      "localLocation": "/landingpage-erstellen-lassen",
+      "liveStatus": 308,
+      "liveLocation": "/landingpage-erstellen-lassen"
+    },
+    {
+      "source": "/leistungen/website-wartung",
+      "localStatus": 308,
+      "localLocation": "/betreuung",
+      "liveStatus": 308,
+      "liveLocation": "/betreuung"
+    },
+    {
+      "source": "/leistungen/strategische-begleitung",
+      "localStatus": 308,
+      "localLocation": "/betreuung",
+      "liveStatus": 308,
+      "liveLocation": "/betreuung"
+    },
+    {
+      "source": "/leistungen/wachstum-seo",
+      "localStatus": 308,
+      "localLocation": "/lokale-seo",
+      "liveStatus": 308,
+      "liveLocation": "/lokale-seo"
+    },
+    {
+      "source": "/leistungen/webdesign-darmstadt",
+      "localStatus": 308,
+      "localLocation": "/webdesign/darmstadt",
+      "liveStatus": 308,
+      "liveLocation": "/webdesign/darmstadt"
+    },
+    {
+      "source": "/leistungen/seo-darmstadt",
+      "localStatus": 308,
+      "localLocation": "/seo-darmstadt",
+      "liveStatus": 308,
+      "liveLocation": "/seo-darmstadt"
+    },
+    {
+      "source": "/leistungen/website-relaunch",
+      "localStatus": 308,
+      "localLocation": "/website-relaunch",
+      "liveStatus": 308,
+      "liveLocation": "/website-relaunch"
+    },
+    {
+      "source": "/leistungen/homepage-handwerker",
+      "localStatus": 308,
+      "localLocation": "/webdesign-handwerker",
+      "liveStatus": 308,
+      "liveLocation": "/webdesign-handwerker"
+    },
+    {
+      "source": "/unser-angebot",
+      "localStatus": 308,
+      "localLocation": "/leistungen",
+      "liveStatus": 308,
+      "liveLocation": "/leistungen"
+    },
+    {
+      "source": "/angebot",
+      "localStatus": 308,
+      "localLocation": "/leistungen",
+      "liveStatus": 308,
+      "liveLocation": "/leistungen"
+    },
+    {
+      "source": "/preise",
+      "localStatus": 308,
+      "localLocation": "/leistungen",
+      "liveStatus": 308,
+      "liveLocation": "/leistungen"
+    },
+    {
+      "source": "/blog",
+      "localStatus": 308,
+      "localLocation": "/ratgeber",
+      "liveStatus": 308,
+      "liveLocation": "/ratgeber"
+    },
+    {
+      "source": "/webdesign/pfungstadt",
+      "localStatus": 308,
+      "localLocation": "/webdesign",
+      "liveStatus": 308,
+      "liveLocation": "/webdesign"
+    },
+    {
+      "source": "/webdesign/griesheim",
+      "localStatus": 308,
+      "localLocation": "/webdesign",
+      "liveStatus": 308,
+      "liveLocation": "/webdesign"
+    },
+    {
+      "source": "/webdesign/weiterstadt",
+      "localStatus": 308,
+      "localLocation": "/webdesign",
+      "liveStatus": 308,
+      "liveLocation": "/webdesign"
+    },
+    {
+      "source": "/webdesign/trebur",
+      "localStatus": 308,
+      "localLocation": "/webdesign",
+      "liveStatus": 308,
+      "liveLocation": "/webdesign"
+    },
+    {
+      "source": "/webdesign/gross-gerau",
+      "localStatus": 308,
+      "localLocation": "/webdesign",
+      "liveStatus": 308,
+      "liveLocation": "/webdesign"
+    },
+    {
+      "source": "/webdesign/rhein-main",
+      "localStatus": 308,
+      "localLocation": "/webdesign",
+      "liveStatus": 308,
+      "liveLocation": "/webdesign"
+    },
+    {
+      "source": "/webdesign/suedhessen",
+      "localStatus": 308,
+      "localLocation": "/webdesign",
+      "liveStatus": 308,
+      "liveLocation": "/webdesign"
+    },
+    {
+      "source": "/portfolio/1klang-massage",
+      "localStatus": 308,
+      "localLocation": "/portfolio",
+      "liveStatus": 308,
+      "liveLocation": "/portfolio"
+    }
+  ],
+  "contentHits": [
+    {
+      "path": "/ratgeber/wie-lange-dauert-seo",
+      "type": "du",
+      "sample": "aden Google: Google um erneutes Crawlen deiner URLs bitten Google: Brauchst du einen S"
+    },
+    {
+      "path": "/ratgeber/website-relaunch-ohne-seo-verluste",
+      "type": "du",
+      "sample": "n und die Google Suche Google: Brauchst du einen SEO? Google: Google um erneutes C"
+    }
+  ],
+  "clicks": {
+    "phone": {
+      "found": true,
+      "events": [
+        "click_phone"
+      ]
+    },
+    "email": {
+      "found": true,
+      "events": [
+        "click_email"
+      ]
+    },
+    "whatsapp": {
+      "found": true,
+      "events": [
+        "click_whatsapp"
+      ]
+    }
+  },
+  "pageViewsAfterNav": [
+    "/"
+  ]
+}

@@ -13,7 +13,7 @@ function MiniCanvas({
   return (
     <div
       className={cn(
-        "min-h-[12.5rem] rounded-[14px] bg-gradient-to-b from-[#DFE8F3] to-[#CED9E8] p-2.5 sm:min-h-[13.5rem] sm:p-3",
+        "min-h-[12.5rem] min-w-0 overflow-hidden rounded-[14px] bg-gradient-to-b from-[#DFE8F3] to-[#CED9E8] p-2.5 sm:min-h-[13.5rem] sm:p-3",
         className,
       )}
       aria-hidden

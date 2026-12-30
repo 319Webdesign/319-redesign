@@ -21,8 +21,8 @@ export function HandwerkerLocalSeoSection({
   return (
     <section className="border-b border-border bg-bg">
       <div className="site-container py-8 md:py-12 lg:py-16">
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-14">
-          <div>
+        <div className="grid min-w-0 gap-10 lg:grid-cols-2 lg:items-start lg:gap-14">
+          <div className="min-w-0">
             <HomeSectionHeader eyebrow={eyebrow} title={title} lead={lead} />
             <ul className="mt-6 space-y-3">
               {bullets.map((item) => (

@@ -12,7 +12,7 @@ export function LegalPage({ content }: { content: LegalPageContent }) {
 
   return (
     <SiteShell>
-      <main id="inhalt">
+      <main>
         <HomeHeroFrame
           showProjectShowcase={false}
           copyClassName={`${lokaleSeoHeroCopyClassName} hero-home-copy !max-w-3xl`}

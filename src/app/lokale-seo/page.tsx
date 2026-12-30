@@ -6,7 +6,7 @@ import { defaultOpenGraph } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: lokaleSeoMeta.title,
+  title: { absolute: lokaleSeoMeta.title },
   description: lokaleSeoMeta.description,
   alternates: {
     canonical: lokaleSeoMeta.canonical,

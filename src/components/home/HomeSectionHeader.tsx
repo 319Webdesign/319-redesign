@@ -23,15 +23,15 @@ export function HomeSectionHeader({
     <header className={cn("max-w-3xl min-w-0 text-left", className)}>
       <p
         className={cn(
-          "flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em]",
+          "flex min-w-0 items-start gap-3 text-sm font-semibold uppercase tracking-[0.14em]",
           onDark ? "text-white/80" : "text-brand-dark",
         )}
       >
         <span
-          className={cn("h-px w-8 shrink-0", onDark ? "bg-cta" : "bg-cta")}
+          className={cn("mt-[0.55em] h-px w-8 shrink-0", onDark ? "bg-cta" : "bg-cta")}
           aria-hidden
         />
-        {eyebrow}
+        <span className="min-w-0 [overflow-wrap:anywhere]">{eyebrow}</span>
       </p>
 
       <h2

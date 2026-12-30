@@ -27,7 +27,7 @@ function ShowcaseCard({ image }: { image: HeroShowcaseImage }) {
         src={image.src}
         alt=""
         fill
-        unoptimized
+        quality={80}
         sizes="(min-width: 1280px) 400px, (min-width: 768px) 32vw, 0px"
         className="object-cover object-top"
         draggable={false}
@@ -96,6 +96,7 @@ export function HeroProjectShowcase({
   const [isMdUp, setIsMdUp] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
   const [inView, setInView] = useState(true);
+  const [tabVisible, setTabVisible] = useState(true);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
@@ -117,7 +118,17 @@ export function HeroProjectShowcase({
     return () => observer.disconnect();
   }, [sectionRef]);
 
-  const animationPaused = !inView || userPaused || reducedMotion;
+  useEffect(() => {
+    const onVisibility = () => {
+      setTabVisible(document.visibilityState === "visible");
+    };
+    onVisibility();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  const animationPaused =
+    !inView || userPaused || reducedMotion || !tabVisible;
 
   return (
     <>

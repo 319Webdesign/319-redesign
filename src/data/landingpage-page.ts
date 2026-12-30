@@ -1,5 +1,5 @@
 import type { FaqItem } from "@/components/ui/FaqAccordion";
-import { buildContactUrl, contactWebdesignPaket } from "@/lib/build-contact-url";
+import { buildContactUrl } from "@/lib/build-contact-url";
 import type { HomeProcessSectionContent } from "@/components/home/HomeProcessSection";
 import type { ServiceFeatureContent } from "@/data/webdesign-page";
 import {

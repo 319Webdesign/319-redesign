@@ -12,13 +12,12 @@ export function ServiceSeoOfferSection({
   eyebrow = "Transparentes Angebot",
   title = "Eine Leistungsseite gezielt optimieren lassen.",
   lead = seoOffer.priceNote,
-  inquiry,
 }: {
   sectionId?: string;
   eyebrow?: string;
   title?: string;
   lead?: string;
-  inquiry: OfferInquiry;
+  inquiry?: OfferInquiry;
 }) {
   const notes = [seoOffer.googleNote, seoOffer.extraNote];
 

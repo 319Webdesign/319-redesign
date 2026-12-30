@@ -1,0 +1,56 @@
+[
+  {
+    "id": "leistungen",
+    "performance": 100,
+    "accessibility": 96,
+    "seo": 100,
+    "lcp": 1225,
+    "tbt": 58,
+    "cls": 0
+  },
+  {
+    "id": "landingpage",
+    "performance": 100,
+    "accessibility": 96,
+    "seo": 100,
+    "lcp": 1214,
+    "tbt": 28,
+    "cls": 0
+  },
+  {
+    "id": "digitale-loesungen",
+    "performance": 78,
+    "accessibility": 96,
+    "seo": 100,
+    "lcp": 4367,
+    "tbt": 292,
+    "cls": 0
+  },
+  {
+    "id": "ratgeber",
+    "performance": 86,
+    "accessibility": 95,
+    "seo": 100,
+    "lcp": 4225,
+    "tbt": 76,
+    "cls": 0
+  },
+  {
+    "id": "kontakt",
+    "performance": 96,
+    "accessibility": 97,
+    "seo": 100,
+    "lcp": 807,
+    "tbt": 214,
+    "cls": 0
+  },
+  {
+    "id": "webdesign",
+    "performance": 100,
+    "accessibility": 96,
+    "seo": 100,
+    "lcp": 1223,
+    "tbt": 33,
+    "cls": 0
+  }
+]

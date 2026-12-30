@@ -9,7 +9,7 @@ import { defaultOpenGraph } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: relaunchMeta.title,
+  title: { absolute: relaunchMeta.title },
   description: relaunchMeta.description,
   alternates: {
     canonical: relaunchMeta.canonical,

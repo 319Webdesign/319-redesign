@@ -17,7 +17,7 @@ export type CtaBlockProps = {
 };
 
 export function CtaBlock({
-  title = "Lass uns dein Projekt starten.",
+  title = "Lassen Sie uns Ihr Projekt starten.",
   lead = "Kostenloses Erstgespräch — unverbindlich, persönlich und direkt mit mir.",
   primaryHref = "/kontakt",
   primaryLabel = "Kostenloses Erstgespräch",

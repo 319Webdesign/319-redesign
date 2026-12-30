@@ -1,0 +1,457 @@
+{
+  "generatedAt": "2026-12-30T15:08:38.525Z",
+  "baseUrl": "http://127.0.0.1:3020",
+  "crawled": 85,
+  "pages": {
+    "/": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?quelle=startseite": {
+      "queued": true
+    },
+    "/kontakt?leistung=webdesign&amp;paket=business&amp;quelle=startseite": {
+      "queued": true
+    },
+    "/leistungen": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?quelle=leistungen": {
+      "queued": true
+    },
+    "/webdesign": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?leistung=webdesign&amp;quelle=webdesign": {
+      "queued": true
+    },
+    "/kontakt?leistung=webdesign&amp;paket=landingpage&amp;quelle=webdesign": {
+      "queued": true
+    },
+    "/kontakt?leistung=webdesign&amp;paket=firmenwebsite&amp;quelle=webdesign": {
+      "queued": true
+    },
+    "/kontakt?leistung=webdesign&amp;paket=business&amp;quelle=webdesign": {
+      "queued": true
+    },
+    "/landingpage-erstellen-lassen": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?leistung=landingpage&amp;quelle=landingpage": {
+      "queued": true
+    },
+    "/kontakt?leistung=webdesign&amp;paket=landingpage&amp;quelle=landingpage": {
+      "queued": true
+    },
+    "/website-relaunch": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?leistung=relaunch&amp;quelle=relaunch": {
+      "queued": true
+    },
+    "/website-optimierung": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?leistung=seo&amp;quelle=website-optimierung": {
+      "queued": true
+    },
+    "/kontakt?leistung=seo&amp;quelle=lokale-seo": {
+      "queued": true
+    },
+    "/lokale-seo": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?leistung=seo&amp;paket=seo-start&amp;quelle=lokale-seo": {
+      "queued": true
+    },
+    "/kontakt?leistung=seo&amp;paket=seo-basis&amp;quelle=lokale-seo": {
+      "queued": true
+    },
+    "/kontakt?leistung=seo&amp;paket=seo-plus&amp;quelle=lokale-seo": {
+      "queued": true
+    },
+    "/seo-darmstadt": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?leistung=seo&amp;quelle=seo-darmstadt": {
+      "queued": true
+    },
+    "/webdesign/darmstadt": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?leistung=webdesign&amp;quelle=webdesign-darmstadt": {
+      "queued": true
+    },
+    "/leistungen/google-unternehmensprofil": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?leistung=seo&amp;quelle=google-unternehmensprofil": {
+      "queued": true
+    },
+    "/kontakt?leistung=seo&amp;paket=google-unternehmensprofil&amp;quelle=google-unternehmensprofil": {
+      "queued": true
+    },
+    "/kontakt?leistung=seo&amp;paket=profilpflege&amp;quelle=google-unternehmensprofil": {
+      "queued": true
+    },
+    "/webdesign-handwerker": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?leistung=webdesign&amp;quelle=handwerker": {
+      "queued": true
+    },
+    "/kontakt?leistung=webdesign&amp;paket=landingpage&amp;quelle=handwerker": {
+      "queued": true
+    },
+    "/kontakt?leistung=webdesign&amp;paket=firmenwebsite&amp;quelle=handwerker": {
+      "queued": true
+    },
+    "/kontakt?leistung=webdesign&amp;paket=business&amp;quelle=handwerker": {
+      "queued": true
+    },
+    "/immobilienmakler-webdesign": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?leistung=webdesign&amp;quelle=immobilienmakler": {
+      "queued": true
+    },
+    "/kontakt?leistung=webdesign&amp;paket=landingpage&amp;quelle=immobilienmakler": {
+      "queued": true
+    },
+    "/kontakt?leistung=webdesign&amp;paket=firmenwebsite&amp;quelle=immobilienmakler": {
+      "queued": true
+    },
+    "/kontakt?leistung=webdesign&amp;paket=business&amp;quelle=immobilienmakler": {
+      "queued": true
+    },
+    "/corporate-design": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?leistung=corporate-design&amp;quelle=corporate-design": {
+      "queued": true
+    },
+    "/kontakt?leistung=corporate-design&amp;paket=logo&amp;quelle=corporate-design": {
+      "queued": true
+    },
+    "/kontakt?leistung=corporate-design&amp;paket=corporate-design&amp;quelle=corporate-design": {
+      "queued": true
+    },
+    "/kontakt?leistung=corporate-design&amp;paket=business-branding&amp;quelle=corporate-design": {
+      "queued": true
+    },
+    "/digitale-loesungen": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?leistung=digitale-loesungen&amp;quelle=digitale-loesungen": {
+      "queued": true
+    },
+    "/betreuung": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?leistung=betreuung&amp;quelle=betreuung": {
+      "queued": true
+    },
+    "/kontakt?leistung=betreuung&amp;paket=business&amp;quelle=betreuung": {
+      "queued": true
+    },
+    "/kontakt?leistung=betreuung&amp;paket=premium&amp;quelle=betreuung": {
+      "queued": true
+    },
+    "/portfolio": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?quelle=portfolio": {
+      "queued": true
+    },
+    "/portfolio/he-immologis": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?quelle=projekt-he-immologis": {
+      "queued": true
+    },
+    "/uber-mich": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?quelle=ueber-mich": {
+      "queued": true
+    },
+    "/kontakt": {
+      "status": 200,
+      "location": null
+    },
+    "/ratgeber": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?quelle=ratgeber": {
+      "queued": true
+    },
+    "/ratgeber/wie-lange-dauert-seo": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?leistung=seo&amp;quelle=ratgeber-wie-lange-dauert-seo": {
+      "queued": true
+    },
+    "/impressum": {
+      "status": 200,
+      "location": null
+    },
+    "/datenschutz": {
+      "status": 200,
+      "location": null
+    },
+    "/_next/static/media/caa3a2e1cccd8315-s.p.0wgildi0cnwt9.woff2": {
+      "status": 200,
+      "location": null
+    },
+    "/google.svg": {
+      "status": 200,
+      "location": null
+    },
+    "/_next/static/chunks/1k3kfvey1-5a9.css": {
+      "status": 200,
+      "location": null
+    },
+    "/_next/static/chunks/41_3ou810t5qz.css": {
+      "status": 200,
+      "location": null
+    },
+    "/_next/static/chunks/3s6nzrbk-8mnv.js": {
+      "status": 200,
+      "location": null
+    },
+    "/319-favicon.png": {
+      "status": 200,
+      "location": null
+    },
+    "/favicon.ico": {
+      "status": 200,
+      "location": null
+    },
+    "/portfolio/elektrotechnik-betrieb": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?quelle=projekt-elektrotechnik-betrieb": {
+      "queued": true
+    },
+    "/portfolio/baudienstleistungen-hofmann": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?quelle=projekt-baudienstleistungen-hofmann": {
+      "queued": true
+    },
+    "/portfolio/tierhotel-rhein-main": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?quelle=projekt-tierhotel-rhein-main": {
+      "queued": true
+    },
+    "/ratgeber/website-relaunch-ohne-seo-verluste": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?leistung=relaunch&amp;quelle=ratgeber-website-relaunch-ohne-seo-verluste": {
+      "queued": true
+    },
+    "/ratgeber/was-braucht-eine-handwerker-website": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?leistung=webdesign&amp;quelle=ratgeber-was-braucht-eine-handwerker-website": {
+      "queued": true
+    },
+    "/portfolio/heinerfilm": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?quelle=projekt-heinerfilm": {
+      "queued": true
+    },
+    "/portfolio/da-sound": {
+      "status": 200,
+      "location": null
+    },
+    "/kontakt?quelle=projekt-da-sound": {
+      "queued": true
+    }
+  },
+  "broken": [],
+  "redirects": [],
+  "anchorsMissing": [],
+  "oldUrlResults": [
+    {
+      "path": "/ueber-mich",
+      "status": 308,
+      "location": "/uber-mich"
+    },
+    {
+      "path": "/leistungen/webdesign",
+      "status": 308,
+      "location": "/webdesign"
+    },
+    {
+      "path": "/leistungen/webdesign-launch",
+      "status": 308,
+      "location": "/landingpage-erstellen-lassen"
+    },
+    {
+      "path": "/leistungen/website-wartung",
+      "status": 308,
+      "location": "/betreuung"
+    },
+    {
+      "path": "/leistungen/strategische-begleitung",
+      "status": 308,
+      "location": "/betreuung"
+    },
+    {
+      "path": "/leistungen/wachstum-seo",
+      "status": 308,
+      "location": "/lokale-seo"
+    },
+    {
+      "path": "/leistungen/webdesign-darmstadt",
+      "status": 308,
+      "location": "/webdesign/darmstadt"
+    },
+    {
+      "path": "/leistungen/seo-darmstadt",
+      "status": 308,
+      "location": "/seo-darmstadt"
+    },
+    {
+      "path": "/leistungen/website-relaunch",
+      "status": 308,
+      "location": "/website-relaunch"
+    },
+    {
+      "path": "/leistungen/homepage-handwerker",
+      "status": 308,
+      "location": "/webdesign-handwerker"
+    },
+    {
+      "path": "/unser-angebot",
+      "status": 308,
+      "location": "/leistungen"
+    },
+    {
+      "path": "/angebot",
+      "status": 308,
+      "location": "/leistungen"
+    },
+    {
+      "path": "/preise",
+      "status": 308,
+      "location": "/leistungen"
+    },
+    {
+      "path": "/blog",
+      "status": 308,
+      "location": "/ratgeber"
+    },
+    {
+      "path": "/webdesign/pfungstadt",
+      "status": 308,
+      "location": "/webdesign"
+    },
+    {
+      "path": "/webdesign/griesheim",
+      "status": 308,
+      "location": "/webdesign"
+    },
+    {
+      "path": "/webdesign/weiterstadt",
+      "status": 308,
+      "location": "/webdesign"
+    },
+    {
+      "path": "/webdesign/trebur",
+      "status": 308,
+      "location": "/webdesign"
+    },
+    {
+      "path": "/webdesign/gross-gerau",
+      "status": 308,
+      "location": "/webdesign"
+    },
+    {
+      "path": "/webdesign/rhein-main",
+      "status": 308,
+      "location": "/webdesign"
+    },
+    {
+      "path": "/webdesign/suedhessen",
+      "status": 308,
+      "location": "/webdesign"
+    },
+    {
+      "path": "/portfolio/1klang-massage",
+      "status": 308,
+      "location": "/portfolio"
+    },
+    {
+      "path": "/kontakt/",
+      "status": 308,
+      "location": "/kontakt"
+    },
+    {
+      "path": "/webdesign/",
+      "status": 308,
+      "location": "/webdesign"
+    }
+  ],
+  "sitemapUrls": [
+    "https://www.319webdesign.de",
+    "https://www.319webdesign.de/leistungen",
+    "https://www.319webdesign.de/webdesign",
+    "https://www.319webdesign.de/landingpage-erstellen-lassen",
+    "https://www.319webdesign.de/lokale-seo",
+    "https://www.319webdesign.de/corporate-design",
+    "https://www.319webdesign.de/digitale-loesungen",
+    "https://www.319webdesign.de/betreuung",
+    "https://www.319webdesign.de/portfolio",
+    "https://www.319webdesign.de/uber-mich",
+    "https://www.319webdesign.de/kontakt",
+    "https://www.319webdesign.de/impressum",
+    "https://www.319webdesign.de/datenschutz",
+    "https://www.319webdesign.de/ratgeber",
+    "https://www.319webdesign.de/webdesign/darmstadt",
+    "https://www.319webdesign.de/seo-darmstadt",
+    "https://www.319webdesign.de/website-relaunch",
+    "https://www.319webdesign.de/website-optimierung",
+    "https://www.319webdesign.de/webdesign-handwerker",
+    "https://www.319webdesign.de/leistungen/google-unternehmensprofil",
+    "https://www.319webdesign.de/immobilienmakler-webdesign",
+    "https://www.319webdesign.de/ratgeber/wie-lange-dauert-seo",
+    "https://www.319webdesign.de/ratgeber/website-relaunch-ohne-seo-verluste",
+    "https://www.319webdesign.de/ratgeber/was-braucht-eine-handwerker-website",
+    "https://www.319webdesign.de/portfolio/he-immologis",
+    "https://www.319webdesign.de/portfolio/heinerfilm",
+    "https://www.319webdesign.de/portfolio/elektrotechnik-betrieb",
+    "https://www.319webdesign.de/portfolio/baudienstleistungen-hofmann",
+    "https://www.319webdesign.de/portfolio/tierhotel-rhein-main",
+    "https://www.319webdesign.de/portfolio/da-sound"
+  ],
+  "robotsTxt": "User-Agent: *\nAllow: /\nDisallow: /api/\nDisallow: /design-system\n\nHost: https://www.319webdesign.de\nSitemap: https://www.319webdesign.de/sitemap.xml\n"
+}

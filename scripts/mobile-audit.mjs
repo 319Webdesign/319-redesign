@@ -113,6 +113,7 @@ const VIEWPORTS = [
   { name: "430x932", width: 430, height: 932 },
   { name: "768x1024", width: 768, height: 1024 },
   { name: "1024x1366", width: 1024, height: 1366 },
+  { name: "1280x800", width: 1280, height: 800 },
   { name: "1440x900", width: 1440, height: 900 },
   { name: "1920x1080", width: 1920, height: 1080 },
 ];

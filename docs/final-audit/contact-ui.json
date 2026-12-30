@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-30T15:10:51.521Z",
+  "results": [
+    {
+      "name": "Kontakt hat genau eine H1",
+      "ok": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "Paketbanner Firmenwebsite sichtbar",
+      "ok": true
+    },
+    {
+      "name": "Paketauswahl kann entfernt werden",
+      "ok": true
+    },
+    {
+      "name": "Ungültige Kontaktparameter crashen die Seite nicht",
+      "ok": true
+    },
+    {
+      "name": "Leeres Formular zeigt Pflichtfeldfehler",
+      "ok": true,
+      "detail": "Bitte geben Sie Ihren Namen an. | Bitte beschreiben Sie Ihr Vorhaben mit mindestens ein paar Worten."
+    },
+    {
+      "name": "Fehlerhafte E-Mail wird im UI angezeigt",
+      "ok": true,
+      "detail": "Bitte geben Sie eine gültige E-Mail-Adresse an."
+    },
+    {
+      "name": "Vollständige UI-Anfrage",
+      "ok": true,
+      "detail": "Erfolg"
+    },
+    {
+      "name": "Doppelklick erzeugt höchstens einen erfolgreichen Versandversuch-Zyklus",
+      "ok": true,
+      "detail": "posts=1"
+    }
+  ]
+}

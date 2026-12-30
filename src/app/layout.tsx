@@ -4,6 +4,7 @@ import { Analytics } from "@/components/analytics/Analytics";
 import { CookieConsent } from "@/components/legal/CookieConsent";
 import { GOOGLE_CONSENT_DEFAULT_SCRIPT } from "@/lib/analytics";
 import {
+  DEFAULT_OG_IMAGE,
   isIndexable,
   isProductionDeployment,
   SITE_URL,
@@ -38,6 +39,14 @@ export const metadata: Metadata = {
     locale: "de_DE",
     siteName: "319Webdesign",
     url: SITE_URL,
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "319Webdesign · Websites für regionale Unternehmen",
+    description:
+      "Websites für Handwerk und regionale Unternehmen im Rhein-Main-Gebiet. Persönliche Betreuung aus Trebur.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 

@@ -1,0 +1,23 @@
+[
+  {
+    "run": 1,
+    "performance": 100,
+    "lcp": 1227,
+    "tbt": 82,
+    "cls": 0
+  },
+  {
+    "run": 2,
+    "performance": 100,
+    "lcp": 1217,
+    "tbt": 27,
+    "cls": 0
+  },
+  {
+    "run": 3,
+    "performance": 100,
+    "lcp": 1214,
+    "tbt": 41,
+    "cls": 0
+  }
+]

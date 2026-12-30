@@ -12,7 +12,7 @@ export const relaunchOhneSeoVerluste: RatgeberArticle = {
     "Website-Relaunch ohne SEO-Verluste? So schützen Sie Ihre bestehende Sichtbarkeit",
   description:
     "Bestandsaufnahme, URL-Plan, 301-Weiterleitungen und Monitoring: die vollständige Checkliste, damit ein Relaunch Ihre Rankings nicht unnötig kostet.",
-  seoTitle: "Website-Relaunch und SEO: Checkliste für deine Rankings",
+  seoTitle: "Website-Relaunch und SEO: Checkliste für Ihre Rankings",
   metaDescription:
     "Website-Relaunch ohne Rankingverluste: Bestandsaufnahme, URL-Plan, 301-Weiterleitungen, technische Prüfung und Monitoring. Die komplette Checkliste für Unternehmen.",
   publishedAt: "2026-12-15",

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Star } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Testimonial } from "@/components/ui/Testimonial";
-import { siteConfig, testimonials } from "@/data/site";
+import { siteConfig } from "@/data/site";
 import { getGoogleReviews } from "@/lib/google-reviews";
 
 export async function TestimonialsSection() {
@@ -69,39 +69,24 @@ export async function TestimonialsSection() {
             ))}
           </div>
         ) : (
-          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:mt-12 lg:gap-x-10 lg:gap-y-8">
-            {testimonials.map((item, index) => (
-              <Reveal key={item.name} variant="slide" delay={index * 0.05}>
-                <Testimonial
-                  quote={item.quote}
-                  name={item.name}
-                  company={item.company}
-                />
-              </Reveal>
-            ))}
-            {data.error ? (
-              <p className="text-sm text-ink-subtle sm:col-span-2">
-                Live-Bewertungen derzeit nicht verfügbar. Statische Beispiele
-                werden angezeigt.
-              </p>
-            ) : null}
-          </div>
+          <p className="mt-10 max-w-2xl text-base leading-relaxed text-ink-muted">
+            Die aktuellen Google-Bewertungen können gerade nicht geladen werden.
+            Sie finden die veröffentlichten Bewertungen direkt im Google-Profil.
+          </p>
         )}
 
-        {useLive ? (
-          <Reveal variant="fade" delay={0.1}>
-            <div className="mt-10">
-              <Link
-                href={siteConfig.googleMapsReviewUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
-              >
-                Alle Bewertungen auf Google ansehen →
-              </Link>
-            </div>
-          </Reveal>
-        ) : null}
+        <Reveal variant="fade" delay={0.1}>
+          <div className="mt-10">
+            <Link
+              href={siteConfig.googleMapsReviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
+            >
+              Alle Bewertungen auf Google ansehen →
+            </Link>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

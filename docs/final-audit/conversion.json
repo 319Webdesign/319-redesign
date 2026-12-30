@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-30T16:12:55.262Z",
+  "simulated": true,
+  "cases": [
+    {
+      "name": "Kein Lead-Event beim bloßen Kontaktseitenaufruf",
+      "ok": true,
+      "detail": {
+        "events": [
+          "page_view"
+        ]
+      }
+    },
+    {
+      "name": "Kein Lead-Event bei Formularfehler",
+      "ok": true,
+      "detail": {
+        "events": [
+          "page_view"
+        ]
+      }
+    },
+    {
+      "name": "Erfolg sendet request_quote und conversion_event_request_quote je einmal ohne PII",
+      "ok": true,
+      "detail": {
+        "quote": 1,
+        "conversion": 1,
+        "payloadHasPii": false,
+        "events": [
+          "page_view",
+          "request_quote",
+          "conversion_event_request_quote"
+        ]
+      }
+    },
+    {
+      "name": "Honeypot ignored erzeugt kein Lead-Event",
+      "ok": true,
+      "detail": {
+        "events": [
+          "page_view"
+        ]
+      }
+    }
+  ]
+}

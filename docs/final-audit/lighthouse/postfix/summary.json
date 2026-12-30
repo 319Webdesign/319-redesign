@@ -1,0 +1,1386 @@
+{
+  "generatedAt": "2026-12-30T16:07:21.581Z",
+  "baseUrl": "http://127.0.0.1:3020",
+  "results": [
+    {
+      "id": "home",
+      "path": "/",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 81,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1232.765,
+          "cls": 0,
+          "tbtMs": 811.9262500000002,
+          "fcpMs": 1232.765,
+          "siMs": 1933.7296312427188
+        },
+        {
+          "performance": 81,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1228.6464,
+          "cls": 0,
+          "tbtMs": 780.0152000000003,
+          "fcpMs": 1228.6464,
+          "siMs": 1944.239794331963
+        },
+        {
+          "performance": 85,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1231.7524000000003,
+          "cls": 0,
+          "tbtMs": 591.1856999999995,
+          "fcpMs": 1231.7524000000003,
+          "siMs": 1881.4753648216545
+        }
+      ],
+      "median": {
+        "performance": 81,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1231.7524000000003,
+        "cls": 0,
+        "tbtMs": 780.0152000000003,
+        "fcpMs": 1231.7524000000003,
+        "siMs": 1933.7296312427188
+      }
+    },
+    {
+      "id": "home",
+      "path": "/",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 98,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1003.264375,
+          "cls": 0,
+          "tbtMs": 78,
+          "fcpMs": 352.8705,
+          "siMs": 845.8323208005846
+        },
+        {
+          "performance": 98,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 996.1045500000002,
+          "cls": 0,
+          "tbtMs": 97.98770000000007,
+          "fcpMs": 352.0246000000001,
+          "siMs": 807.3644050504181
+        },
+        {
+          "performance": 97,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1014.1030000000001,
+          "cls": 0,
+          "tbtMs": 109.17939999999999,
+          "fcpMs": 355.7608,
+          "siMs": 817.876709310834
+        }
+      ],
+      "median": {
+        "performance": 98,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1003.264375,
+        "cls": 0,
+        "tbtMs": 97.98770000000007,
+        "fcpMs": 352.8705,
+        "siMs": 817.876709310834
+      }
+    },
+    {
+      "id": "leistungen",
+      "path": "/leistungen",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 75,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1454.2480500000001,
+          "cls": 0,
+          "tbtMs": 1266.5038999999992,
+          "fcpMs": 1454.2480500000001,
+          "siMs": 2003.5702762282372
+        }
+      ],
+      "median": {
+        "performance": 75,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1454.2480500000001,
+        "cls": 0,
+        "tbtMs": 1266.5038999999992,
+        "fcpMs": 1454.2480500000001,
+        "siMs": 2003.5702762282372
+      }
+    },
+    {
+      "id": "leistungen",
+      "path": "/leistungen",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 95,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 831.7299749999999,
+          "cls": 0,
+          "tbtMs": 162.5,
+          "fcpMs": 359.40545,
+          "siMs": 835.9917140564883
+        }
+      ],
+      "median": {
+        "performance": 95,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 831.7299749999999,
+        "cls": 0,
+        "tbtMs": 162.5,
+        "fcpMs": 359.40545,
+        "siMs": 835.9917140564883
+      }
+    },
+    {
+      "id": "webdesign",
+      "path": "/webdesign",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 89,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1230.1251000000002,
+          "cls": 0,
+          "tbtMs": 435.5,
+          "fcpMs": 1230.1251000000002,
+          "siMs": 1484.1006540160097
+        },
+        {
+          "performance": 84,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1247.3796,
+          "cls": 0,
+          "tbtMs": 640.8101999999999,
+          "fcpMs": 1247.3796,
+          "siMs": 1875.371635755716
+        },
+        {
+          "performance": 85,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1229.3711000000003,
+          "cls": 0,
+          "tbtMs": 576.9716750000009,
+          "fcpMs": 1229.3711000000003,
+          "siMs": 1591.5620950565826
+        }
+      ],
+      "median": {
+        "performance": 85,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1230.1251000000002,
+        "cls": 0,
+        "tbtMs": 576.9716750000009,
+        "fcpMs": 1230.1251000000002,
+        "siMs": 1591.5620950565826
+      }
+    },
+    {
+      "id": "webdesign",
+      "path": "/webdesign",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 99,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 351.4612,
+          "cls": 0,
+          "tbtMs": 96.63470000000024,
+          "fcpMs": 351.4612,
+          "siMs": 772.3861657733814
+        },
+        {
+          "performance": 100,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 348.83389999999997,
+          "cls": 0,
+          "tbtMs": 74.00000000000006,
+          "fcpMs": 348.83389999999997,
+          "siMs": 743.3998725704206
+        },
+        {
+          "performance": 99,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 351.8116,
+          "cls": 0,
+          "tbtMs": 96.0471,
+          "fcpMs": 351.8116,
+          "siMs": 711.2404901069024
+        }
+      ],
+      "median": {
+        "performance": 99,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 351.4612,
+        "cls": 0,
+        "tbtMs": 96.0471,
+        "fcpMs": 351.4612,
+        "siMs": 743.3998725704206
+      }
+    },
+    {
+      "id": "landingpage",
+      "path": "/landingpage-erstellen-lassen",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 83,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1231.3397999999997,
+          "cls": 0,
+          "tbtMs": 677.3301000000004,
+          "fcpMs": 1231.3397999999997,
+          "siMs": 1619.6522516356515
+        }
+      ],
+      "median": {
+        "performance": 83,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1231.3397999999997,
+        "cls": 0,
+        "tbtMs": 677.3301000000004,
+        "fcpMs": 1231.3397999999997,
+        "siMs": 1619.6522516356515
+      }
+    },
+    {
+      "id": "landingpage",
+      "path": "/landingpage-erstellen-lassen",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 99,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 356.3269,
+          "cls": 0,
+          "tbtMs": 94.83654999999999,
+          "fcpMs": 356.3269,
+          "siMs": 715.728297618941
+        }
+      ],
+      "median": {
+        "performance": 99,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 356.3269,
+        "cls": 0,
+        "tbtMs": 94.83654999999999,
+        "fcpMs": 356.3269,
+        "siMs": 715.728297618941
+      }
+    },
+    {
+      "id": "relaunch",
+      "path": "/website-relaunch",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 83,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1227.6465000000003,
+          "cls": 0,
+          "tbtMs": 658.1767499999992,
+          "fcpMs": 1227.6465000000003,
+          "siMs": 1730.204159446484
+        }
+      ],
+      "median": {
+        "performance": 83,
+        "accessibility": 97,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1227.6465000000003,
+        "cls": 0,
+        "tbtMs": 658.1767499999992,
+        "fcpMs": 1227.6465000000003,
+        "siMs": 1730.204159446484
+      }
+    },
+    {
+      "id": "relaunch",
+      "path": "/website-relaunch",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 355.4343,
+          "cls": 0,
+          "tbtMs": 56.14142500000014,
+          "fcpMs": 355.4343,
+          "siMs": 686.9816799109799
+        }
+      ],
+      "median": {
+        "performance": 100,
+        "accessibility": 97,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 355.4343,
+        "cls": 0,
+        "tbtMs": 56.14142500000014,
+        "fcpMs": 355.4343,
+        "siMs": 686.9816799109799
+      }
+    },
+    {
+      "id": "lokale-seo",
+      "path": "/lokale-seo",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 84,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1232.2878,
+          "cls": 0,
+          "tbtMs": 650.5,
+          "fcpMs": 1232.2878,
+          "siMs": 1551.545259232204
+        },
+        {
+          "performance": 80,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1322.34445,
+          "cls": 0,
+          "tbtMs": 865.9999999999991,
+          "fcpMs": 1322.34445,
+          "siMs": 1953.9622067257812
+        },
+        {
+          "performance": 82,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1295.4125,
+          "cls": 0,
+          "tbtMs": 700.5000000000007,
+          "fcpMs": 1295.4125,
+          "siMs": 1923.1859047130324
+        }
+      ],
+      "median": {
+        "performance": 82,
+        "accessibility": 97,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1295.4125,
+        "cls": 0,
+        "tbtMs": 700.5000000000007,
+        "fcpMs": 1295.4125,
+        "siMs": 1923.1859047130324
+      }
+    },
+    {
+      "id": "lokale-seo",
+      "path": "/lokale-seo",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 97,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 356.80095,
+          "cls": 0.000021422956773609435,
+          "tbtMs": 144.0995250000002,
+          "fcpMs": 356.80095,
+          "siMs": 723.4573030924278
+        },
+        {
+          "performance": 97,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 429.10275,
+          "cls": 0.000021480232253727373,
+          "tbtMs": 139,
+          "fcpMs": 429.10275,
+          "siMs": 849.7014675545628
+        },
+        {
+          "performance": 99,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 379.3284,
+          "cls": 0.0000214229480297953,
+          "tbtMs": 108.99999999999994,
+          "fcpMs": 379.3284,
+          "siMs": 747.4077784419735
+        }
+      ],
+      "median": {
+        "performance": 97,
+        "accessibility": 97,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 379.3284,
+        "cls": 0.000021422956773609435,
+        "tbtMs": 139,
+        "fcpMs": 379.3284,
+        "siMs": 747.4077784419735
+      }
+    },
+    {
+      "id": "seo-darmstadt",
+      "path": "/seo-darmstadt",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 76,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1326.609,
+          "cls": 0,
+          "tbtMs": 1143.6954999999998,
+          "fcpMs": 1326.609,
+          "siMs": 2116.9541578839567
+        }
+      ],
+      "median": {
+        "performance": 76,
+        "accessibility": 97,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1326.609,
+        "cls": 0,
+        "tbtMs": 1143.6954999999998,
+        "fcpMs": 1326.609,
+        "siMs": 2116.9541578839567
+      }
+    },
+    {
+      "id": "seo-darmstadt",
+      "path": "/seo-darmstadt",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 97,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 954.2846500000002,
+          "cls": 0,
+          "tbtMs": 131.4923,
+          "fcpMs": 353.0154,
+          "siMs": 720.1936340883879
+        }
+      ],
+      "median": {
+        "performance": 97,
+        "accessibility": 97,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 954.2846500000002,
+        "cls": 0,
+        "tbtMs": 131.4923,
+        "fcpMs": 353.0154,
+        "siMs": 720.1936340883879
+      }
+    },
+    {
+      "id": "website-optimierung",
+      "path": "/website-optimierung",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 79,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1265.1402,
+          "cls": 0,
+          "tbtMs": 895.8598,
+          "fcpMs": 1265.1402,
+          "siMs": 2008.5452848225555
+        }
+      ],
+      "median": {
+        "performance": 79,
+        "accessibility": 97,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1265.1402,
+        "cls": 0,
+        "tbtMs": 895.8598,
+        "fcpMs": 1265.1402,
+        "siMs": 2008.5452848225555
+      }
+    },
+    {
+      "id": "website-optimierung",
+      "path": "/website-optimierung",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 96,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 985.7770000000003,
+          "cls": 0,
+          "tbtMs": 128.99999999999994,
+          "fcpMs": 387.253,
+          "siMs": 971.3105799507923
+        }
+      ],
+      "median": {
+        "performance": 96,
+        "accessibility": 97,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 985.7770000000003,
+        "cls": 0,
+        "tbtMs": 128.99999999999994,
+        "fcpMs": 387.253,
+        "siMs": 971.3105799507923
+      }
+    },
+    {
+      "id": "google-unternehmensprofil",
+      "path": "/leistungen/google-unternehmensprofil",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 80,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1382.4834,
+          "cls": 0,
+          "tbtMs": 823.5,
+          "fcpMs": 1382.4834,
+          "siMs": 1962.4277911765566
+        }
+      ],
+      "median": {
+        "performance": 80,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1382.4834,
+        "cls": 0,
+        "tbtMs": 823.5,
+        "fcpMs": 1382.4834,
+        "siMs": 1962.4277911765566
+      }
+    },
+    {
+      "id": "google-unternehmensprofil",
+      "path": "/leistungen/google-unternehmensprofil",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 98,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1016.9161499999998,
+          "cls": 0,
+          "tbtMs": 66.5,
+          "fcpMs": 431.55944999999997,
+          "siMs": 975.0724583178951
+        }
+      ],
+      "median": {
+        "performance": 98,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1016.9161499999998,
+        "cls": 0,
+        "tbtMs": 66.5,
+        "fcpMs": 431.55944999999997,
+        "siMs": 975.0724583178951
+      }
+    },
+    {
+      "id": "handwerker",
+      "path": "/webdesign-handwerker",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 84,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1377.5035,
+          "cls": 0,
+          "tbtMs": 605.3723749999995,
+          "fcpMs": 1377.5035,
+          "siMs": 1465.6294215061355
+        }
+      ],
+      "median": {
+        "performance": 84,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1377.5035,
+        "cls": 0,
+        "tbtMs": 605.3723749999995,
+        "fcpMs": 1377.5035,
+        "siMs": 1465.6294215061355
+      }
+    },
+    {
+      "id": "handwerker",
+      "path": "/webdesign-handwerker",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 490.75294999999994,
+          "cls": 0,
+          "tbtMs": 42.50000000000023,
+          "fcpMs": 393.83529999999996,
+          "siMs": 678.9241814992766
+        }
+      ],
+      "median": {
+        "performance": 100,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 490.75294999999994,
+        "cls": 0,
+        "tbtMs": 42.50000000000023,
+        "fcpMs": 393.83529999999996,
+        "siMs": 678.9241814992766
+      }
+    },
+    {
+      "id": "immobilienmakler",
+      "path": "/immobilienmakler-webdesign",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 87,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1383.3992000000003,
+          "cls": 0,
+          "tbtMs": 513.3003999999996,
+          "fcpMs": 1383.3992000000003,
+          "siMs": 1673.1747565337987
+        }
+      ],
+      "median": {
+        "performance": 87,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1383.3992000000003,
+        "cls": 0,
+        "tbtMs": 513.3003999999996,
+        "fcpMs": 1383.3992000000003,
+        "siMs": 1673.1747565337987
+      }
+    },
+    {
+      "id": "immobilienmakler",
+      "path": "/immobilienmakler-webdesign",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 436.829125,
+          "cls": 0,
+          "tbtMs": 53.000000000000114,
+          "fcpMs": 389.4633,
+          "siMs": 689.1728905288873
+        }
+      ],
+      "median": {
+        "performance": 100,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 436.829125,
+        "cls": 0,
+        "tbtMs": 53.000000000000114,
+        "fcpMs": 389.4633,
+        "siMs": 689.1728905288873
+      }
+    },
+    {
+      "id": "corporate-design",
+      "path": "/corporate-design",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 84,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1358.8648500000002,
+          "cls": 0,
+          "tbtMs": 627.4999999999995,
+          "fcpMs": 1358.8648500000002,
+          "siMs": 1516.74147121231
+        }
+      ],
+      "median": {
+        "performance": 84,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1358.8648500000002,
+        "cls": 0,
+        "tbtMs": 627.4999999999995,
+        "fcpMs": 1358.8648500000002,
+        "siMs": 1516.74147121231
+      }
+    },
+    {
+      "id": "corporate-design",
+      "path": "/corporate-design",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 95,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 934.66075,
+          "cls": 0,
+          "tbtMs": 156,
+          "fcpMs": 396.03215,
+          "siMs": 964.8369074522855
+        }
+      ],
+      "median": {
+        "performance": 95,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 934.66075,
+        "cls": 0,
+        "tbtMs": 156,
+        "fcpMs": 396.03215,
+        "siMs": 964.8369074522855
+      }
+    },
+    {
+      "id": "digitale-loesungen",
+      "path": "/digitale-loesungen",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 70,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 4169.9635,
+          "cls": 0,
+          "tbtMs": 617.0000000000002,
+          "fcpMs": 1543.1545,
+          "siMs": 1991.6774429189106
+        }
+      ],
+      "median": {
+        "performance": 70,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 4169.9635,
+        "cls": 0,
+        "tbtMs": 617.0000000000002,
+        "fcpMs": 1543.1545,
+        "siMs": 1991.6774429189106
+      }
+    },
+    {
+      "id": "digitale-loesungen",
+      "path": "/digitale-loesungen",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 98,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 984.682775,
+          "cls": 0,
+          "tbtMs": 89.49999999999994,
+          "fcpMs": 419.79735,
+          "siMs": 818.8662681573248
+        }
+      ],
+      "median": {
+        "performance": 98,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 984.682775,
+        "cls": 0,
+        "tbtMs": 89.49999999999994,
+        "fcpMs": 419.79735,
+        "siMs": 818.8662681573248
+      }
+    },
+    {
+      "id": "betreuung",
+      "path": "/betreuung",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 80,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1416.2730000000001,
+          "cls": 0,
+          "tbtMs": 857.0000000000002,
+          "fcpMs": 1416.2730000000001,
+          "siMs": 1964.2667195466006
+        }
+      ],
+      "median": {
+        "performance": 80,
+        "accessibility": 97,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1416.2730000000001,
+        "cls": 0,
+        "tbtMs": 857.0000000000002,
+        "fcpMs": 1416.2730000000001,
+        "siMs": 1964.2667195466006
+      }
+    },
+    {
+      "id": "betreuung",
+      "path": "/betreuung",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 99,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 858.4893750000001,
+          "cls": 0,
+          "tbtMs": 48.00000000000017,
+          "fcpMs": 356.93049999999994,
+          "siMs": 768.0185333468149
+        }
+      ],
+      "median": {
+        "performance": 99,
+        "accessibility": 97,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 858.4893750000001,
+        "cls": 0,
+        "tbtMs": 48.00000000000017,
+        "fcpMs": 356.93049999999994,
+        "siMs": 768.0185333468149
+      }
+    },
+    {
+      "id": "portfolio",
+      "path": "/portfolio",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 87,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1231.6179000000002,
+          "cls": 0,
+          "tbtMs": 514.6910499999997,
+          "fcpMs": 1231.6179000000002,
+          "siMs": 1821.6096086751072
+        }
+      ],
+      "median": {
+        "performance": 87,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1231.6179000000002,
+        "cls": 0,
+        "tbtMs": 514.6910499999997,
+        "fcpMs": 1231.6179000000002,
+        "siMs": 1821.6096086751072
+      }
+    },
+    {
+      "id": "portfolio",
+      "path": "/portfolio",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 605.884875,
+          "cls": 0,
+          "tbtMs": 25.846050000000048,
+          "fcpMs": 350.3079,
+          "siMs": 574.0041902877092
+        }
+      ],
+      "median": {
+        "performance": 100,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 605.884875,
+        "cls": 0,
+        "tbtMs": 25.846050000000048,
+        "fcpMs": 350.3079,
+        "siMs": 574.0041902877092
+      }
+    },
+    {
+      "id": "portfolio-detail",
+      "path": "/portfolio/he-immologis",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 84,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1454.0528,
+          "cls": 0,
+          "tbtMs": 638.4736,
+          "fcpMs": 1229.0528,
+          "siMs": 1694.2318334310723
+        },
+        {
+          "performance": 92,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1455.1362999999997,
+          "cls": 0,
+          "tbtMs": 347.46592499999997,
+          "fcpMs": 1230.1363,
+          "siMs": 1585.8602128189727
+        },
+        {
+          "performance": 90,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1449.2969,
+          "cls": 0,
+          "tbtMs": 406.77732499999934,
+          "fcpMs": 1224.2969000000003,
+          "siMs": 1557.8729688776211
+        }
+      ],
+      "median": {
+        "performance": 90,
+        "accessibility": 97,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1454.0528,
+        "cls": 0,
+        "tbtMs": 406.77732499999934,
+        "fcpMs": 1229.0528,
+        "siMs": 1585.8602128189727
+      }
+    },
+    {
+      "id": "portfolio-detail",
+      "path": "/portfolio/he-immologis",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 99,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 352.24530000000004,
+          "cls": 0,
+          "tbtMs": 103.87735000000004,
+          "fcpMs": 352.2453,
+          "siMs": 605.9523135146106
+        },
+        {
+          "performance": 100,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 352.01700000000005,
+          "cls": 0,
+          "tbtMs": 46.00000000000006,
+          "fcpMs": 352.01700000000005,
+          "siMs": 544.2962117912784
+        },
+        {
+          "performance": 100,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 355.58590000000004,
+          "cls": 0,
+          "tbtMs": 73.99999999999994,
+          "fcpMs": 355.5859,
+          "siMs": 586.753852476959
+        }
+      ],
+      "median": {
+        "performance": 100,
+        "accessibility": 97,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 352.24530000000004,
+        "cls": 0,
+        "tbtMs": 73.99999999999994,
+        "fcpMs": 352.2453,
+        "siMs": 586.753852476959
+      }
+    },
+    {
+      "id": "uber-mich",
+      "path": "/uber-mich",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 83,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1376.4433,
+          "cls": 0,
+          "tbtMs": 701.6675249999994,
+          "fcpMs": 1226.4433,
+          "siMs": 1841.3024528772366
+        }
+      ],
+      "median": {
+        "performance": 83,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1376.4433,
+        "cls": 0,
+        "tbtMs": 701.6675249999994,
+        "fcpMs": 1226.4433,
+        "siMs": 1841.3024528772366
+      }
+    },
+    {
+      "id": "uber-mich",
+      "path": "/uber-mich",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 99,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 353.9316,
+          "cls": 0,
+          "tbtMs": 111.55130000000014,
+          "fcpMs": 353.9316,
+          "siMs": 595.0846161049274
+        }
+      ],
+      "median": {
+        "performance": 99,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 353.9316,
+        "cls": 0,
+        "tbtMs": 111.55130000000014,
+        "fcpMs": 353.9316,
+        "siMs": 595.0846161049274
+      }
+    },
+    {
+      "id": "kontakt",
+      "path": "/kontakt",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 83,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 899.75265,
+          "cls": 0,
+          "tbtMs": 694.0000000000003,
+          "fcpMs": 899.75265,
+          "siMs": 1532.0591888922536
+        },
+        {
+          "performance": 80,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1103.2837,
+          "cls": 0,
+          "tbtMs": 857,
+          "fcpMs": 1103.2837,
+          "siMs": 1892.6479287124266
+        },
+        {
+          "performance": 77,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1124.01295,
+          "cls": 0,
+          "tbtMs": 1076.48705,
+          "fcpMs": 1124.01295,
+          "siMs": 2109.040361722671
+        }
+      ],
+      "median": {
+        "performance": 80,
+        "accessibility": 97,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1103.2837,
+        "cls": 0,
+        "tbtMs": 857,
+        "fcpMs": 1103.2837,
+        "siMs": 1892.6479287124266
+      }
+    },
+    {
+      "id": "kontakt",
+      "path": "/kontakt",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 98,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 236.7716,
+          "cls": 0,
+          "tbtMs": 133.99999999999994,
+          "fcpMs": 236.7716,
+          "siMs": 692.1781242533589
+        },
+        {
+          "performance": 100,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 299.2758,
+          "cls": 0,
+          "tbtMs": 80,
+          "fcpMs": 299.2758,
+          "siMs": 713.1933031083034
+        },
+        {
+          "performance": 100,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 319.8263,
+          "cls": 0,
+          "tbtMs": 67.99999999999977,
+          "fcpMs": 319.8263,
+          "siMs": 710.8529494515362
+        }
+      ],
+      "median": {
+        "performance": 100,
+        "accessibility": 97,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 299.2758,
+        "cls": 0,
+        "tbtMs": 80,
+        "fcpMs": 299.2758,
+        "siMs": 710.8529494515362
+      }
+    },
+    {
+      "id": "ratgeber",
+      "path": "/ratgeber",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 71,
+          "accessibility": 95,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 4176.662675,
+          "cls": 0,
+          "tbtMs": 592.9819250000003,
+          "fcpMs": 1234.0723,
+          "siMs": 1877.0912332879252
+        }
+      ],
+      "median": {
+        "performance": 71,
+        "accessibility": 95,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 4176.662675,
+        "cls": 0,
+        "tbtMs": 592.9819250000003,
+        "fcpMs": 1234.0723,
+        "siMs": 1877.0912332879252
+      }
+    },
+    {
+      "id": "ratgeber",
+      "path": "/ratgeber",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 99,
+          "accessibility": 95,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 601.9215,
+          "cls": 0.00004161357925492464,
+          "tbtMs": 69.31569999999999,
+          "fcpMs": 350.73720000000003,
+          "siMs": 687.6356770151235
+        }
+      ],
+      "median": {
+        "performance": 99,
+        "accessibility": 95,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 601.9215,
+        "cls": 0.00004161357925492464,
+        "tbtMs": 69.31569999999999,
+        "fcpMs": 350.73720000000003,
+        "siMs": 687.6356770151235
+      }
+    },
+    {
+      "id": "ratgeber-artikel",
+      "path": "/ratgeber/wie-lange-dauert-seo",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "performance": 99,
+          "accessibility": 97,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1218.242,
+          "cls": 0,
+          "tbtMs": 104.00000000000045,
+          "fcpMs": 1218.242,
+          "siMs": 1265.618587797666
+        }
+      ],
+      "median": {
+        "performance": 99,
+        "accessibility": 97,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1218.242,
+        "cls": 0,
+        "tbtMs": 104.00000000000045,
+        "fcpMs": 1218.242,
+        "siMs": 1265.618587797666
+      }
+    },
+    {
+      "id": "ratgeber-artikel",
+      "path": "/ratgeber/wie-lange-dauert-seo",
+      "formFactor": "desktop",
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 95,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 334.4432,
+          "cls": 0,
+          "tbtMs": 0,
+          "fcpMs": 334.4432,
+          "siMs": 334.4432
+        }
+      ],
+      "median": {
+        "performance": 100,
+        "accessibility": 95,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 334.4432,
+        "cls": 0,
+        "tbtMs": 0,
+        "fcpMs": 334.4432,
+        "siMs": 334.4432
+      }
+    }
+  ]
+}

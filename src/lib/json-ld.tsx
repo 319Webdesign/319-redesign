@@ -96,6 +96,8 @@ export function localBusinessJsonLd() {
     address: postalAddress,
     areaServed,
     founder: { "@id": PERSON_ID },
+    logo: absoluteUrl("/319.png"),
+    image: absoluteUrl("/hero.png"),
   };
 }
 

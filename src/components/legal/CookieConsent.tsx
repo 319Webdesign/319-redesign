@@ -9,7 +9,7 @@ import {
   type ConsentOpenDetail,
 } from "@/lib/consent";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export { openCookieSettings } from "@/lib/consent";
 
@@ -55,6 +55,7 @@ export function CookieConsent() {
   const [view, setView] = useState<"banner" | "settings">("banner");
   const [statistics, setStatistics] = useState(false);
   const [marketing, setMarketing] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const loadDraftFromStorage = useCallback(() => {
     const existing = readConsent();
@@ -88,6 +89,45 @@ export function CookieConsent() {
     return () => window.removeEventListener(CONSENT_OPEN_EVENT, onOpen);
   }, [loadDraftFromStorage]);
 
+  useEffect(() => {
+    if (!visible) return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const focusableSelector =
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    const focusFirst = () => {
+      const focusable = dialog.querySelectorAll<HTMLElement>(focusableSelector);
+      focusable[0]?.focus();
+    };
+    focusFirst();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const focusable = [
+        ...dialog.querySelectorAll<HTMLElement>(focusableSelector),
+      ].filter((el) => el.offsetParent !== null || el === document.activeElement);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      previouslyFocused?.focus?.();
+    };
+  }, [visible, view]);
+
   function persistAndClose(stats: boolean, mkt: boolean) {
     writeConsent({ statistics: stats, marketing: mkt });
     setVisible(false);
@@ -113,6 +153,7 @@ export function CookieConsent() {
       role="presentation"
     >
       <div
+        ref={dialogRef}
         className="w-full max-w-lg rounded-2xl border border-border/60 bg-white p-5 shadow-[0_20px_50px_rgba(15,30,55,0.18)] sm:max-w-xl sm:p-6"
         role="dialog"
         aria-modal="true"

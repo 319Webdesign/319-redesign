@@ -1,0 +1,175 @@
+{
+  "generatedAt": "2026-12-30T16:12:43.492Z",
+  "simulated": true,
+  "cases": [
+    {
+      "name": "Erstbesuch ohne Entscheidung",
+      "ok": true,
+      "detail": {
+        "banner": true,
+        "consents": [
+          {
+            "action": "default",
+            "params": {
+              "analytics_storage": "denied",
+              "ad_storage": "denied",
+              "ad_user_data": "denied",
+              "ad_personalization": "denied",
+              "wait_for_update": 500
+            }
+          },
+          {
+            "action": "update",
+            "params": {
+              "analytics_storage": "denied",
+              "ad_storage": "denied",
+              "ad_user_data": "denied",
+              "ad_personalization": "denied"
+            }
+          }
+        ],
+        "googleRequests": [],
+        "gtagLoaded": false
+      }
+    },
+    {
+      "name": "Alle ablehnen",
+      "ok": true,
+      "detail": {
+        "stored": {
+          "version": 2,
+          "statistics": false,
+          "marketing": false
+        },
+        "googleRequests": []
+      }
+    },
+    {
+      "name": "Alle akzeptieren",
+      "ok": true,
+      "detail": {
+        "stored": {
+          "version": 2,
+          "statistics": true,
+          "marketing": true
+        },
+        "update": {
+          "action": "update",
+          "params": {
+            "analytics_storage": "granted",
+            "ad_storage": "granted",
+            "ad_user_data": "granted",
+            "ad_personalization": "granted"
+          }
+        },
+        "googleRequests": [
+          "https://www.googletagmanager.com/gtag/js?id=G-TESTMOCK1"
+        ],
+        "gtagLoaded": true
+      }
+    },
+    {
+      "name": "Nur Statistik",
+      "ok": true,
+      "detail": {
+        "stored": {
+          "version": 2,
+          "statistics": true,
+          "marketing": false
+        },
+        "update": {
+          "action": "update",
+          "params": {
+            "analytics_storage": "granted",
+            "ad_storage": "denied",
+            "ad_user_data": "denied",
+            "ad_personalization": "denied"
+          }
+        },
+        "googleRequests": [
+          "https://www.googletagmanager.com/gtag/js?id=G-TESTMOCK1"
+        ]
+      }
+    },
+    {
+      "name": "Nur Marketing",
+      "ok": true,
+      "detail": {
+        "stored": {
+          "version": 2,
+          "statistics": false,
+          "marketing": true
+        },
+        "update": {
+          "action": "update",
+          "params": {
+            "analytics_storage": "denied",
+            "ad_storage": "granted",
+            "ad_user_data": "granted",
+            "ad_personalization": "granted"
+          }
+        },
+        "googleRequests": [
+          "https://www.googletagmanager.com/gtag/js?id=G-TESTMOCK1"
+        ]
+      }
+    },
+    {
+      "name": "Nachträgliche Zustimmung",
+      "ok": true,
+      "detail": {
+        "stored": {
+          "version": 2,
+          "statistics": true,
+          "marketing": true
+        },
+        "googleRequests": [
+          "https://www.googletagmanager.com/gtag/js?id=G-TESTMOCK1"
+        ]
+      }
+    },
+    {
+      "name": "Nachträglicher Widerruf",
+      "ok": true,
+      "detail": {
+        "stored": {
+          "version": 2,
+          "statistics": false,
+          "marketing": false
+        },
+        "update": {
+          "action": "update",
+          "params": {
+            "analytics_storage": "denied",
+            "ad_storage": "denied",
+            "ad_user_data": "denied",
+            "ad_personalization": "denied"
+          }
+        }
+      }
+    },
+    {
+      "name": "Erneuter Besuch",
+      "ok": true,
+      "detail": {
+        "stored": {
+          "version": 2,
+          "statistics": true,
+          "marketing": true
+        },
+        "banner": false
+      }
+    },
+    {
+      "name": "Vorhandener Legacy-Consent",
+      "ok": true,
+      "detail": {
+        "consentRaw": "{\"analytics\":true}",
+        "googleRequests": [
+          "https://www.googletagmanager.com/gtag/js?id=G-TESTMOCK1"
+        ],
+        "gtagLoaded": true
+      }
+    }
+  ]
+}

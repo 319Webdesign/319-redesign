@@ -2,7 +2,7 @@ import type { FaqItem } from "@/components/ui/FaqAccordion";
 import { contactLeistungOnly } from "@/lib/build-contact-url";
 import type { HomeProcessSectionContent } from "@/components/home/HomeProcessSection";
 import type { ServiceAboutContent } from "@/components/service/ServiceAboutSection";
-import { digitalSolutionPricing, inquiries, mailtoHref } from "@/data/offers";
+import { digitalSolutionPricing } from "@/data/offers";
 
 export const digitaleOsScreenshotPath =
   "/images/digitale-loesungen/319webdesign-os.webp";

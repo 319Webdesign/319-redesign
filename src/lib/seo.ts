@@ -44,6 +44,13 @@ export function robotsForEnvironment(
   return pageRobots ?? { index: true, follow: true };
 }
 
+export const DEFAULT_OG_IMAGE = {
+  url: "/hero.png",
+  width: 1720,
+  height: 914,
+  alt: "319Webdesign – Websites für Handwerk und regionale Unternehmen",
+} as const;
+
 export function defaultOpenGraph(
   title: string,
   description: string,
@@ -56,5 +63,6 @@ export function defaultOpenGraph(
     type: "website",
     url: path,
     siteName: "319Webdesign",
+    images: [DEFAULT_OG_IMAGE],
   };
 }

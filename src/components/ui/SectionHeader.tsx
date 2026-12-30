@@ -23,19 +23,19 @@ export function SectionHeader({
   return (
     <header
       className={cn(
-        "max-w-3xl",
+        "max-w-3xl min-w-0",
         align === "center" && "mx-auto text-center",
         className,
       )}
     >
       {eyebrow ? (
-        <p className="mb-3 text-sm font-medium uppercase tracking-[0.12em] text-brand">
+        <p className="mb-3 min-w-0 text-sm font-medium uppercase tracking-[0.12em] text-brand [overflow-wrap:anywhere]">
           {eyebrow}
         </p>
       ) : null}
       <Tag
         className={cn(
-          "font-display text-balance text-3xl font-medium tracking-tight text-ink sm:text-4xl lg:text-5xl",
+          "min-w-0 max-w-full font-display text-balance text-3xl font-medium tracking-tight text-ink [overflow-wrap:anywhere] sm:text-4xl lg:text-5xl",
         )}
       >
         {title}

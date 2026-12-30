@@ -13,13 +13,11 @@ export function ReferenceReveal({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reducedMotion = useHydratedReducedMotion();
-  const [visible, setVisible] = useState(reducedMotion);
+  const [visible, setVisible] = useState(false);
+  const shown = reducedMotion || visible;
 
   useEffect(() => {
-    if (reducedMotion) {
-      setVisible(true);
-      return;
-    }
+    if (reducedMotion) return;
 
     const node = ref.current;
     if (!node) return;
@@ -43,7 +41,7 @@ export function ReferenceReveal({
       ref={ref}
       className={cn(
         "transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-none motion-reduce:opacity-100 motion-reduce:transition-none",
-        visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0",
+        shown ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0",
         className,
       )}
     >

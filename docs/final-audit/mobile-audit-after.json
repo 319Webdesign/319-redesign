@@ -1,0 +1,2016 @@
+{
+  "phase": "6.7.2",
+  "generatedAt": "2026-12-30T15:38:30.152Z",
+  "baseUrl": "http://127.0.0.1:3020",
+  "baselineJson": "docs/mobile-audit/results-6.7.1.json",
+  "routes": [
+    "/",
+    "/leistungen",
+    "/webdesign",
+    "/landingpage-erstellen-lassen",
+    "/website-relaunch",
+    "/website-optimierung",
+    "/lokale-seo",
+    "/seo-darmstadt",
+    "/webdesign/darmstadt",
+    "/leistungen/google-unternehmensprofil",
+    "/webdesign-handwerker",
+    "/immobilienmakler-webdesign",
+    "/corporate-design",
+    "/digitale-loesungen",
+    "/betreuung",
+    "/leistungen/website-wartung",
+    "/portfolio",
+    "/portfolio/he-immologis",
+    "/portfolio/heinerfilm",
+    "/portfolio/elektrotechnik-betrieb",
+    "/portfolio/baudienstleistungen-hofmann",
+    "/portfolio/1klang-massage",
+    "/portfolio/tierhotel-rhein-main",
+    "/portfolio/da-sound",
+    "/uber-mich",
+    "/kontakt",
+    "/ratgeber",
+    "/ratgeber/wie-lange-dauert-seo",
+    "/ratgeber/website-relaunch-ohne-seo-verluste",
+    "/ratgeber/was-braucht-eine-handwerker-website",
+    "/impressum",
+    "/datenschutz",
+    "/design-system",
+    "/__mobile_audit_404__"
+  ],
+  "viewports": [
+    "320x568",
+    "360x800",
+    "375x812",
+    "390x844",
+    "393x852",
+    "430x932",
+    "768x1024",
+    "1024x1366",
+    "1280x800",
+    "1440x900",
+    "1920x1080"
+  ],
+  "intermediateViewports": [
+    "820x1180",
+    "896x1180",
+    "1180x820",
+    "1280x800"
+  ],
+  "routeResults": [
+    {
+      "route": "/",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/home.png",
+      "notes": [],
+      "intermediateViewports": {
+        "820x1180": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "896x1180": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1180x820": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      }
+    },
+    {
+      "route": "/leistungen",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/leistungen.png",
+      "notes": []
+    },
+    {
+      "route": "/webdesign",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/webdesign.png",
+      "notes": []
+    },
+    {
+      "route": "/landingpage-erstellen-lassen",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/landingpage-erstellen-lassen.png",
+      "notes": []
+    },
+    {
+      "route": "/website-relaunch",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/website-relaunch.png",
+      "notes": []
+    },
+    {
+      "route": "/website-optimierung",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/website-optimierung.png",
+      "notes": []
+    },
+    {
+      "route": "/lokale-seo",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/lokale-seo.png",
+      "notes": [],
+      "intermediateViewports": {
+        "820x1180": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "896x1180": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1180x820": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      }
+    },
+    {
+      "route": "/seo-darmstadt",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/seo-darmstadt.png",
+      "notes": [],
+      "intermediateViewports": {
+        "820x1180": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "896x1180": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1180x820": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      }
+    },
+    {
+      "route": "/webdesign/darmstadt",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/webdesign__darmstadt.png",
+      "notes": []
+    },
+    {
+      "route": "/leistungen/google-unternehmensprofil",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/leistungen__google-unternehmensprofil.png",
+      "notes": []
+    },
+    {
+      "route": "/webdesign-handwerker",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/webdesign-handwerker.png",
+      "notes": []
+    },
+    {
+      "route": "/immobilienmakler-webdesign",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/immobilienmakler-webdesign.png",
+      "notes": [],
+      "intermediateViewports": {
+        "820x1180": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "896x1180": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1180x820": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      }
+    },
+    {
+      "route": "/corporate-design",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/corporate-design.png",
+      "notes": []
+    },
+    {
+      "route": "/digitale-loesungen",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/digitale-loesungen.png",
+      "notes": []
+    },
+    {
+      "route": "/betreuung",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/betreuung.png",
+      "notes": []
+    },
+    {
+      "route": "/leistungen/website-wartung",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/leistungen__website-wartung.png",
+      "notes": []
+    },
+    {
+      "route": "/portfolio",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/portfolio.png",
+      "notes": []
+    },
+    {
+      "route": "/portfolio/he-immologis",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/portfolio__he-immologis.png",
+      "notes": [],
+      "intermediateViewports": {
+        "820x1180": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "896x1180": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1180x820": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      }
+    },
+    {
+      "route": "/portfolio/heinerfilm",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/portfolio__heinerfilm.png",
+      "notes": []
+    },
+    {
+      "route": "/portfolio/elektrotechnik-betrieb",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/portfolio__elektrotechnik-betrieb.png",
+      "notes": []
+    },
+    {
+      "route": "/portfolio/baudienstleistungen-hofmann",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/portfolio__baudienstleistungen-hofmann.png",
+      "notes": []
+    },
+    {
+      "route": "/portfolio/1klang-massage",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/portfolio__1klang-massage.png",
+      "notes": []
+    },
+    {
+      "route": "/portfolio/tierhotel-rhein-main",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/portfolio__tierhotel-rhein-main.png",
+      "notes": []
+    },
+    {
+      "route": "/portfolio/da-sound",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/portfolio__da-sound.png",
+      "notes": []
+    },
+    {
+      "route": "/uber-mich",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/uber-mich.png",
+      "notes": []
+    },
+    {
+      "route": "/kontakt",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/kontakt.png",
+      "notes": []
+    },
+    {
+      "route": "/ratgeber",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/ratgeber.png",
+      "notes": []
+    },
+    {
+      "route": "/ratgeber/wie-lange-dauert-seo",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/ratgeber__wie-lange-dauert-seo.png",
+      "notes": []
+    },
+    {
+      "route": "/ratgeber/website-relaunch-ohne-seo-verluste",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/ratgeber__website-relaunch-ohne-seo-verluste.png",
+      "notes": []
+    },
+    {
+      "route": "/ratgeber/was-braucht-eine-handwerker-website",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/ratgeber__was-braucht-eine-handwerker-website.png",
+      "notes": []
+    },
+    {
+      "route": "/impressum",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/impressum.png",
+      "notes": []
+    },
+    {
+      "route": "/datenschutz",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/datenschutz.png",
+      "notes": []
+    },
+    {
+      "route": "/design-system",
+      "httpStatus": 200,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/design-system.png",
+      "notes": []
+    },
+    {
+      "route": "/__mobile_audit_404__",
+      "httpStatus": 404,
+      "viewports": {
+        "320x568": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "360x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "375x812": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "390x844": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "393x852": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "430x932": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "768x1024": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1024x1366": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1280x800": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1440x900": {
+          "docOverflow": false,
+          "culprits": []
+        },
+        "1920x1080": {
+          "docOverflow": false,
+          "culprits": []
+        }
+      },
+      "screenshot390": "docs/mobile-audit/screenshots/404.png",
+      "notes": []
+    }
+  ],
+  "navResults": [
+    {
+      "viewport": "320x568",
+      "menuOpens": true,
+      "bodyScrollLocked": true,
+      "escapeCloses": true,
+      "leistungenSubmenu": true,
+      "touchTargetMenuButton": {
+        "width": 44,
+        "height": 44
+      }
+    },
+    {
+      "viewport": "360x800",
+      "menuOpens": true,
+      "bodyScrollLocked": true,
+      "escapeCloses": true,
+      "leistungenSubmenu": true,
+      "touchTargetMenuButton": {
+        "width": 44,
+        "height": 44
+      }
+    },
+    {
+      "viewport": "375x812",
+      "menuOpens": true,
+      "bodyScrollLocked": true,
+      "escapeCloses": true,
+      "leistungenSubmenu": true,
+      "touchTargetMenuButton": {
+        "width": 44,
+        "height": 44
+      }
+    },
+    {
+      "viewport": "390x844",
+      "menuOpens": true,
+      "bodyScrollLocked": true,
+      "escapeCloses": true,
+      "leistungenSubmenu": true,
+      "touchTargetMenuButton": {
+        "width": 44,
+        "height": 44
+      }
+    },
+    {
+      "viewport": "393x852",
+      "menuOpens": true,
+      "bodyScrollLocked": true,
+      "escapeCloses": true,
+      "leistungenSubmenu": true,
+      "touchTargetMenuButton": {
+        "width": 44,
+        "height": 44
+      }
+    },
+    {
+      "viewport": "430x932",
+      "menuOpens": true,
+      "bodyScrollLocked": true,
+      "escapeCloses": true,
+      "leistungenSubmenu": true,
+      "touchTargetMenuButton": {
+        "width": 44,
+        "height": 44
+      }
+    },
+    {
+      "viewport": "768x1024",
+      "menuOpens": true,
+      "bodyScrollLocked": true,
+      "escapeCloses": true,
+      "leistungenSubmenu": true,
+      "touchTargetMenuButton": {
+        "width": 44,
+        "height": 44
+      }
+    },
+    {
+      "skipped": "Kein Hamburger sichtbar (evtl. Desktop-Breakpoint)"
+    }
+  ],
+  "navExtendedResults": {
+    "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Menü öffnen|Menü schließen/ })\n    - locator resolved to <button type=\"button\" aria-expanded=\"false\" aria-label=\"Menü öffnen\" aria-controls=\"_R_1av5b_\" class=\"inline-flex size-11 items-center justify-center rounded-md text-ink transition-colors hover:bg-bg-soft lg:hidden\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div role=\"presentation\" class=\"fixed inset-0 z-[80] flex items-end justify-center bg-ink/25 p-3 sm:items-center sm:p-6\">…</div> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div role=\"presentation\" class=\"fixed inset-0 z-[80] flex items-end justify-center bg-ink/25 p-3 sm:items-center sm:p-6\">…</div> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    55 × waiting for element to be visible, enabled and stable\n       - element is not stable\n     - retrying click action\n       - waiting 500ms\n"
+  },
+  "screenshots672": [
+    "docs/mobile-audit/screenshots/672/home.png",
+    "docs/mobile-audit/screenshots/672/webdesign.png",
+    "docs/mobile-audit/screenshots/672/lokale-seo.png",
+    "docs/mobile-audit/screenshots/672/seo-darmstadt.png",
+    "docs/mobile-audit/screenshots/672/kontakt.png",
+    "docs/mobile-audit/screenshots/672/immobilienmakler-webdesign.png",
+    "docs/mobile-audit/screenshots/672/portfolio__he-immologis.png",
+    "docs/mobile-audit/screenshots/672/home--mobile-menu-open.png"
+  ]
+}

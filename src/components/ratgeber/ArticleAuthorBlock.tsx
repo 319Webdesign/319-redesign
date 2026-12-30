@@ -27,6 +27,7 @@ export function ArticleAuthorBlock({ variant }: { variant: Variant }) {
               alt="Maik Schmidt, Webdesigner bei 319Webdesign"
               width={192}
               height={192}
+              sizes="160px"
               className="size-40 rounded-2xl object-cover shadow-md"
             />
             <AuthorSectionCopy />
@@ -47,6 +48,7 @@ export function ArticleAuthorBlock({ variant }: { variant: Variant }) {
           alt=""
           width={72}
           height={72}
+          sizes="72px"
           className="size-[4.5rem] shrink-0 rounded-xl object-cover"
         />
         <div>

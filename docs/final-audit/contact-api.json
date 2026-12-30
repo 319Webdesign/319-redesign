@@ -1,0 +1,115 @@
+{
+  "generatedAt": "2026-12-30T15:10:39.290Z",
+  "passed": 10,
+  "failed": 0,
+  "cases": [
+    {
+      "name": "fehlender Name",
+      "ok": "Bitte geben Sie Ihren Namen an.",
+      "status": 400,
+      "data": {
+        "ok": false,
+        "error": "Bitte prüfen Sie Ihre Angaben.",
+        "fieldErrors": {
+          "name": "Bitte geben Sie Ihren Namen an."
+        }
+      }
+    },
+    {
+      "name": "fehlende Nachricht",
+      "ok": "Bitte beschreiben Sie Ihr Vorhaben mit mindestens ein paar Worten.",
+      "status": 400,
+      "data": {
+        "ok": false,
+        "error": "Bitte prüfen Sie Ihre Angaben.",
+        "fieldErrors": {
+          "message": "Bitte beschreiben Sie Ihr Vorhaben mit mindestens ein paar Worten."
+        }
+      }
+    },
+    {
+      "name": "fehlerhafte E-Mail",
+      "ok": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
+      "status": 400,
+      "data": {
+        "ok": false,
+        "error": "Bitte prüfen Sie Ihre Angaben.",
+        "fieldErrors": {
+          "email": "Bitte geben Sie eine gültige E-Mail-Adresse an."
+        }
+      }
+    },
+    {
+      "name": "ungueltige Website",
+      "ok": "Bitte geben Sie eine gültige Website-Adresse an.",
+      "status": 400,
+      "data": {
+        "ok": false,
+        "error": "Bitte prüfen Sie Ihre Angaben.",
+        "fieldErrors": {
+          "websiteUrl": "Bitte geben Sie eine gültige Website-Adresse an."
+        }
+      }
+    },
+    {
+      "name": "ungueltiges Paket",
+      "ok": "Bitte wählen Sie ein gültiges Paket.",
+      "status": 400,
+      "data": {
+        "ok": false,
+        "error": "Bitte prüfen Sie Ihre Angaben.",
+        "fieldErrors": {
+          "paket": "Bitte wählen Sie ein gültiges Paket."
+        }
+      }
+    },
+    {
+      "name": "ungueltige Leistung wird ignoriert, Anfrage bleibt pruefbar",
+      "ok": true,
+      "status": 200,
+      "data": {
+        "ok": true
+      }
+    },
+    {
+      "name": "Honeypot",
+      "ok": true,
+      "status": 200,
+      "data": {
+        "ok": true,
+        "ignored": true
+      }
+    },
+    {
+      "name": "nur Pflichtfelder",
+      "ok": true,
+      "status": 200,
+      "data": {
+        "ok": true
+      }
+    },
+    {
+      "name": "vollstaendige Anfrage mit Paket",
+      "ok": true,
+      "status": 200,
+      "data": {
+        "ok": true
+      }
+    },
+    {
+      "name": "Rate-Limit nach 5 Anfragen",
+      "ok": true,
+      "status": 429,
+      "data": {
+        "rateStatuses": [
+          400,
+          400,
+          400,
+          400,
+          400,
+          429
+        ]
+      }
+    }
+  ]
+}

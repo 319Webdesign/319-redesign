@@ -1,4 +1,3 @@
-import { WebdesignQuoteConversion } from "@/components/analytics/WebdesignQuoteConversion";
 import { ClientLogosSection } from "@/components/home/ClientLogosSection";
 import { HomeProcessSection } from "@/components/home/HomeProcessSection";
 import { SiteShell } from "@/components/layout/SiteShell";
@@ -42,7 +41,6 @@ export function WebdesignPage({
 }) {
   return (
     <SiteShell>
-      <WebdesignQuoteConversion />
       <main>
         <ServiceHero
           content={webdesignPageHero}

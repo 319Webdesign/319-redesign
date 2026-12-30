@@ -11,6 +11,7 @@ import {
   faqJsonLd,
   JsonLd,
 } from "@/lib/json-ld";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -28,6 +29,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!article) return { title: "Artikel nicht gefunden", robots: { index: false } };
 
   const path = article.canonical ?? getArticlePath(article);
+  const ogImage = article.image
+    ? {
+        url: article.image.src,
+        width: article.image.width,
+        height: article.image.height,
+        alt: article.image.alt,
+      }
+    : DEFAULT_OG_IMAGE;
 
   return {
     // Der SEO-Titel ist bewusst ohne Markenzusatz formuliert, damit er nicht abgeschnitten wird.
@@ -45,7 +54,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt ?? article.publishedAt,
       authors: ["Maik Schmidt"],
-      ...(article.image ? { images: [article.image.src] } : {}),
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.seoTitle,
+      description: article.metaDescription,
+      images: [ogImage.url],
     },
   };
 }
@@ -66,7 +81,7 @@ export default async function RatgeberArticleRoute({ params }: Props) {
           path,
           publishedAt: article.publishedAt,
           updatedAt: article.updatedAt,
-          image: article.image?.src,
+          image: article.image?.src ?? DEFAULT_OG_IMAGE.url,
         })}
       />
       <JsonLd

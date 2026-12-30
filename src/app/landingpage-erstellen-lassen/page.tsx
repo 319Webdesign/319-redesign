@@ -9,7 +9,7 @@ import { defaultOpenGraph } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: landingpageMeta.title,
+  title: { absolute: landingpageMeta.title },
   description: landingpageMeta.description,
   alternates: {
     canonical: landingpageMeta.canonical,

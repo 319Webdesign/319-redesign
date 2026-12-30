@@ -25,7 +25,7 @@ export function LeistungenOverviewPage({
 }) {
   return (
     <SiteShell>
-      <main id="inhalt">
+      <main>
         <ServiceHero
           content={leistungenPageHero}
           breadcrumbs={breadcrumbs}

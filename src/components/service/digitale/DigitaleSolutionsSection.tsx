@@ -23,8 +23,8 @@ export function DigitaleSolutionsSection() {
 
         <ul className="mt-8 grid list-none gap-5 sm:grid-cols-2 sm:gap-6 lg:mt-10 xl:gap-7">
           {digitaleSolutionsSection.items.map((item) => (
-            <li key={item.id}>
-              <article className="flex h-full flex-col overflow-hidden rounded-[20px] border border-border bg-white shadow-[0_16px_48px_-30px_rgba(15,23,42,0.2)]">
+            <li key={item.id} className="min-w-0">
+              <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-[20px] border border-border bg-white shadow-[0_16px_48px_-30px_rgba(15,23,42,0.2)]">
                 <div className="border-b border-border/80 bg-[#EEF2F7] p-3 pb-3 sm:p-4">
                   <DigitaleSolutionVisual kind={item.visual} />
                 </div>

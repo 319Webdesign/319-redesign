@@ -16,7 +16,7 @@ import { trackRequestQuote } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { ArrowRight, CircleCheck } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 
 type FieldErrors = Partial<
   Record<"name" | "email" | "phone" | "message" | "websiteUrl", string>
@@ -69,16 +69,6 @@ export function ContactForm({
   const [pending, setPending] = useState(false);
   const [success, setSuccess] = useState(false);
   const leadTrackedRef = useRef(false);
-
-  useEffect(() => {
-    if (initialServices.length > 0) {
-      setServices(initialServices);
-    }
-  }, [initialServices]);
-
-  useEffect(() => {
-    setSelectedPaket(initialPaket);
-  }, [initialPaket]);
 
   function handleServicesChange(next: KontaktServiceId[]) {
     setServices(next);

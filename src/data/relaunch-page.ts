@@ -2,11 +2,7 @@ import type { FaqItem } from "@/components/ui/FaqAccordion";
 import { contactLeistungOnly } from "@/lib/build-contact-url";
 import type { HomeProcessSectionContent } from "@/components/home/HomeProcessSection";
 import type { ServiceFeatureContent } from "@/data/webdesign-page";
-import {
-  firmenwebsitePriceLabel,
-  inquiries,
-  mailtoHref,
-} from "@/data/offers";
+import { firmenwebsitePriceLabel, inquiries } from "@/data/offers";
 
 export const relaunchMeta = {
   title:

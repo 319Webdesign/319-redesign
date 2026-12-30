@@ -48,6 +48,7 @@ export function Testimonial({
     >
       <div
         className="mb-3 flex gap-0.5 text-cta"
+        role="img"
         aria-label={`${rating} von 5 Sternen auf Google`}
       >
         {Array.from({ length: 5 }).map((_, i) => (

@@ -48,30 +48,18 @@ function WhatsAppIcon({ className }: { className?: string }) {
   );
 }
 
-function KontaktHeroIntro({ compact }: { compact?: boolean }) {
+function KontaktHeroIntro() {
   return (
   <div>
     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
       {kontaktHero.eyebrow}
     </p>
-    <h1
-      className={cn(
-        "mt-3 font-display font-medium leading-[1.12] tracking-tight text-white",
-        compact
-          ? "text-[1.625rem] sm:text-3xl"
-          : "text-[2rem] sm:text-4xl lg:text-[2.75rem]",
-      )}
-    >
+    <h1 className="mt-3 font-display text-[1.625rem] font-medium leading-[1.12] tracking-tight text-white sm:text-3xl lg:text-4xl lg:text-[2.75rem]">
       {kontaktHero.headlineLine1}
       <br />
       {kontaktHero.headlineLine2}
     </h1>
-    <p
-      className={cn(
-        "mt-4 leading-relaxed text-white/78",
-        compact ? "text-base" : "max-w-xl text-base sm:text-lg",
-      )}
-    >
+    <p className="mt-4 max-w-xl text-base leading-relaxed text-white/78 lg:text-lg">
       {kontaktHero.lead}
     </p>
   </div>
@@ -205,8 +193,11 @@ export function KontaktPage({
             </nav>
 
             <div className="mt-6 flex flex-col lg:mt-8 lg:grid lg:grid-cols-[minmax(0,0.45fr)_minmax(0,0.55fr)] lg:items-start lg:gap-8 xl:gap-10">
-              <div className="order-1 lg:hidden">
-                <KontaktHeroIntro compact />
+              <div className="order-1 lg:order-none lg:col-start-1 lg:row-start-1">
+                <div className="hero-home-rating mb-6 hidden lg:block">
+                  <HeroGoogleRating prefetched={reviewsData} />
+                </div>
+                <KontaktHeroIntro />
               </div>
 
               <div className="order-2 mt-6 lg:order-none lg:col-start-2 lg:row-span-2 lg:mt-0 lg:row-start-1 lg:sticky lg:top-24">
@@ -219,13 +210,6 @@ export function KontaktPage({
                   quelle={formPrefill.quelle}
                   leistungParam={formPrefill.leistungParam}
                 />
-              </div>
-
-              <div className="order-3 mt-10 hidden space-y-6 lg:order-none lg:col-start-1 lg:row-start-1 lg:block">
-                <div className="hero-home-rating">
-                  <HeroGoogleRating prefetched={reviewsData} />
-                </div>
-                <KontaktHeroIntro />
               </div>
 
               <div className="order-3 mt-10 lg:order-none lg:col-start-1 lg:row-start-2 lg:mt-5">

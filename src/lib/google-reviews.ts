@@ -50,7 +50,7 @@ async function translateTexts(
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ q: texts, target: "de" }),
-        cache: "no-store",
+        next: { revalidate: 3600 },
       },
     );
     const translateData = await translateRes.json();
@@ -179,7 +179,10 @@ export async function getGoogleReviews(): Promise<GoogleReviewsResponse> {
       translatedToDe,
     };
   } catch (e) {
-    console.error("Google Reviews API Error:", e);
+    console.error(
+      "Google Reviews API Error:",
+      e instanceof Error ? e.message : "Unbekannter Fehler",
+    );
     return {
       error: "Fehler beim Laden der Bewertungen",
       reviews: [],

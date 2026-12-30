@@ -10,7 +10,7 @@ export const inquiryCtaLabel = "Per E-Mail anfragen";
 export const whatsappCtaLabel = "Per WhatsApp schreiben";
 
 export const clientProvidesNote =
-  "Du lieferst deine Unternehmensinfos, dein Logo und vorhandene Bilder. Ich übernehme Texte, Design und Umsetzung.";
+  "Sie liefern Ihre Unternehmensinfos, Ihr Logo und vorhandene Bilder. Ich übernehme Texte, Design und Umsetzung.";
 
 export const separateCostsNote =
   "Hosting, laufende Wartung und kostenpflichtige Zusatzdienste kalkuliere ich separat.";
@@ -299,7 +299,7 @@ export const websitePackages: readonly WebsitePackage[] = [
     result:
       "Eine Seite für ein konkretes Angebot oder eine Leistung. Die Inhalte stehen als Abschnitte auf derselben Seite.",
     includes: [
-      "Texte auf Basis deiner Angaben",
+      "Texte auf Basis Ihrer Angaben",
       "Individuelles Design für Smartphone, Tablet und Desktop",
       "Klickbare Telefonnummer und E-Mail-Adresse",
       "Seitentitel und Meta-Beschreibung",
@@ -316,7 +316,7 @@ export const websitePackages: readonly WebsitePackage[] = [
     result:
       "Kompakte Firmenwebsite, zum Beispiel Startseite, Über uns, zwei Leistungsseiten und Kontakt.",
     includes: [
-      "Texte auf Basis deiner Angaben und individuelles responsives Design",
+      "Texte auf Basis Ihrer Angaben und individuelles responsives Design",
       "Navigation und eigene Kontaktseite mit kurzem Formular",
       "Grundlegende SEO pro Seite und interne Verlinkung",
       "Eine gebündelte Korrekturrunde, Funktionsprüfung und Veröffentlichung",
@@ -330,7 +330,7 @@ export const websitePackages: readonly WebsitePackage[] = [
     priceLabel: "Preis auf Anfrage",
     pages: "Mehr als 5 Inhaltsseiten",
     result:
-      "Für mehr Seiten oder zusätzliche Anforderungen. Du beschreibst kurz die gewünschten Seiten und Funktionen und bekommst eine erste Preiseinschätzung per E-Mail.",
+      "Für mehr Seiten oder zusätzliche Anforderungen. Sie beschreiben kurz die gewünschten Seiten und Funktionen und erhalten eine erste Preiseinschätzung per E-Mail.",
     includes: [
       "Weitere Leistungs- oder Standortseiten nach Vereinbarung",
       "Selbst pflegbarer Projektbereich nach Vereinbarung",
@@ -466,7 +466,7 @@ export const websitePackageComparison = [
     },
   },
   {
-    label: "Texte auf Basis deiner Angaben",
+    label: "Texte auf Basis Ihrer Angaben",
     values: {
       landingpage: true,
       firmenwebsite: true,
