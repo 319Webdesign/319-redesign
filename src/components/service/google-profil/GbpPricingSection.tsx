@@ -9,8 +9,8 @@ import {
 import {
   googleProfilPackageNotes,
   googleProfilPackages,
-  mailtoHref,
 } from "@/data/offers";
+import { buildContactUrl } from "@/lib/build-contact-url";
 import { cn } from "@/lib/cn";
 import { ArrowRight, Check } from "lucide-react";
 
@@ -42,7 +42,11 @@ export function GbpPricingSection() {
               features={googleProfilSetupPackageContent.features}
               footnote={googleProfilSetupPackageContent.footnote}
               ctaLabel={setup.ctaLabel}
-              href={mailtoHref(setup.inquiry)}
+              href={buildContactUrl({
+                leistung: "seo",
+                paket: "google-unternehmensprofil",
+                quelle: "google-unternehmensprofil",
+              })}
               featured={false}
             />
           </li>
@@ -55,7 +59,11 @@ export function GbpPricingSection() {
               features={googleProfilCarePackageContent.features}
               footnote={googleProfilCarePackageContent.contractNote}
               ctaLabel={care.ctaLabel}
-              href={mailtoHref(care.inquiry)}
+              href={buildContactUrl({
+                leistung: "seo",
+                paket: "profilpflege",
+                quelle: "google-unternehmensprofil",
+              })}
               featured
             />
           </li>

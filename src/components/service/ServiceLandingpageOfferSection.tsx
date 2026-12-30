@@ -1,6 +1,6 @@
 import { HomeSectionHeader } from "@/components/home/HomeSectionHeader";
 import { Button } from "@/components/ui/Button";
-import { mailtoHref } from "@/data/offers";
+import { contactWebdesignPaket } from "@/lib/build-contact-url";
 import { ArrowRight, Check } from "lucide-react";
 
 export function ServiceLandingpageOfferSection({
@@ -77,7 +77,7 @@ export function ServiceLandingpageOfferSection({
               </p>
               <p className="mt-7">
                 <Button
-                  href={mailtoHref(inquiry)}
+                  href={contactWebdesignPaket("landingpage", "landingpage")}
                   variant="primary"
                   size="md"
                   className="hero-home-cta group w-full max-w-none rounded-full !shadow-[0_14px_32px_-12px_rgba(250,204,21,0.55)]"

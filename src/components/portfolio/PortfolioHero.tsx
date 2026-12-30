@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { contactQuelleOnly } from "@/lib/build-contact-url";
 import Link from "next/link";
 import { HeroBackdrop } from "@/components/home/HeroBackdrop";
 import { Button, Reveal } from "@/components/ui";
@@ -81,7 +82,7 @@ export function PortfolioHero() {
             <Reveal variant="slide" delay={0.16}>
               <div className="mt-11 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
                 <Button
-                  href="/kontakt"
+                  href={contactQuelleOnly("portfolio")}
                   variant="primary"
                   size="lg"
                   className="w-full md:w-auto"

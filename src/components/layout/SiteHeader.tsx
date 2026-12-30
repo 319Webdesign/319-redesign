@@ -1,4 +1,5 @@
 "use client";
+import { contactQuelleOnly } from "@/lib/build-contact-url";
 
 import { LeistungenMegaMenu } from "@/components/layout/LeistungenMegaMenu";
 import { Button } from "@/components/ui/Button";
@@ -211,7 +212,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2 lg:justify-self-end">
           <div className="hidden lg:block">
             <Button
-              href="/kontakt"
+              href={contactQuelleOnly("startseite")}
               variant="primary"
               size={scrolled ? "sm" : "md"}
               className="nav-header-cta px-6"
@@ -333,7 +334,7 @@ export function SiteHeader() {
 
             <div className="pt-5 pb-2">
               <Button
-                href="/kontakt"
+                href={contactQuelleOnly("startseite")}
                 variant="primary"
                 size="lg"
                 className="nav-header-cta w-full"

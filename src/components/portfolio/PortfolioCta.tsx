@@ -1,4 +1,5 @@
 import { MessageCircle } from "lucide-react";
+import { contactQuelleOnly } from "@/lib/build-contact-url";
 import { Button, Reveal } from "@/components/ui";
 import { siteConfig } from "@/data/site";
 
@@ -24,7 +25,7 @@ export function PortfolioCta() {
         </Reveal>
         <Reveal variant="slide" delay={0.16}>
           <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-            <Button href="/kontakt" variant="primary" size="lg">
+            <Button href={contactQuelleOnly("portfolio")} variant="primary" size="lg">
               Kostenloses Erstgespräch vereinbaren
             </Button>
             <Button

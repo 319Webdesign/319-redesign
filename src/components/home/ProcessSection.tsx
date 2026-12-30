@@ -1,4 +1,5 @@
 "use client";
+import { contactQuelleOnly } from "@/lib/build-contact-url";
 
 import { Code2, MessageCircle, PenTool, Rocket } from "lucide-react";
 import type { ReactNode } from "react";
@@ -122,7 +123,7 @@ export function ProcessSection({
                 Bereit für den ersten Schritt?
               </h3>
               <Button
-                href="/kontakt"
+                href={contactQuelleOnly("startseite")}
                 variant="primary"
                 size="md"
                 className="shrink-0 hover:-translate-y-0.5"

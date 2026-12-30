@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/ui/FaqAccordion";
+import { contactLeistungOnly } from "@/lib/build-contact-url";
 import type { HomeProcessSectionContent } from "@/components/home/HomeProcessSection";
 import type { ServiceAboutContent } from "@/components/service/ServiceAboutSection";
 import type { ServiceFeatureContent } from "@/data/webdesign-page";
@@ -21,7 +22,7 @@ export const corporateDesignPageHero = {
   lead: "Vom individuellen Logo bis zum vollständigen Erscheinungsbild. Ich entwickle ein Corporate Design, das zu Ihrem Unternehmen passt und Ihre Marke wiedererkennbar macht.",
   priceHint: "Individuelle Logoentwicklung ab 290 €",
   primaryCta: "Kostenloses Erstgespräch",
-  primaryHref: "/kontakt?thema=corporate-design",
+  primaryHref: contactLeistungOnly("corporate-design", "corporate-design"),
   secondaryCta: "Designpakete ansehen",
   secondaryHref: "#preise",
 } as const;
@@ -313,7 +314,7 @@ export const corporateDesignContact = {
   title: "Wie soll Ihr Unternehmen wahrgenommen werden?",
   lead: "Lassen Sie uns gemeinsam einen Auftritt entwickeln, der zu Ihrem Unternehmen und Ihren Kunden passt.",
   primaryLabel: "Kostenloses Erstgespräch",
-  primaryHref: "/kontakt?thema=corporate-design",
+  primaryHref: contactLeistungOnly("corporate-design", "corporate-design"),
   whatsappLabel: "Per WhatsApp schreiben",
   trust: "Unverbindlich · Persönlich · Individuell abgestimmt",
 } as const;

@@ -1,5 +1,6 @@
 import { CookieSettingsButton } from "@/components/legal/CookieSettingsButton";
 import { siteConfig } from "@/data/site";
+import { contactQuelleOnly } from "@/lib/build-contact-url";
 import { Mail, Phone } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -18,7 +19,7 @@ const unternehmenLinks = [
   { label: "Referenzen", href: "/portfolio" },
   { label: "Über mich", href: "/uber-mich" },
   { label: "Ratgeber", href: "/ratgeber" },
-  { label: "Kontakt", href: "/kontakt" },
+  { label: "Kontakt", href: contactQuelleOnly("startseite") },
 ];
 
 const branchenLinks = [

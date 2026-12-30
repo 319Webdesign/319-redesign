@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { contactQuelleOnly } from "@/lib/build-contact-url";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import Image from "next/image";
 
@@ -57,7 +58,7 @@ export function PortfolioPageHero() {
 
             <div className="hero-home-ctas mx-auto mt-8 flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-start sm:gap-4 lg:mx-0">
               <Button
-                href="/kontakt"
+                href={contactQuelleOnly("portfolio")}
                 variant="primary"
                 size="md"
                 className="hero-home-cta group w-full shrink-0 sm:w-auto"

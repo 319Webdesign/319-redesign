@@ -3,6 +3,7 @@ import {
   firmenwebsitePriceLabel,
   websitePackages,
 } from "@/data/offers";
+import { contactQuelleOnly, contactWebdesignPaket } from "@/lib/build-contact-url";
 
 export const homePricingIntro = {
   eyebrow: "Leistungen & Preise",
@@ -71,7 +72,7 @@ export const homePricingPackages = [
       "Erweiterbare Lösungen",
     ],
     ctaLabel: "Projekt besprechen",
-    href: "/kontakt",
+    href: contactWebdesignPaket("business", "startseite"),
     image: {
       src: "/hero/he-immologis-preview.webp",
       alt: "Website-Vorschau Immologis",
@@ -131,7 +132,7 @@ export const homeTopicsContent = {
       description:
         "Kontaktformulare, externe Inhalte und Tracking sollten technisch sauber eingebunden sein. Ich unterstütze Sie bei der technischen Umsetzung.",
       cta: "Technik überprüfen lassen",
-      href: "/kontakt",
+      href: contactQuelleOnly("startseite"),
       accent: "border-t-brand-soft",
     },
     {

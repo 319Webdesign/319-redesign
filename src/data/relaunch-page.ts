@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/ui/FaqAccordion";
+import { contactLeistungOnly } from "@/lib/build-contact-url";
 import type { HomeProcessSectionContent } from "@/components/home/HomeProcessSection";
 import type { ServiceFeatureContent } from "@/data/webdesign-page";
 import {
@@ -28,7 +29,7 @@ export const relaunchPageHero = {
   ],
   lead: "Ich modernisiere bestehende Websites für Handwerksbetriebe und Unternehmen – mit einem neuen Design, klaren Inhalten und einer modernen technischen Grundlage.",
   primaryCta: "Relaunch besprechen",
-  primaryHref: "/kontakt",
+  primaryHref: contactLeistungOnly("relaunch", "relaunch"),
   secondaryCta: "Vorher & Nachher ansehen",
   secondaryHref: "#vorher-nachher",
 } as const;
@@ -241,7 +242,7 @@ export const relaunchProcessContent = {
 
 export const relaunchProcessCta = {
   label: "Relaunch gemeinsam planen",
-  href: "/kontakt",
+  href: contactLeistungOnly("relaunch", "relaunch"),
 } as const;
 
 export const relaunchFaqSection = {
@@ -310,7 +311,7 @@ export const relaunchContact = {
   title: "Was lässt sich an Ihrer Website verbessern?",
   lead: "Schicken Sie mir den Link zu Ihrer bestehenden Website. Gemeinsam besprechen wir, welche Verbesserungen für Ihr Unternehmen sinnvoll sind.",
   primaryLabel: "Website besprechen",
-  primaryHref: mailtoHref(inquiries.relaunch),
+  primaryHref: contactLeistungOnly("relaunch", "relaunch"),
   whatsappLabel: "Per WhatsApp schreiben",
   trust: "Kostenlos und unverbindlich.",
 } as const;
@@ -323,6 +324,6 @@ export const relaunchContextLinks = {
     { label: "Lokale SEO", href: "/lokale-seo" },
     { label: "Betreuung und Wartung", href: "/betreuung" },
     { label: "Referenzen", href: "/portfolio" },
-    { label: "Kontakt", href: "/kontakt" },
+    { label: "Kontakt", href: contactLeistungOnly("relaunch", "relaunch") },
   ],
 } as const;

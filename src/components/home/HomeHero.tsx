@@ -1,4 +1,5 @@
 import { HomeHeroFrame } from "@/components/home/HomeHeroFrame";
+import { contactQuelleOnly } from "@/lib/build-contact-url";
 import { HeroGoogleRating } from "@/components/home/HeroGoogleRating";
 import { Button } from "@/components/ui/Button";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -26,7 +27,7 @@ export async function HomeHero() {
 
         <div className="hero-home-ctas mx-auto mt-8 flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-start sm:gap-4 lg:mx-0">
           <Button
-            href="/kontakt"
+            href={contactQuelleOnly("startseite")}
             variant="primary"
             size="md"
             className="hero-home-cta group w-full shrink-0 sm:w-auto"

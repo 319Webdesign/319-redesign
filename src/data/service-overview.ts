@@ -1,4 +1,5 @@
 import { corporateDesignPackages } from "@/data/corporate-design-page";
+import { contactQuelleOnly } from "@/lib/build-contact-url";
 import {
   digitalSolutionPricing,
   googleProfilPackages,
@@ -21,7 +22,7 @@ export const leistungenPageHero = {
   titleLines: ["Digitale Lösungen", "für Ihr Unternehmen."] as const,
   lead: "Von der professionellen Website über lokale Suchmaschinenoptimierung bis zur individuellen Webanwendung – ich unterstütze Sie persönlich bei Ihrem nächsten digitalen Projekt.",
   primaryCta: "Kostenloses Erstgespräch",
-  primaryHref: "/kontakt",
+  primaryHref: contactQuelleOnly("leistungen"),
   secondaryCta: "Leistungen entdecken",
   secondaryHref: "#leistungen",
 } as const;
@@ -278,7 +279,7 @@ export const leistungenAdvisory = {
     "Transparentes Angebot",
   ] as const,
   primaryCta: "Kostenloses Erstgespräch",
-  primaryHref: "/kontakt",
+  primaryHref: contactQuelleOnly("leistungen"),
   image: {
     src: "/maik.webp",
     alt: "Maik Schmidt, Gründer von 319Webdesign",

@@ -26,12 +26,15 @@ const trustHint = "Persönlich · Unverbindlich · Individuell";
 export function PricingCardCtaFooter({
   mode,
   inquiry,
+  inquiryHref,
   href,
   linkLabel,
   className,
 }: {
   mode: "inquiry" | "link";
   inquiry?: OfferInquiry;
+  /** Kontaktformular statt mailto – hat Vorrang bei inquiry */
+  inquiryHref?: string;
   href?: string;
   linkLabel?: string;
   className?: string;
@@ -40,8 +43,8 @@ export function PricingCardCtaFooter({
     mode === "inquiry" ? "Unverbindlich anfragen" : (linkLabel ?? "Mehr erfahren");
 
   const primaryHref =
-    mode === "inquiry" && inquiry
-      ? mailtoHref(inquiry)
+    mode === "inquiry"
+      ? inquiryHref ?? (inquiry ? mailtoHref(inquiry) : href ?? "/kontakt")
       : href ?? "/kontakt";
 
   const whatsappHref =

@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/ui/FaqAccordion";
+import { contactBetreuungPaket, contactLeistungOnly } from "@/lib/build-contact-url";
 import type { HomeProcessSectionContent } from "@/components/home/HomeProcessSection";
 import type { ServiceFeatureContent } from "@/data/webdesign-page";
 import { inquiries, mailtoHref, maintenancePackages } from "@/data/offers";
@@ -24,7 +25,7 @@ export const betreuungPageHero = {
   lead: "Von kleinen Inhaltsänderungen bis zur regelmäßigen technischen Kontrolle – ich betreue Ihre Website persönlich und zu planbaren monatlichen Kosten.",
   priceHint: "Persönliche Website-Betreuung ab 89 € monatlich.",
   primaryCta: "Betreuung anfragen",
-  primaryHref: "/kontakt?thema=betreuung",
+  primaryHref: contactLeistungOnly("betreuung", "betreuung"),
   secondaryCta: "Pakete vergleichen",
   secondaryHref: "#preise",
 } as const;
@@ -256,7 +257,7 @@ export const betreuungProcessContent = {
 
 export const betreuungProcessCta = {
   label: "Betreuung anfragen",
-  href: "/kontakt?thema=betreuung",
+  href: contactLeistungOnly("betreuung", "betreuung"),
 } as const;
 
 export const betreuungExcludedSection = {
@@ -332,7 +333,7 @@ export const betreuungContact = {
   title: "Wer kümmert sich um Ihre Website?",
   lead: "Lassen Sie uns gemeinsam herausfinden, welche Betreuung zu Ihrer Website und Ihrem Unternehmen passt.",
   primaryLabel: "Betreuung anfragen",
-  primaryHref: mailtoHref(inquiries.betreuung),
+  primaryHref: contactLeistungOnly("betreuung", "betreuung"),
   whatsappLabel: "Per WhatsApp schreiben",
   trust: "Unverbindlich · Persönlich · Transparente Zeitkontingente",
 } as const;

@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/ui/FaqAccordion";
+import { contactLeistungOnly } from "@/lib/build-contact-url";
 import type { HomeProcessSectionContent } from "@/components/home/HomeProcessSection";
 import type { ServiceFeatureContent } from "@/data/webdesign-page";
 
@@ -14,7 +15,7 @@ export const lokaleSeoPageHero = {
   lead: "Ich verbessere die lokale Sichtbarkeit Ihrer Website bei Google – für Handwerk, Dienstleister und regionale Unternehmen in Rhein-Main. Persönlich, transparent und ohne Ranking-Versprechen.",
   priceHint: "Einmalig ab 490 € · Betreuung ab 99 €/Monat",
   primaryCta: "Kostenloses SEO-Erstgespräch",
-  primaryHref: "/kontakt?thema=lokale-seo",
+  primaryHref: contactLeistungOnly("seo", "lokale-seo"),
   secondaryCta: "Pakete & Preise ansehen",
   secondaryHref: "#preise",
 } as const;
@@ -171,7 +172,7 @@ export const lokaleSeoProcessContent = {
 
 export const lokaleSeoProcessCta = {
   label: "SEO-Erstgespräch vereinbaren",
-  href: "/kontakt?thema=lokale-seo",
+  href: contactLeistungOnly("seo", "lokale-seo"),
 } as const;
 
 export const lokaleSeoFaqSection = {
@@ -267,7 +268,7 @@ export const lokaleSeoContact = {
   title: "Wie sichtbar ist Ihr Unternehmen bei Google?",
   lead: "Lassen Sie uns gemeinsam besprechen, welche Möglichkeiten Ihre Website bietet und welche SEO-Maßnahmen für Ihren Betrieb sinnvoll sind.",
   primaryLabel: "Kostenloses SEO-Erstgespräch",
-  primaryHref: "/kontakt?thema=lokale-seo",
+  primaryHref: contactLeistungOnly("seo", "lokale-seo"),
   whatsappLabel: "Per WhatsApp schreiben",
   trust: "Unverbindlich · Persönlich · Keine Ranking-Garantien",
 } as const;

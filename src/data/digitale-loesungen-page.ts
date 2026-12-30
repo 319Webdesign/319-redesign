@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/ui/FaqAccordion";
+import { contactLeistungOnly } from "@/lib/build-contact-url";
 import type { HomeProcessSectionContent } from "@/components/home/HomeProcessSection";
 import type { ServiceAboutContent } from "@/components/service/ServiceAboutSection";
 import { digitalSolutionPricing, inquiries, mailtoHref } from "@/data/offers";
@@ -23,7 +24,7 @@ export const digitaleLoesungenPageHero = {
   lead: "Ich entwickle individuelle Webanwendungen, Automatisierungen und digitale Werkzeuge, die Ihre täglichen Arbeitsabläufe vereinfachen.",
   priceHint: "Individuelle digitale Lösungen ab 290 €",
   primaryCta: "Projekt besprechen",
-  primaryHref: "/kontakt?thema=digitale-loesungen",
+  primaryHref: contactLeistungOnly("digitale-loesungen", "digitale-loesungen"),
   secondaryCta: "Lösungen entdecken",
   secondaryHref: "#loesungen",
 } as const;
@@ -160,7 +161,7 @@ export const digitaleOsSection = {
   disclaimer:
     "Internes Eigenprojekt, kein öffentliches Produkt. Dargestellte Daten sind Beispieldaten.",
   ctaLabel: "Ähnliche Lösung besprechen",
-  ctaHref: mailtoHref(inquiries.digitalOs),
+  ctaHref: contactLeistungOnly("digitale-loesungen", "digitale-loesungen"),
 } as const;
 
 export const digitaleAutomationSection = {
@@ -197,7 +198,7 @@ export const digitalePricingSection = {
   title: "Was kostet eine individuelle digitale Lösung?",
   lead: "Der Preis richtet sich nach dem Funktionsumfang, den benötigten Schnittstellen und den technischen Anforderungen Ihres Projekts.",
   ctaLabel: "Individuelles Angebot anfragen",
-  ctaHref: mailtoHref(inquiries.digital),
+  ctaHref: contactLeistungOnly("digitale-loesungen", "digitale-loesungen"),
 } as const;
 
 /** Für die Preisliste – Reihenfolge wie Spezifikation */
@@ -338,7 +339,7 @@ export const digitaleContact = {
   title: "Welche Aufgabe würden Sie gerne vereinfachen?",
   lead: "Erzählen Sie mir von Ihrem Arbeitsalltag und Ihren Herausforderungen. Gemeinsam prüfen wir, welche digitale Lösung für Ihr Unternehmen sinnvoll ist.",
   primaryLabel: "Kostenloses Erstgespräch",
-  primaryHref: "/kontakt?thema=digitale-loesungen",
+  primaryHref: contactLeistungOnly("digitale-loesungen", "digitale-loesungen"),
   whatsappLabel: "Per WhatsApp schreiben",
   trust: "Unverbindlich · Persönlich · Individuell abgestimmt",
 } as const;

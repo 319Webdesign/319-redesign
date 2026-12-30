@@ -1,6 +1,10 @@
 import type { FaqItem } from "@/components/ui/FaqAccordion";
 import { homePricingPackages } from "@/data/home-page";
 import { websitePackages } from "@/data/offers";
+import {
+  contactLeistungOnly,
+  contactWebdesignPaket,
+} from "@/lib/build-contact-url";
 
 export const webdesignPageHero = {
   eyebrow: "Webdesign",
@@ -8,7 +12,7 @@ export const webdesignPageHero = {
   lead: "Ich erstelle individuelle Websites für Handwerksbetriebe und Unternehmen in Darmstadt und Rhein-Main. Persönlich betreut, für Google optimiert und zum transparenten Festpreis.",
   priceHint: "Landingpages ab 890 € · Firmenwebsites ab 1.340 €",
   primaryCta: "Kostenloses Erstgespräch",
-  primaryHref: "/kontakt",
+  primaryHref: contactLeistungOnly("webdesign", "webdesign"),
   secondaryCta: "Pakete & Preise ansehen",
   secondaryHref: "#preise",
 } as const;
@@ -182,7 +186,8 @@ export const webdesignPricingPackages = homePricingPackages.map((pkg) => ({
     ...pkg,
     inquiry: inquiryByPackageId[pkg.id],
     ctaLabel: "Unverbindlich anfragen",
-    href: "/kontakt",
+    href: contactWebdesignPaket(pkg.id, "webdesign"),
+    inquiryHref: contactWebdesignPaket(pkg.id, "webdesign"),
   }));
 
 export const webdesignAbout = {

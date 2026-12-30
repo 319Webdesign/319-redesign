@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { contactQuelleOnly } from "@/lib/build-contact-url";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -95,7 +96,7 @@ export function ServicesSection() {
             </p>
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <Button
-                href="/kontakt"
+                href={contactQuelleOnly("startseite")}
                 variant="primary"
                 size="md"
                 className="hover:-translate-y-0.5"

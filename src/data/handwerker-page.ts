@@ -4,6 +4,10 @@ import type { ServiceFeatureContent } from "@/data/webdesign-page";
 import { clientLogos } from "@/data/clients";
 import { homePricingPackages } from "@/data/home-page";
 import { inquiries } from "@/data/offers";
+import {
+  contactLeistungOnly,
+  contactWebdesignPaket,
+} from "@/lib/build-contact-url";
 
 export const handwerkerPageHero = {
   eyebrow: "Webdesign für Handwerker",
@@ -14,7 +18,7 @@ export const handwerkerPageHero = {
     "Persönliche Betreuung aus Trebur für Darmstadt und das Rhein-Main-Gebiet.",
   priceHint: "Individuelle Website ab 890 €",
   primaryCta: "Kostenloses Erstgespräch",
-  primaryHref: "/kontakt?thema=neue-website",
+  primaryHref: contactLeistungOnly("webdesign", "handwerker"),
   secondaryCta: "Handwerker-Projekte ansehen",
   secondaryHref: "#referenzen",
 } as const;
@@ -193,7 +197,7 @@ export const handwerkerCareerSection = {
   ],
   note: "Ein umfangreicher Karrierebereich ist eine optionale Zusatzleistung – je nach Umfang im Paket Business oder separat vereinbart.",
   ctaLabel: "Karriereseite besprechen",
-  ctaHref: "/kontakt?thema=neue-website",
+  ctaHref: contactLeistungOnly("webdesign", "handwerker"),
   image: {
     src: "/portfolio/mobile/mager.webp",
     alt: "Karrierebereich und digitales Bewerbungsformular auf der Website von Elektrotechnik Mager",
@@ -277,7 +281,8 @@ export const handwerkerPricingPackages = homePricingPackages.map((pkg) => ({
   image: handwerkerPackageImages[pkg.id],
   inquiry: inquiries.handwerker,
   ctaLabel: "Unverbindlich anfragen",
-  href: "/kontakt?thema=neue-website",
+  href: contactWebdesignPaket(pkg.id, "handwerker"),
+  inquiryHref: contactWebdesignPaket(pkg.id, "handwerker"),
 }));
 
 export const handwerkerPricingExtras = [
@@ -313,7 +318,7 @@ export const handwerkerProcessContent = {
 
 export const handwerkerProcessCta = {
   label: "Kostenloses Erstgespräch",
-  href: "/kontakt?thema=neue-website",
+  href: contactLeistungOnly("webdesign", "handwerker"),
 } as const;
 
 export const handwerkerAbout = {
@@ -425,7 +430,7 @@ export const handwerkerContact = {
   title: "Zeigen Sie online, was Ihr Handwerk ausmacht.",
   lead: "Lassen Sie uns gemeinsam besprechen, welche Website zu Ihrem Betrieb, Ihren Leistungen und Ihrem Budget passt.",
   primaryLabel: "Kostenloses Erstgespräch",
-  primaryHref: "/kontakt?thema=neue-website",
+  primaryHref: contactLeistungOnly("webdesign", "handwerker"),
   whatsappLabel: "Per WhatsApp schreiben",
   trust: "Unverbindlich · Persönlich · Transparente Festpreise",
 } as const;

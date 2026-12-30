@@ -4,6 +4,10 @@ import type { ServiceFeatureContent } from "@/data/webdesign-page";
 import { clientLogos } from "@/data/clients";
 import { homePricingPackages } from "@/data/home-page";
 import { inquiries } from "@/data/offers";
+import {
+  contactLeistungOnly,
+  contactWebdesignPaket,
+} from "@/lib/build-contact-url";
 
 export const immobilienmaklerPageHero = {
   eyebrow: "Webdesign für Immobilienmakler",
@@ -11,7 +15,7 @@ export const immobilienmaklerPageHero = {
   titleLines: ["Immobilien präsentieren.", "Eigentümer überzeugen."],
   lead: "Ich erstelle individuelle Websites für Immobilienmakler, die ihre Objekte hochwertig präsentieren, neue Eigentümer erreichen und regional besser gefunden werden möchten.",
   primaryCta: "Kostenloses Erstgespräch",
-  primaryHref: "/kontakt?thema=neue-website",
+  primaryHref: contactLeistungOnly("webdesign", "immobilienmakler"),
   secondaryCta: "Referenz ansehen",
   secondaryHref: "#referenz",
 } as const;
@@ -173,7 +177,7 @@ export const immobilienmaklerSoftwareSection = {
   disclaimer:
     "Die technische Umsetzung und mögliche zusätzliche Lizenzkosten hängen von Ihrer eingesetzten Software ab.",
   ctaLabel: "Softwareanbindung besprechen",
-  ctaHref: "/kontakt?thema=neue-website",
+  ctaHref: contactLeistungOnly("webdesign", "immobilienmakler"),
 } as const;
 
 export const immobilienmaklerPricingSection = {
@@ -243,7 +247,8 @@ export const immobilienmaklerPricingPackages = homePricingPackages.map(
     image: immobilienPackageImages[pkg.id],
     inquiry: inquiries.immobilien,
     ctaLabel: "Unverbindlich anfragen",
-    href: "/kontakt?thema=neue-website",
+    href: contactWebdesignPaket(pkg.id, "immobilienmakler"),
+    inquiryHref: contactWebdesignPaket(pkg.id, "immobilienmakler"),
   }),
 );
 
@@ -280,7 +285,7 @@ export const immobilienmaklerProcessContent = {
 
 export const immobilienmaklerProcessCta = {
   label: "Kostenloses Erstgespräch",
-  href: "/kontakt?thema=neue-website",
+  href: contactLeistungOnly("webdesign", "immobilienmakler"),
 } as const;
 
 export const immobilienmaklerAbout = {
@@ -391,7 +396,7 @@ export const immobilienmaklerContact = {
   title: "Bereit für Ihren neuen digitalen Immobilienauftritt?",
   lead: "Erzählen Sie mir von Ihrem Büro, Ihrer Maklersoftware und Ihren Zielen. Gemeinsam klären wir, welcher Umfang passt.",
   primaryLabel: "Kostenloses Erstgespräch",
-  primaryHref: "/kontakt?thema=neue-website",
+  primaryHref: contactLeistungOnly("webdesign", "immobilienmakler"),
   whatsappLabel: "Per WhatsApp schreiben",
   trust: "Unverbindlich · Persönlich · Transparente Festpreise",
 } as const;

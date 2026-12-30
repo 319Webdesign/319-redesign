@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { contactQuelleOnly } from "@/lib/build-contact-url";
 import { homeContactContent } from "@/data/home-page";
 import { siteConfig } from "@/data/site";
 import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
@@ -41,7 +42,7 @@ export function HomeContactSection() {
 
           <div className="hero-home-ctas mx-auto mt-8 flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-4">
             <Button
-              href="/kontakt"
+              href={contactQuelleOnly("startseite")}
               variant="primary"
               size="md"
               className="hero-home-cta group w-full shrink-0 sm:w-auto"

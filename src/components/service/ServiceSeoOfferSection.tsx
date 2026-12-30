@@ -1,7 +1,8 @@
 import { HomeSectionHeader } from "@/components/home/HomeSectionHeader";
 import { PackageNotes } from "@/components/offers/PackageNotes";
 import { Button } from "@/components/ui/Button";
-import { seoOffer, seoPriceLabel, mailtoHref } from "@/data/offers";
+import { seoOffer, seoPriceLabel } from "@/data/offers";
+import { contactLeistungOnly } from "@/lib/build-contact-url";
 import type { OfferInquiry } from "@/data/offers";
 import { cn } from "@/lib/cn";
 import { ArrowRight, Check } from "lucide-react";
@@ -63,7 +64,7 @@ export function ServiceSeoOfferSection({
           </ul>
           <p className="border-t border-border px-6 py-6 sm:px-8">
             <Button
-              href={mailtoHref(inquiry)}
+              href={contactLeistungOnly("seo", "lokale-seo")}
               variant="primary"
               size="md"
               className="hero-home-cta group w-full sm:w-auto"

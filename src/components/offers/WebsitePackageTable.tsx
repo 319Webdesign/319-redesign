@@ -1,12 +1,12 @@
 import { Button } from "@/components/ui/Button";
 import {
   inquiryCtaLabel,
-  mailtoHref,
   websitePackageComparison,
   websitePackages,
   type WebsitePackageCell,
   type WebsitePackageId,
 } from "@/data/offers";
+import { contactWebdesignPaket } from "@/lib/build-contact-url";
 import { cn } from "@/lib/cn";
 import { Check, Minus } from "lucide-react";
 
@@ -119,7 +119,7 @@ export function WebsitePackageTable({
                   className={`${packageDivider} px-3 py-4 text-center sm:px-4`}
                 >
                   <Button
-                    href={mailtoHref(item.inquiry)}
+                    href={contactWebdesignPaket(item.id, "webdesign")}
                     variant="primary"
                     size="sm"
                     className="h-auto min-h-10 w-full whitespace-normal px-3 py-2 text-sm leading-tight sm:min-h-12"

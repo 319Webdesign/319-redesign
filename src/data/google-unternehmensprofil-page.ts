@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/ui/FaqAccordion";
+import { contactLeistungOnly } from "@/lib/build-contact-url";
 import type { HomeProcessSectionContent } from "@/components/home/HomeProcessSection";
 import type { ServiceFeatureContent } from "@/data/webdesign-page";
 import { googleProfilPackages, mailtoHref } from "@/data/offers";
@@ -20,7 +21,7 @@ export const googleProfilPageHero = {
   lead: "Ich erstelle und optimiere Ihr Google Unternehmensprofil, damit potenzielle Kunden Ihren Betrieb bei Google und Google Maps leichter entdecken und kontaktieren können.",
   priceHint: "Einrichtung und Optimierung für 199 € einmalig.",
   primaryCta: "Unternehmensprofil anfragen",
-  primaryHref: "/kontakt?thema=google-unternehmensprofil",
+  primaryHref: contactLeistungOnly("seo", "google-unternehmensprofil"),
   secondaryCta: "Leistungen & Preise",
   secondaryHref: "#preise",
 } as const;
@@ -243,7 +244,7 @@ export const googleProfilProcessContent = {
 
 export const googleProfilProcessCta = {
   label: "Erstgespräch vereinbaren",
-  href: "/kontakt?thema=google-unternehmensprofil",
+  href: contactLeistungOnly("seo", "google-unternehmensprofil"),
 } as const;
 
 export const googleProfilFaqSection = {
@@ -314,7 +315,7 @@ export const googleProfilContact = {
   title: "Wie präsentiert sich Ihr Betrieb bei Google?",
   lead: "Lassen Sie uns gemeinsam prüfen, welche Möglichkeiten Ihr Google Unternehmensprofil bietet.",
   primaryLabel: "Kostenloses Erstgespräch",
-  primaryHref: "/kontakt?thema=google-unternehmensprofil",
+  primaryHref: contactLeistungOnly("seo", "google-unternehmensprofil"),
   whatsappLabel: "Per WhatsApp schreiben",
   trust: "Unverbindlich · Persönlich · Ohne Ranking-Versprechen",
 } as const;

@@ -1,4 +1,5 @@
 import { getProjectDevicePreview } from "@/data/portfolio-device-assets";
+import { contactQuelleOnly } from "@/lib/build-contact-url";
 import { getProjectBySlug } from "@/data/projects";
 
 export const ueberMichMeta = {
@@ -19,7 +20,7 @@ export const ueberMichHero = {
   titleLine2: "Ihr Webdesigner aus Trebur.",
   lead: "Ich unterstütze Handwerksbetriebe und regionale Unternehmen dabei, sich online professionell zu präsentieren. Von der ersten Idee bis zur fertigen Website haben Sie bei mir einen festen Ansprechpartner.",
   primaryCta: "Kostenloses Erstgespräch",
-  primaryHref: "/kontakt",
+  primaryHref: contactQuelleOnly("ueber-mich"),
   secondaryCta: "Meine Projekte ansehen",
   secondaryHref: "/portfolio",
   portrait: {
@@ -155,7 +156,7 @@ export const ueberMichContact = {
   title: "Lernen wir uns kennen.",
   lead: "Erzählen Sie mir von Ihrem Unternehmen und Ihren Ideen. In einem kostenlosen Erstgespräch finden wir gemeinsam heraus, wie ich Sie unterstützen kann.",
   primaryLabel: "Kostenloses Erstgespräch",
-  primaryHref: "/kontakt",
+  primaryHref: contactQuelleOnly("ueber-mich"),
   whatsappLabel: "Per WhatsApp schreiben",
   trust: "Unverbindlich · Persönlich · Transparente Festpreise",
 } as const;

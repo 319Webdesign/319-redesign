@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import { contactQuelleOnly } from "@/lib/build-contact-url";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { whyPoints } from "@/data/site";
@@ -75,7 +76,7 @@ export function WhySection() {
 
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:justify-center">
               <Button
-                href="/kontakt"
+                href={contactQuelleOnly("startseite")}
                 variant="primary"
                 size="md"
                 className="hover:-translate-y-0.5"

@@ -1,48 +1,194 @@
-import { HeroBackdrop } from "@/components/home/HeroBackdrop";
+import { HeroGoogleRating } from "@/components/home/HeroGoogleRating";
+import { HomeSectionHeader } from "@/components/home/HomeSectionHeader";
 import { ContactForm } from "@/components/kontakt/ContactForm";
 import { SiteShell } from "@/components/layout/SiteShell";
-import { InquiryActions } from "@/components/offers/InquiryActions";
+import { Button } from "@/components/ui/Button";
+import { FaqAccordion } from "@/components/ui/FaqAccordion";
+import { Testimonial } from "@/components/ui/Testimonial";
 import {
-  Button,
-  FaqAccordion,
-  Reveal,
-  SectionHeader,
-} from "@/components/ui";
+  homeReferenceProjects,
+  resolveHomeReferenceSlides,
+} from "@/data/home-references";
 import {
   kontaktClosing,
   kontaktFaq,
   kontaktHero,
   kontaktNextSteps,
   kontaktPerson,
-  kontaktUnsure,
+  kontaktTestimonialsSection,
+  type KontaktFormPrefill,
 } from "@/data/kontakt";
 import { inquiries, inquiryEmail } from "@/data/offers";
 import { siteConfig } from "@/data/site";
-import { Check, Mail, MessageCircle, Phone } from "lucide-react";
+import type { GoogleReviewsResponse } from "@/lib/google-reviews";
+import { cn } from "@/lib/cn";
+import {
+  Check,
+  ClipboardList,
+  FileText,
+  Mail,
+  MessagesSquare,
+  Phone,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+const nextStepIcons = [ClipboardList, MessagesSquare, FileText] as const;
+
+function WhatsAppIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden
+    >
+      <path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.68-2.08-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.8h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.7.97.99-3.61-.24-.37a9.78 9.78 0 0 1-1.5-5.22c0-5.4 4.4-9.8 9.82-9.8a9.73 9.73 0 0 1 6.93 2.87 9.73 9.73 0 0 1 2.87 6.93c0 5.41-4.4 9.81-9.81 9.81m8.35-18.16A11.78 11.78 0 0 0 12.04 0C5.47 0 .12 5.35.12 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.9 11.9 0 0 0 5.74 1.46h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.5-8.42" />
+    </svg>
+  );
+}
+
+function KontaktHeroIntro({ compact }: { compact?: boolean }) {
+  return (
+  <div>
+    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
+      {kontaktHero.eyebrow}
+    </p>
+    <h1
+      className={cn(
+        "mt-3 font-display font-medium leading-[1.12] tracking-tight text-white",
+        compact
+          ? "text-[1.625rem] sm:text-3xl"
+          : "text-[2rem] sm:text-4xl lg:text-[2.75rem]",
+      )}
+    >
+      {kontaktHero.headlineLine1}
+      <br />
+      {kontaktHero.headlineLine2}
+    </h1>
+    <p
+      className={cn(
+        "mt-4 leading-relaxed text-white/78",
+        compact ? "text-base" : "max-w-xl text-base sm:text-lg",
+      )}
+    >
+      {kontaktHero.lead}
+    </p>
+  </div>
+  );
+}
+
+function KontaktPersonBlock() {
+  const whatsappHref = `${siteConfig.whatsappHref}?text=${encodeURIComponent(inquiries.allgemein.whatsappText)}`;
+  const link = "text-white transition-motion hover:text-cta";
+
+  return (
+    <div className="text-white">
+      <div className="flex items-center gap-4">
+        <div className="relative size-[4.5rem] shrink-0 overflow-hidden rounded-full ring-2 ring-white/20 sm:size-[5.25rem]">
+          <Image
+            src={kontaktPerson.portrait.src}
+            alt={kontaktPerson.portrait.alt}
+            fill
+            sizes="88px"
+            className="object-cover object-top"
+          />
+        </div>
+        <div>
+          <p className="font-display text-lg font-medium tracking-tight text-white">
+            {kontaktPerson.name}
+          </p>
+          <p className="text-sm text-white/70">{kontaktPerson.role}</p>
+        </div>
+      </div>
+
+      <ul className="mt-6 space-y-3 text-sm text-white sm:text-base">
+        <li>
+          <a
+            href={siteConfig.phoneHref}
+            className={cn("inline-flex min-h-11 items-center gap-3 font-medium", link)}
+          >
+            <Phone className="size-[1.125rem] shrink-0 opacity-90" aria-hidden />
+            {siteConfig.phone}
+          </a>
+        </li>
+        <li>
+          <a
+            href={`mailto:${inquiryEmail}`}
+            className={cn("inline-flex min-h-11 items-center gap-3 break-all font-medium", link)}
+          >
+            <Mail className="size-[1.125rem] shrink-0 opacity-90" aria-hidden />
+            {inquiryEmail}
+          </a>
+        </li>
+        <li>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn("inline-flex min-h-11 items-center gap-3 font-medium", link)}
+          >
+            <WhatsAppIcon className="size-[1.125rem] shrink-0 text-[#25D366]" />
+            WhatsApp
+          </a>
+        </li>
+      </ul>
+
+      <ul className="mt-6 space-y-2.5">
+        {kontaktHero.trust.map((item) => (
+          <li
+            key={item}
+            className="flex items-center gap-2.5 text-sm text-white/85 sm:text-[0.9375rem]"
+          >
+            <Check
+              className="size-4 shrink-0 text-cta"
+              strokeWidth={2.5}
+              aria-hidden
+            />
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function KontaktPage({
-  formHeadline,
-  formLead,
-  messagePlaceholder,
-  websiteLabel,
+  reviewsData,
+  formPrefill,
 }: {
-  formHeadline?: string;
-  formLead?: string;
-  messagePlaceholder?: string;
-  websiteLabel?: string;
-} = {}) {
+  reviewsData: GoogleReviewsResponse;
+  formPrefill: KontaktFormPrefill;
+}) {
+  const { slides: referenceSlides } = resolveHomeReferenceSlides(
+    reviewsData.reviews,
+  );
+  const testimonialSlides = homeReferenceProjects
+    .map((config) => {
+      const match = referenceSlides.find((slide) => slide.id === config.id);
+      return match ? { config, review: match.review } : null;
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+
+  const whatsappHref = `${siteConfig.whatsappHref}?text=${encodeURIComponent(inquiries.allgemein.whatsappText)}`;
+
   return (
     <SiteShell>
       <main>
-        {/* 01 Hero */}
-        <section className="relative min-h-[min(85vh,52rem)] overflow-hidden border-b border-border">
-          <HeroBackdrop />
-          <div className="relative mx-auto flex min-h-[min(85vh,52rem)] max-w-6xl flex-col justify-center px-6 py-20 sm:px-8 sm:py-28">
+        <section className="relative overflow-hidden border-b border-white/10">
+          <div
+            className="hero-home-bg pointer-events-none absolute inset-0 z-0"
+            aria-hidden
+          />
+          <div
+            className="hero-home-glow pointer-events-none absolute inset-0 z-0"
+            aria-hidden
+          />
+
+          <div className="site-container relative z-10 py-8 md:py-10 lg:py-12">
             <nav
               aria-label="Brotkrumen"
-              className="mb-8 text-sm text-white/55 sm:mb-10"
+              className="text-sm text-white/55"
             >
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
@@ -58,323 +204,170 @@ export function KontaktPage({
               </ol>
             </nav>
 
-            <div className="text-center md:text-left">
-            <Reveal variant="fade">
-              <p className="text-sm font-medium uppercase tracking-[0.14em] text-white/70">
-                {kontaktHero.eyebrow}
-              </p>
-            </Reveal>
-            <Reveal variant="slide" delay={0.05}>
-              <h1 className="mt-4 max-w-3xl text-balance font-display text-[2rem] font-medium leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-5xl">
-                {kontaktHero.headline}
-              </h1>
-            </Reveal>
-            <Reveal variant="slide" delay={0.1}>
-              <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/75 sm:text-xl md:mx-0">
-                {kontaktHero.lead}
-              </p>
-            </Reveal>
-            <Reveal variant="slide" delay={0.12}>
-              <div className="mt-8">
-                <InquiryActions inquiry={inquiries.allgemein} tone="dark" />
+            <div className="mt-6 flex flex-col lg:mt-8 lg:grid lg:grid-cols-[minmax(0,0.45fr)_minmax(0,0.55fr)] lg:items-start lg:gap-8 xl:gap-10">
+              <div className="order-1 lg:hidden">
+                <KontaktHeroIntro compact />
               </div>
-            </Reveal>
-            <Reveal variant="fade" delay={0.14}>
-              <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm font-medium text-white/70 sm:text-base md:justify-start">
-                {kontaktHero.trust.map((item, index) => (
-                  <li key={item} className="flex items-center gap-3">
-                    {index > 0 ? (
-                      <span className="text-white/35 select-none" aria-hidden>
-                        ·
-                      </span>
-                    ) : null}
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+
+              <div className="order-2 mt-6 lg:order-none lg:col-start-2 lg:row-span-2 lg:mt-0 lg:row-start-1 lg:sticky lg:top-24">
+                <ContactForm
+                  key={`${formPrefill.initialServices.join("-")}-${formPrefill.paket?.id ?? ""}-${formPrefill.quelle ?? ""}`}
+                  initialServices={formPrefill.initialServices}
+                  campaignDetail={formPrefill.campaignDetail}
+                  messagePlaceholder={formPrefill.messagePlaceholder}
+                  initialPaket={formPrefill.paket}
+                  quelle={formPrefill.quelle}
+                  leistungParam={formPrefill.leistungParam}
+                />
+              </div>
+
+              <div className="order-3 mt-10 hidden space-y-6 lg:order-none lg:col-start-1 lg:row-start-1 lg:block">
+                <div className="hero-home-rating">
+                  <HeroGoogleRating prefetched={reviewsData} />
+                </div>
+                <KontaktHeroIntro />
+              </div>
+
+              <div className="order-3 mt-10 lg:order-none lg:col-start-1 lg:row-start-2 lg:mt-5">
+                <KontaktPersonBlock />
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 02 + 03 Person + Formular */}
-        <section className="border-b border-border bg-bg" id="anfrage">
-          <div className="mx-auto grid max-w-6xl gap-12 px-6 py-14 sm:px-8 sm:py-20 lg:grid-cols-12 lg:gap-14 lg:py-24">
-            {/* Formular zuerst auf Mobile */}
-            <div className="order-1 lg:order-2 lg:col-span-7">
-              <Reveal variant="slide">
-                <ContactForm
-                  headline={formHeadline}
-                  lead={formLead}
-                  messagePlaceholder={messagePlaceholder}
-                  websiteLabel={websiteLabel}
-                />
-              </Reveal>
-            </div>
+        <section className="border-b border-border bg-white">
+          <div className="site-container py-10 md:py-12 lg:py-14">
+            <HomeSectionHeader
+              eyebrow={kontaktNextSteps.eyebrow}
+              title={kontaktNextSteps.title}
+            />
+            <ul className="mt-8 grid list-none gap-0 lg:mt-10 lg:grid-cols-3 lg:divide-x lg:divide-border">
+              {kontaktNextSteps.steps.map((step, index) => {
+                const Icon = nextStepIcons[index] ?? ClipboardList;
+                return (
+                  <li
+                    key={step.number}
+                    className={cn(
+                      "border-b border-border py-7 last:border-b-0 lg:border-b-0 lg:py-0",
+                      index === 0 && "lg:pr-8 xl:pr-10",
+                      index === 1 && "lg:px-8 xl:px-10",
+                      index === 2 && "lg:pl-8 xl:pl-10",
+                    )}
+                  >
+                    <p className="text-xs font-semibold tabular-nums tracking-[0.12em] text-ink-subtle">
+                      {step.number}
+                    </p>
+                    <Icon
+                      className="mt-4 size-8 stroke-[1.5] text-brand-dark"
+                      aria-hidden
+                    />
+                    <h3 className="mt-3 font-display text-lg font-semibold tracking-tight text-brand-dark sm:text-xl">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-[0.9375rem]">
+                      {step.text}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
 
-            {/* Ansprechpartner */}
-            <aside className="order-2 lg:order-1 lg:col-span-5">
-              <Reveal variant="slide" delay={0.05}>
-                <div className="lg:sticky lg:top-28">
-                  <div className="relative mx-auto aspect-[4/5] w-full max-w-[220px] overflow-hidden rounded-lg sm:max-w-[260px] lg:mx-0 lg:max-w-[280px]">
-                    <Image
-                      src={kontaktPerson.image.src}
-                      alt={kontaktPerson.image.alt}
-                      fill
-                      sizes="(max-width: 1024px) 260px, 280px"
-                      className="object-cover object-top"
+        {testimonialSlides.length > 0 ? (
+          <section className="border-b border-border bg-[#F7F8FA]">
+            <div className="site-container py-10 md:py-12 lg:py-14">
+              <h2 className="max-w-3xl font-display text-[1.75rem] font-medium leading-[1.12] tracking-tight text-brand-dark sm:text-[2.25rem]">
+                {kontaktTestimonialsSection.title}
+              </h2>
+              <div className="mt-8 grid gap-6 lg:grid-cols-3 lg:items-stretch">
+                {testimonialSlides.map(({ config, review }) => (
+                  <div
+                    key={config.id}
+                    className="flex h-full min-h-0 rounded-2xl border border-border/80 bg-white p-6 shadow-[0_12px_32px_-24px_rgba(15,23,42,0.12)]"
+                  >
+                    <Testimonial
+                      quote={review.text?.trim() ?? ""}
+                      name={review.author_name}
+                      company={config.name}
+                      rating={review.rating}
+                      relativeTime={review.relative_time_description}
+                      photoUrl={review.profile_photo_url}
+                      collapseAt={200}
+                      cardLayout
+                      className="border-t-0 pt-0"
                     />
                   </div>
-
-                  <p className="mt-8 text-sm font-medium uppercase tracking-[0.12em] text-brand">
-                    {kontaktPerson.eyebrow}
-                  </p>
-                  <p className="mt-3 font-display text-2xl font-medium tracking-tight text-ink sm:text-3xl">
-                    {kontaktPerson.name}
-                  </p>
-                  <p className="mt-1 text-base text-ink-muted">
-                    {kontaktPerson.company}
-                  </p>
-                  <p className="mt-5 max-w-sm text-base leading-relaxed text-ink-muted">
-                    {kontaktPerson.text}
-                  </p>
-
-                  <div className="mt-8 space-y-4 border-t border-border pt-8">
-                    <div>
-                      <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink-subtle">
-                        Telefon
-                      </p>
-                      <a
-                        href={siteConfig.phoneHref}
-                        className="mt-1.5 inline-flex min-h-11 items-center gap-2 text-lg font-medium text-ink transition-motion hover:text-brand"
-                      >
-                        <Phone className="size-4 shrink-0 text-brand" aria-hidden />
-                        {kontaktPerson.phoneDisplay}
-                      </a>
-                    </div>
-                    <div>
-                      <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink-subtle">
-                        E-Mail
-                      </p>
-                      <a
-                        href={`mailto:${inquiryEmail}`}
-                        className="mt-1.5 inline-flex min-h-11 items-center gap-2 break-all text-base font-medium text-ink transition-motion hover:text-brand sm:text-lg"
-                      >
-                        <Mail className="size-4 shrink-0 text-brand" aria-hidden />
-                        {inquiryEmail}
-                      </a>
-                    </div>
-                    <div>
-                      <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink-subtle">
-                        WhatsApp
-                      </p>
-                      <a
-                        href={`${siteConfig.whatsappHref}?text=${encodeURIComponent(inquiries.allgemein.whatsappText)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-1.5 inline-flex min-h-11 items-center gap-2 text-lg font-medium text-ink transition-motion hover:text-brand"
-                      >
-                        <MessageCircle
-                          className="size-4 shrink-0 text-brand"
-                          aria-hidden
-                        />
-                        Nachricht senden
-                      </a>
-                    </div>
-                  </div>
-
-                  <ul className="mt-8 space-y-3">
-                    {kontaktPerson.trustItems.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-center gap-2.5 text-sm text-ink-muted sm:text-base"
-                      >
-                        <Check
-                          className="size-4 shrink-0 text-brand"
-                          strokeWidth={2.25}
-                          aria-hidden
-                        />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            </aside>
-          </div>
-        </section>
-
-        {/* 04 Noch nicht sicher */}
-        <section className="border-b border-border bg-bg">
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
-            <Reveal variant="slide">
-              <SectionHeader
-                eyebrow={kontaktUnsure.eyebrow}
-                title={kontaktUnsure.headline}
-                lead={kontaktUnsure.lead}
-              />
-            </Reveal>
-
-            <ul className="mt-14 sm:mt-16">
-              {kontaktUnsure.examples.map((example, index) => (
-                <Reveal
-                  key={example}
-                  variant="slide"
-                  delay={index * 0.03}
-                >
-                  <li className="border-t border-border py-5 font-display text-lg font-medium tracking-tight text-ink last:border-b last:pb-5 sm:py-6 sm:text-2xl sm:last:pb-6">
-                    {example}
-                  </li>
-                </Reveal>
-              ))}
-            </ul>
-
-            <Reveal variant="fade" delay={0.1}>
-              <p className="mt-12 max-w-xl font-display text-xl font-medium tracking-tight text-brand sm:text-2xl">
-                → {kontaktUnsure.closing}
-              </p>
-            </Reveal>
-
-            <Reveal variant="fade" delay={0.12}>
-              <p className="mt-8 text-base text-ink-muted">
-                Noch unsicher?{" "}
-                {kontaktUnsure.links.map((link, index) => (
-                  <span key={link.href}>
-                    {index > 0 ? " · " : null}
-                    <Link
-                      href={link.href}
-                      className="font-medium text-brand transition-colors hover:text-brand-dark"
-                    >
-                      {link.label}
-                    </Link>
-                  </span>
                 ))}
-              </p>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* 05 Was passiert nach der Anfrage */}
-        <section className="border-b border-border bg-bg-soft">
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
-            <Reveal variant="slide">
-              <SectionHeader
-                eyebrow={kontaktNextSteps.eyebrow}
-                title={kontaktNextSteps.headline}
-              />
-            </Reveal>
-
-            <ol className="mt-14 sm:mt-16">
-              {kontaktNextSteps.steps.map((step, index) => (
-                <Reveal
-                  key={step.number}
-                  variant="slide"
-                  delay={index * 0.04}
+              </div>
+              <p className="mt-8 text-center">
+                <Link
+                  href={siteConfig.googleMapsReviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
                 >
-                  <li>
-                    <div className="grid gap-3 border-t border-border py-8 sm:grid-cols-12 sm:gap-8 sm:py-10">
-                      <p className="font-display text-sm tabular-nums text-brand/45 sm:col-span-2">
-                        {step.number}
-                      </p>
-                      <div className="sm:col-span-4">
-                        <h3 className="font-display text-xl font-medium tracking-tight text-ink sm:text-2xl">
-                          {step.title}
-                        </h3>
-                      </div>
-                      <p className="text-base leading-relaxed text-ink-muted sm:col-span-6 sm:text-lg">
-                        {step.text}
-                      </p>
-                    </div>
-                  </li>
-                </Reveal>
-              ))}
-              <div className="border-t border-border" aria-hidden />
-            </ol>
-          </div>
-        </section>
-
-        {/* 06 FAQ */}
-        <section className="border-b border-border bg-bg">
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
-            <Reveal variant="slide">
-              <SectionHeader
-                eyebrow="Vor dem ersten Gespräch"
-                title="Du musst nicht perfekt vorbereitet sein."
-              />
-            </Reveal>
-            <Reveal variant="slide" delay={0.08}>
-              <div className="mt-12">
-                <FaqAccordion items={[...kontaktFaq]} />
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* 07 Alternative Kontaktaufnahme */}
-        <section className="bg-brand px-6 py-20 sm:px-10 sm:py-28">
-          <div className="mx-auto max-w-3xl text-center">
-            <Reveal variant="slide">
-              <h2 className="text-balance font-display text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-5xl">
-                {kontaktClosing.headline}
-              </h2>
-              <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/75 sm:text-xl">
-                {kontaktClosing.lead}
+                  {kontaktTestimonialsSection.googleLinkLabel} →
+                </Link>
               </p>
-            </Reveal>
+            </div>
+          </section>
+        ) : null}
 
-            <Reveal variant="slide" delay={0.06}>
-              <div className="mt-10 border-t border-white/15 pt-8">
-                <p className="font-display text-xl font-medium tracking-tight text-white sm:text-2xl">
-                  {kontaktPerson.name}
-                </p>
-                <dl className="mt-6 space-y-4">
-                  <div>
-                    <dt className="text-sm text-white/55">Telefon</dt>
-                    <dd>
-                      <a
-                        href={siteConfig.phoneHref}
-                        className="mt-1 inline-flex min-h-11 items-center justify-center text-lg font-medium text-white transition-motion hover:text-cta"
-                      >
-                        {kontaktPerson.phoneDisplay}
-                      </a>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-sm text-white/55">E-Mail</dt>
-                    <dd>
-                      <a
-                        href={`mailto:${inquiryEmail}`}
-                        className="mt-1 inline-flex min-h-11 items-center justify-center break-all text-lg font-medium text-white transition-motion hover:text-cta"
-                      >
-                        {inquiryEmail}
-                      </a>
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            </Reveal>
+        <section className="border-b border-border bg-white">
+          <div className="site-container py-10 md:py-12 lg:py-14">
+            <HomeSectionHeader
+              eyebrow="HÄUFIGE FRAGEN"
+              title="Vor unserem ersten Gespräch."
+            />
+            <div className="mt-8">
+              <FaqAccordion items={[...kontaktFaq]} />
+            </div>
+          </div>
+        </section>
 
-            <Reveal variant="slide" delay={0.1}>
-              <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:justify-center">
+        <section className="relative overflow-hidden border-b border-white/10 bg-brand">
+          <div
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(128deg,rgba(18,58,107,1)_0%,rgba(27,79,140,0.95)_42%,rgba(15,30,55,1)_100%)]"
+            aria-hidden
+          />
+          <div className="site-container relative z-10 py-10 md:py-12 lg:py-14">
+            <div className="mx-auto max-w-2xl text-center">
+              <h2 className="font-display text-2xl font-medium tracking-tight text-white sm:text-3xl">
+                {kontaktClosing.title}
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-white/75 sm:text-lg">
+                {kontaktClosing.text}
+              </p>
+              <p className="mt-5">
+                <a
+                  href={`mailto:${inquiryEmail}`}
+                  className="text-sm font-semibold text-white/90 underline decoration-white/35 underline-offset-4 hover:text-white"
+                >
+                  {inquiryEmail}
+                </a>
+              </p>
+              <div className="mx-auto mt-8 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
                 <Button
                   href={siteConfig.phoneHref}
                   variant="primary"
-                  size="lg"
-                  icon={<Phone className="size-5" aria-hidden />}
+                  size="md"
+                  className="hero-home-cta w-full sm:w-auto"
+                  icon={<Phone className="size-4" aria-hidden />}
                 >
                   {kontaktClosing.callCta}
                 </Button>
                 <Button
-                  href={`mailto:${inquiryEmail}`}
+                  href={whatsappHref}
                   variant="secondary"
-                  size="lg"
-                  icon={<Mail className="size-5" aria-hidden />}
-                  className="border-white/70 text-white hover:border-white hover:bg-white/10 hover:text-white"
+                  size="md"
+                  className="hero-home-cta w-full border-white/55 bg-transparent text-white hover:border-white hover:bg-white/10 hover:text-white sm:w-auto"
+                  icon={<WhatsAppIcon className="size-4 text-[#25D366]" />}
                 >
-                  {kontaktClosing.emailCta}
+                  {kontaktClosing.whatsappCta}
                 </Button>
               </div>
-            </Reveal>
+            </div>
           </div>
         </section>
       </main>

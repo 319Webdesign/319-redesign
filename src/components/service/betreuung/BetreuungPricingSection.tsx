@@ -1,7 +1,11 @@
 ﻿import { HomeSectionHeader } from "@/components/home/HomeSectionHeader";
 import { PackageNotes } from "@/components/offers/PackageNotes";
 import { Button } from "@/components/ui/Button";
-import { mailtoHref, maintenancePackageNotes } from "@/data/offers";
+import { maintenancePackageNotes } from "@/data/offers";
+import {
+  contactBetreuungPaket,
+  contactLeistungOnly,
+} from "@/lib/build-contact-url";
 import {
   betreuungAdHocOffer,
   betreuungContractDetails,
@@ -137,7 +141,7 @@ function MaintenancePackageCard({ pkg }: { pkg: Card }) {
           )}
         >
           <Button
-            href={mailtoHref(pkg.inquiry)}
+            href={contactBetreuungPaket(pkg.id, "betreuung")}
             variant="primary"
             size="md"
             className={cn(
@@ -279,7 +283,7 @@ export function BetreuungPricingSection() {
             </p>
             <p className="shrink-0 lg:justify-self-end">
               <Button
-                href={mailtoHref(adHoc.inquiry)}
+                href={contactLeistungOnly("betreuung", "betreuung")}
                 variant="secondary"
                 size="md"
                 className="group w-full rounded-full lg:w-auto"

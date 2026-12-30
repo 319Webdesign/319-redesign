@@ -21,6 +21,7 @@ export type PricingPackageCardData = {
   ctaLabel: string;
   href: string;
   inquiry?: OfferInquiry;
+  inquiryHref?: string;
 };
 
 export function PricingPackageCards({
@@ -89,7 +90,11 @@ export function PricingPackageCards({
               </ul>
 
               {ctaVariant === "inquiry" && pkg.inquiry ? (
-                <PricingCardCtaFooter mode="inquiry" inquiry={pkg.inquiry} />
+                <PricingCardCtaFooter
+                  mode="inquiry"
+                  inquiry={pkg.inquiry}
+                  inquiryHref={pkg.inquiryHref}
+                />
               ) : (
                 <PricingCardCtaFooter
                   mode="link"

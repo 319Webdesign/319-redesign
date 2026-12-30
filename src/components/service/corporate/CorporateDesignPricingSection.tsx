@@ -1,7 +1,7 @@
 import { HomeSectionHeader } from "@/components/home/HomeSectionHeader";
 import { PackageNotes } from "@/components/offers/PackageNotes";
 import { Button } from "@/components/ui/Button";
-import { mailtoHref } from "@/data/offers";
+import { buildContactUrl } from "@/lib/build-contact-url";
 import {
   CorporateBrandboardIllustration,
   CorporateLogoPresentation,
@@ -96,7 +96,11 @@ function CorporatePackageCard({ pkg }: { pkg: Pkg }) {
 
         <p className="mt-auto border-t border-border pt-6">
           <Button
-            href={mailtoHref(pkg.inquiry)}
+            href={buildContactUrl({
+              leistung: "corporate-design",
+              paket: pkg.id,
+              quelle: "corporate-design",
+            })}
             variant="primary"
             size="md"
             className="hero-home-cta group w-full max-w-none rounded-full"

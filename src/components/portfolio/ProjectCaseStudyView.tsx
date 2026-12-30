@@ -15,6 +15,8 @@ import {
 } from "@/data/projects";
 import type { GoogleReview } from "@/lib/google-reviews";
 import type { CaseStudyResultIcon } from "@/data/portfolio-case-study";
+import { portfolioProjectQuelle } from "@/data/contact-sources";
+import { buildContactUrl } from "@/lib/build-contact-url";
 import { cn } from "@/lib/cn";
 import {
   ArrowRight,
@@ -42,14 +44,18 @@ const resultIcons: Record<CaseStudyResultIcon, LucideIcon> = {
   products: Package,
 };
 
-const portfolioContact = {
-  title: "Sie möchten ein ähnliches Projekt umsetzen?",
-  lead: "Erzählen Sie mir von Ihrem Vorhaben. Gemeinsam finden wir eine Lösung, die zu Ihrem Unternehmen passt.",
-  primaryLabel: "Kostenloses Erstgespräch",
-  primaryHref: "/kontakt",
-  whatsappLabel: "Per WhatsApp schreiben",
-  trust: "Unverbindlich · Persönlich · Transparente Festpreise",
-} as const;
+function portfolioContactForProject(slug: string) {
+  return {
+    title: "Sie möchten ein ähnliches Projekt umsetzen?",
+    lead: "Erzählen Sie mir von Ihrem Vorhaben. Gemeinsam finden wir eine Lösung, die zu Ihrem Unternehmen passt.",
+    primaryLabel: "Kostenloses Erstgespräch",
+    primaryHref: buildContactUrl({
+      quelle: portfolioProjectQuelle(slug),
+    }),
+    whatsappLabel: "Per WhatsApp schreiben",
+    trust: "Unverbindlich · Persönlich · Transparente Festpreise",
+  } as const;
+}
 
 function resolveReview(
   reviews: GoogleReview[],
@@ -386,7 +392,7 @@ export function ProjectCaseStudyView({
         </div>
       </section>
 
-      <ServiceContactSection content={portfolioContact} />
+      <ServiceContactSection content={portfolioContactForProject(project.slug)} />
     </main>
   );
 }

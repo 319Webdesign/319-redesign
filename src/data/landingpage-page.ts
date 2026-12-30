@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/ui/FaqAccordion";
+import { buildContactUrl, contactWebdesignPaket } from "@/lib/build-contact-url";
 import type { HomeProcessSectionContent } from "@/components/home/HomeProcessSection";
 import type { ServiceFeatureContent } from "@/data/webdesign-page";
 import {
@@ -27,7 +28,7 @@ export const landingpagePageHero = {
   lead: "Ich erstelle professionelle Landingpages für Selbstständige und Unternehmen, die ihr Angebot verständlich präsentieren und gezielt neue Kunden gewinnen möchten.",
   priceHint: "Individuelle Landingpage ab 890 €",
   primaryCta: "Kostenloses Erstgespräch",
-  primaryHref: "/kontakt",
+  primaryHref: buildContactUrl({ leistung: "landingpage", quelle: "landingpage" }),
   secondaryCta: "Leistungsumfang ansehen",
   secondaryHref: "#leistungsumfang",
 } as const;

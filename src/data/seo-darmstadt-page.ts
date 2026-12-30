@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/ui/FaqAccordion";
+import { contactLeistungOnly } from "@/lib/build-contact-url";
 import type { ServiceAboutContent } from "@/components/service/ServiceAboutSection";
 import type { ServiceFeatureContent } from "@/data/webdesign-page";
 
@@ -19,7 +20,7 @@ export const seoDarmstadtPageHero = {
   lead: "Ich unterstütze Unternehmen und Handwerksbetriebe in Darmstadt dabei, ihre bestehende Website gezielt für relevante Suchanfragen zu verbessern.",
   priceHint: "Optimierung einer Leistungsseite ab 329 €",
   primaryCta: "SEO-Erstgespräch vereinbaren",
-  primaryHref: "/kontakt?thema=seo-darmstadt",
+  primaryHref: contactLeistungOnly("seo", "seo-darmstadt"),
   secondaryCta: "Leistungsumfang ansehen",
   secondaryHref: "#leistungsumfang",
 } as const;
@@ -240,7 +241,7 @@ export const seoDarmstadtContact = {
   title: "Welche Leistungsseite soll ich mir ansehen?",
   lead: "Schicken Sie mir den Link zu Ihrer Website und beschreiben Sie kurz, welche Seite ich für Darmstadt und Ihre Leistung überarbeiten soll.",
   primaryLabel: "SEO-Erstgespräch vereinbaren",
-  primaryHref: "/kontakt?thema=seo-darmstadt",
+  primaryHref: contactLeistungOnly("seo", "seo-darmstadt"),
   whatsappLabel: "Per WhatsApp schreiben",
   trust: "Unverbindlich · Persönlich · Ohne Ranking-Garantien",
 } as const;

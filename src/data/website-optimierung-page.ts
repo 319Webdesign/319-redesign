@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/ui/FaqAccordion";
+import { contactLeistungOnly } from "@/lib/build-contact-url";
 import type { HomeProcessSectionContent } from "@/components/home/HomeProcessSection";
 import type { ServiceAboutContent } from "@/components/service/ServiceAboutSection";
 import type { ServiceFeatureContent } from "@/data/webdesign-page";
@@ -8,7 +9,7 @@ export const websiteOptimierungPath = "/website-optimierung";
 export const websiteOptimierungTitle = "Bestehende Website verbessern";
 
 export const websiteOptimierungContactHref =
-  "/kontakt?thema=website-optimierung";
+  contactLeistungOnly("seo", "website-optimierung");
 
 export const websiteOptimierungMeta = {
   title: "Bestehende Website verbessern lassen | 319Webdesign",

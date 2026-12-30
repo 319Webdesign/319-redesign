@@ -1,11 +1,19 @@
 import { HomeSectionHeader } from "@/components/home/HomeSectionHeader";
 import { PackageNotes } from "@/components/offers/PackageNotes";
 import { Button } from "@/components/ui/Button";
-import { mailtoHref, seoPackageNotes, seoPackages, type SeoPackage } from "@/data/offers";
+import { seoPackageNotes, seoPackages, type SeoPackage } from "@/data/offers";
+import { contactSeoPaket } from "@/lib/build-contact-url";
+import type { ContactQuelle } from "@/data/contact-sources";
 import { cn } from "@/lib/cn";
 import { ArrowRight, Check } from "lucide-react";
 
-function SeoPackageCard({ pkg }: { pkg: SeoPackage }) {
+function SeoPackageCard({
+  pkg,
+  contactQuelle,
+}: {
+  pkg: SeoPackage;
+  contactQuelle: ContactQuelle;
+}) {
   const featured = pkg.featured === true;
 
   return (
@@ -118,7 +126,7 @@ function SeoPackageCard({ pkg }: { pkg: SeoPackage }) {
           )}
         >
           <Button
-            href={mailtoHref(pkg.inquiry)}
+            href={contactSeoPaket(pkg.id, contactQuelle)}
             variant="primary"
             size="md"
             className={cn(
@@ -147,11 +155,13 @@ export function ServiceSeoPricingSection({
   eyebrow,
   title,
   lead,
+  contactQuelle = "lokale-seo",
 }: {
   sectionId: string;
   eyebrow: string;
   title: string;
   lead: string;
+  contactQuelle?: ContactQuelle;
 }) {
   return (
     <section
@@ -170,7 +180,7 @@ export function ServiceSeoPricingSection({
         <ul className="mt-8 grid list-none gap-6 lg:mt-10 lg:grid-cols-3 lg:items-stretch lg:gap-7">
           {seoPackages.map((pkg) => (
             <li key={pkg.id}>
-              <SeoPackageCard pkg={pkg} />
+              <SeoPackageCard pkg={pkg} contactQuelle={contactQuelle} />
             </li>
           ))}
         </ul>

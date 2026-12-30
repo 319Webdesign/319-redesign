@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/ui/FaqAccordion";
+import { contactLeistungOnly } from "@/lib/build-contact-url";
 import type { HomeProcessSectionContent } from "@/components/home/HomeProcessSection";
 import type { ServiceAboutContent } from "@/components/service/ServiceAboutSection";
 import type { ServiceFeatureContent } from "@/data/webdesign-page";
@@ -24,7 +25,7 @@ export const webdesignDarmstadtPageHero = {
   lead: "Ich entwickle individuelle Websites für Handwerksbetriebe, Selbstständige und Unternehmen in Darmstadt und Umgebung. Persönlich betreut und mit transparenten Preisen.",
   priceHint: "Landingpages ab 890 € · Firmenwebsites ab 1.340 €",
   primaryCta: "Kostenloses Erstgespräch",
-  primaryHref: "/kontakt?thema=webdesign-darmstadt",
+  primaryHref: contactLeistungOnly("webdesign", "webdesign-darmstadt"),
   secondaryCta: "Referenzen ansehen",
   secondaryHref: "#referenzen",
 } as const;
@@ -206,7 +207,7 @@ export const webdesignDarmstadtProcessContent = {
 
 export const webdesignDarmstadtProcessCta = {
   label: "Kostenloses Erstgespräch",
-  href: "/kontakt?thema=webdesign-darmstadt",
+  href: contactLeistungOnly("webdesign", "webdesign-darmstadt"),
 } as const;
 
 export const webdesignDarmstadtAbout = {
@@ -304,7 +305,7 @@ export const webdesignDarmstadtContact = {
   title: "Bereit für Webdesign, das in Darmstadt wirkt?",
   lead: "Erzählen Sie mir von Ihrem Vorhaben. Wenn bereits eine Website existiert, reicht der Link dazu.",
   primaryLabel: "Kostenloses Erstgespräch",
-  primaryHref: "/kontakt?thema=webdesign-darmstadt",
+  primaryHref: contactLeistungOnly("webdesign", "webdesign-darmstadt"),
   whatsappLabel: "Per WhatsApp schreiben",
   trust: "Unverbindlich · Persönlich · Transparente Festpreise",
 } as const;

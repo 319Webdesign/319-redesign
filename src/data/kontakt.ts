@@ -1,56 +1,81 @@
+import {
+  resolveContactPaket,
+  type ResolvedContactPaket,
+} from "@/data/contact-packages";
+import { isValidContactQuelle } from "@/data/contact-sources";
+import {
+  isContactLeistung,
+  type ContactLeistung,
+} from "@/lib/build-contact-url";
+import {
+  firmenwebsitePriceLabel,
+  seoPriceLabel,
+  websiteEntryPriceLabel,
+} from "@/data/offers";
+
 export const kontaktMeta = {
   title: {
     absolute: "Kontakt & Projektanfrage | 319Webdesign",
   },
   description:
-    "Schreib Maik Schmidt direkt per E-Mail oder WhatsApp. Kurze Nachricht reicht für den ersten Kontakt zu Website, Relaunch oder SEO-Optimierung.",
+    "Projektanfrage an Maik Schmidt: kostenloses Erstgespräch für Webdesign, Relaunch und SEO in Darmstadt und Rhein-Main. Persönlich und unverbindlich.",
   ogTitle: "Kontakt & Projektanfrage | 319Webdesign",
   ogDescription:
-    "Schreib Maik Schmidt direkt per E-Mail oder WhatsApp. Kurze Nachricht reicht für den ersten Kontakt.",
+    "Projektanfrage an Maik Schmidt: kostenloses Erstgespräch für Webdesign, Relaunch und SEO. Persönlich und unverbindlich.",
   canonical: "/kontakt",
 } as const;
 
 export const kontaktHero = {
-  eyebrow: "Kontakt",
-  headline: "Schreib mir direkt zu deinem Vorhaben.",
-  lead: "Du planst eine neue Website, möchtest deinen bestehenden Auftritt verbessern oder eine Leistungsseite überarbeiten? Eine kurze Nachricht per E-Mail oder WhatsApp reicht für den ersten Kontakt.",
-  trust: ["Unverbindlich", "Persönlich", "Direkter Ansprechpartner"],
+  eyebrow: "KONTAKT",
+  headlineLine1: "Lassen Sie uns über",
+  headlineLine2: "Ihr Projekt sprechen.",
+  lead: "Ob neue Website, bessere Sichtbarkeit bei Google oder eine konkrete Idee für Ihr Unternehmen – erzählen Sie mir kurz von Ihrem Vorhaben. Ich melde mich persönlich bei Ihnen.",
+  trust: [
+    "Kostenloses Erstgespräch",
+    "Persönlicher Ansprechpartner",
+    "Unverbindliche Anfrage",
+  ],
 } as const;
 
 export const kontaktPerson = {
-  eyebrow: "Dein Ansprechpartner",
   name: "Maik Schmidt",
-  company: "319Webdesign",
-  text: "Deine Anfrage landet direkt bei mir. Ich schaue mir dein Vorhaben persönlich an und melde mich anschließend bei dir.",
-  image: {
+  role: "Inhaber von 319Webdesign",
+  portrait: {
     src: "/maik.webp",
-    alt: "Maik Schmidt – persönlicher Ansprechpartner bei 319Webdesign",
+    alt: "Porträt von Maik Schmidt, Inhaber von 319Webdesign",
   },
-  phoneDisplay: "+49 (0) 177 3236 454",
-  trustItems: [
-    "Unverbindliche Anfrage",
-    "Persönlicher Ansprechpartner",
-    "Individuelles Angebot",
-    "Klare Website-Pakete",
-  ],
 } as const;
 
-export const kontaktFormContent = {
-  headline: "Oder schreib kurz über das Formular.",
-  lead: "Name, E-Mail und eine kurze Nachricht reichen. Den Link zu deiner bestehenden Website kannst du optional angeben.",
-  submitLabel: "Nachricht senden",
-  submitNote: "Unverbindlich und ohne Verpflichtung.",
-  privacyNote: "Mit dem Absenden nimmst du die Datenschutzerklärung zur Kenntnis.",
-  privacyHref: "/datenschutz",
-  successTitle: "Danke für Ihre Anfrage.",
-  successText:
-    "Ich habe deine Nachricht erhalten und schaue mir dein Vorhaben persönlich an. Ich melde mich anschließend bei dir.",
-  successLinks: [
-    { label: "Zur Startseite", href: "/" },
-    { label: "Projekte ansehen", href: "/portfolio" },
-  ],
-} as const;
+/** Auswählbare Leistungs-Chips im Formular */
+export const kontaktServiceOptions = [
+  { id: "neue-website", label: "Neue Website" },
+  { id: "relaunch", label: "Website-Relaunch" },
+  { id: "seo", label: "Google & SEO" },
+  { id: "corporate-design", label: "Corporate Design" },
+  { id: "digitale-loesungen", label: "Digitale Lösungen" },
+  { id: "betreuung", label: "Betreuung & Wartung" },
+  { id: "unsicher", label: "Noch unsicher" },
+] as const;
 
+export type KontaktServiceId = (typeof kontaktServiceOptions)[number]["id"];
+
+const serviceIdSet = new Set<string>(
+  kontaktServiceOptions.map((option) => option.id),
+);
+
+export function isKontaktServiceId(
+  value: string,
+): value is KontaktServiceId {
+  return serviceIdSet.has(value);
+}
+
+export function kontaktServiceLabel(id: string): string {
+  return (
+    kontaktServiceOptions.find((option) => option.id === id)?.label ?? id
+  );
+}
+
+/** @deprecated Legacy-Themen – API-Validierung */
 export const kontaktTopics = [
   { id: "neue-website", label: "Neue Website" },
   { id: "redesign", label: "Bestehende Website / Redesign" },
@@ -64,94 +89,223 @@ export const kontaktTopics = [
 
 export type KontaktTopicId = (typeof kontaktTopics)[number]["id"];
 
+const topicIdSet = new Set<string>(kontaktTopics.map((topic) => topic.id));
+
 export function isKontaktTopicId(
   value: string | undefined,
 ): value is KontaktTopicId {
-  return kontaktTopics.some((topic) => topic.id === value);
+  return Boolean(value && topicIdSet.has(value));
 }
 
-export const kontaktUnsure = {
-  eyebrow: "Noch nicht sicher?",
-  headline: "Sie müssen noch nicht wissen, welche Lösung Sie brauchen.",
-  lead: "Beschreiben Sie einfach, was aktuell nicht funktioniert oder was Sie gerne verbessern möchten. Im ersten Gespräch schauen wir gemeinsam, welche Lösung für Ihr Unternehmen sinnvoll ist.",
-  examples: [
-    "Unsere Website ist veraltet.",
-    "Wir werden bei Google kaum gefunden.",
-    "Unsere Website bringt keine Anfragen.",
-    "Unser Unternehmensauftritt wirkt uneinheitlich.",
-    "Wir möchten einen Prozess digitalisieren.",
-    "Wir brauchen jemanden, der unsere Website betreut.",
-  ],
-  closing: "Genau dafür ist das Erstgespräch da.",
-  links: [
-    { label: "Leistungen ansehen", href: "/leistungen" },
-    { label: "Webdesign", href: "/webdesign" },
-  ],
+/** URL-Parameter `leistung` → Chip-Vorauswahl (siehe docs/kontakt-url-parameter.md) */
+export const kontaktLeistungParamMap: Record<
+  string,
+  { services: readonly KontaktServiceId[]; detail?: string }
+> = {
+  webdesign: { services: ["neue-website"] },
+  landingpage: { services: ["neue-website"], detail: "Landingpage" },
+  relaunch: { services: ["relaunch"] },
+  seo: { services: ["seo"] },
+  "corporate-design": { services: ["corporate-design"] },
+  "digitale-loesungen": { services: ["digitale-loesungen"] },
+  betreuung: { services: ["betreuung"] },
+};
+
+/** Bestehende `thema`-Links von Leistungsseiten */
+export const kontaktThemaToServices: Record<
+  string,
+  { services: readonly KontaktServiceId[]; detail?: string }
+> = {
+  "neue-website": { services: ["neue-website"] },
+  redesign: { services: ["relaunch"] },
+  "website-optimierung": { services: ["seo"], detail: "Website-Optimierung" },
+  "lokale-seo": { services: ["seo"] },
+  "seo-darmstadt": { services: ["seo"], detail: "SEO Darmstadt" },
+  "webdesign-darmstadt": { services: ["neue-website"], detail: "Webdesign Darmstadt" },
+  "google-unternehmensprofil": { services: ["seo"], detail: "Google Unternehmensprofil" },
+  "corporate-design": { services: ["corporate-design"] },
+  "digitale-loesung": { services: ["digitale-loesungen"] },
+  "digitale-loesungen": { services: ["digitale-loesungen"] },
+  betreuung: { services: ["betreuung"] },
+  unsicher: { services: ["unsicher"] },
+};
+
+export type KontaktFormPrefill = {
+  initialServices: KontaktServiceId[];
+  campaignDetail?: string;
+  messagePlaceholder?: string;
+  paket: ResolvedContactPaket | null;
+  quelle?: string;
+  leistungParam?: ContactLeistung;
+};
+
+export function resolveKontaktFormPrefill(input: {
+  leistung?: string;
+  thema?: string;
+  paket?: string;
+  quelle?: string;
+}): KontaktFormPrefill {
+  const { leistung, thema, paket, quelle } = input;
+  const validQuelle =
+    quelle && isValidContactQuelle(quelle) ? quelle : undefined;
+
+  if (leistung && isContactLeistung(leistung)) {
+    const mapped = kontaktLeistungParamMap[leistung];
+    const resolvedPaket = resolveContactPaket(leistung, paket);
+    if (mapped) {
+      return {
+        initialServices: [...mapped.services],
+        campaignDetail: mapped.detail,
+        messagePlaceholder:
+          leistung === "landingpage"
+            ? "Was soll Ihre Landingpage erreichen? Ein paar Stichpunkte reichen."
+            : undefined,
+        paket: resolvedPaket,
+        quelle: validQuelle,
+        leistungParam: leistung,
+      };
+    }
+  }
+
+  if (thema && kontaktThemaToServices[thema]) {
+    const mapped = kontaktThemaToServices[thema];
+    const inferredLeistung = inferLeistungFromThema(thema);
+    return {
+      initialServices: [...mapped.services],
+      campaignDetail: mapped.detail,
+      messagePlaceholder:
+        thema === "website-optimierung"
+          ? "Welche Seite oder welches Thema soll ich mir ansehen?"
+          : undefined,
+      paket:
+        inferredLeistung && paket
+          ? resolveContactPaket(inferredLeistung, paket)
+          : null,
+      quelle: validQuelle,
+      leistungParam: inferredLeistung,
+    };
+  }
+
+  if (thema && isKontaktTopicId(thema)) {
+    const mapped = kontaktThemaToServices[thema];
+    if (mapped) {
+      const inferredLeistung = inferLeistungFromThema(thema);
+      return {
+        initialServices: [...mapped.services],
+        campaignDetail: mapped.detail,
+        paket:
+          inferredLeistung && paket
+            ? resolveContactPaket(inferredLeistung, paket)
+            : null,
+        quelle: validQuelle,
+        leistungParam: inferredLeistung,
+      };
+    }
+  }
+
+  return {
+    initialServices: [],
+    paket: null,
+    quelle: validQuelle,
+  };
+}
+
+function inferLeistungFromThema(thema: string): ContactLeistung | undefined {
+  const seoThemen = new Set([
+    "website-optimierung",
+    "lokale-seo",
+    "seo-darmstadt",
+    "google-unternehmensprofil",
+  ]);
+  if (seoThemen.has(thema)) return "seo";
+  if (thema === "redesign") return "relaunch";
+  if (thema === "betreuung") return "betreuung";
+  if (thema === "corporate-design") return "corporate-design";
+  if (thema === "digitale-loesung" || thema === "digitale-loesungen") {
+    return "digitale-loesungen";
+  }
+  if (
+    thema === "neue-website" ||
+    thema === "webdesign-darmstadt"
+  ) {
+    return "webdesign";
+  }
+  return undefined;
+}
+
+export type { ResolvedContactPaket };
+
+export const kontaktFormContent = {
+  headline: "Erzählen Sie mir von Ihrem Vorhaben.",
+  lead: "Ein paar Stichpunkte reichen für den Anfang.",
+  servicesLabel: "Wobei kann ich Sie unterstützen?",
+  submitLabel: "Unverbindliche Anfrage senden",
+  submitNote: "Kostenlos und unverbindlich.",
+  privacyHref: "/datenschutz",
+  successTitle: "Vielen Dank für Ihre Anfrage!",
+  successText:
+    "Ihre Nachricht ist bei mir angekommen. Ich schaue mir Ihr Vorhaben persönlich an und melde mich bei Ihnen.",
+  successLink: { label: "Zurück zur Startseite", href: "/" },
 } as const;
 
 export const kontaktNextSteps = {
-  eyebrow: "So geht es weiter",
-  headline: "Von Ihrer Nachricht zum ersten Gespräch.",
+  eyebrow: "DER NÄCHSTE SCHRITT",
+  title: "Was passiert nach Ihrer Anfrage?",
   steps: [
     {
       number: "01",
-      title: "Anfrage senden",
-      text: "Sie erzählen mir kurz von Ihrem Vorhaben.",
+      title: "Ich schaue mir Ihr Vorhaben an.",
+      text: "Ich lese Ihre Nachricht und verschaffe mir einen ersten Überblick über Ihr Unternehmen und Ihre Ziele.",
     },
     {
       number: "02",
-      title: "Ich schaue mir Ihr Projekt an",
-      text: "Wenn bereits eine Website vorhanden ist, kann ich mir diese vor dem Gespräch ansehen.",
+      title: "Wir sprechen persönlich.",
+      text: "In einem kostenlosen Erstgespräch klären wir Ihre Wünsche, Anforderungen und offenen Fragen.",
     },
     {
       number: "03",
-      title: "Persönlicher Austausch",
-      text: "Wir sprechen über Ihre Situation, Ziele und Anforderungen.",
-    },
-    {
-      number: "04",
-      title: "Nächste Schritte",
-      text: "Wenn die Zusammenarbeit passt, erhalten Sie einen konkreten Vorschlag bzw. ein individuelles Angebot.",
+      title: "Sie erhalten ein Angebot.",
+      text: "Wenn eine Zusammenarbeit für Sie infrage kommt, erstelle ich Ihnen ein individuelles und transparentes Angebot.",
     },
   ],
+} as const;
+
+export const kontaktTestimonialsSection = {
+  title: "Was meine Kunden über die Zusammenarbeit sagen.",
+  googleLinkLabel: "Alle Bewertungen auf Google ansehen",
 } as const;
 
 export const kontaktFaq = [
   {
-    question: "Ist das Erstgespräch kostenlos?",
+    question: "Ist das Erstgespräch wirklich kostenlos?",
     answer:
-      "Ja. Das erste Gespräch ist kostenlos und unverbindlich. Dabei geht es zunächst darum, Ihr Unternehmen, Ihr Vorhaben und die Anforderungen kennenzulernen.",
+      "Ja. Das Erstgespräch ist kostenlos und unverbindlich. Wir klären Ihr Vorhaben, Ihre Ziele und ob ich Sie sinnvoll unterstützen kann.",
   },
   {
-    question: "Muss ich bereits genau wissen, was ich brauche?",
+    question: "Muss ich bereits genau wissen, was ich benötige?",
     answer:
-      "Nein. Eine grobe Vorstellung oder Beschreibung des aktuellen Problems reicht völlig aus. Gemeinsam können wir anschließend klären, welche Lösung sinnvoll ist.",
+      "Nein. Eine grobe Beschreibung oder ein paar Stichpunkte reichen. Gemeinsam ordnen wir, welche Lösung zu Ihrem Unternehmen passt.",
   },
   {
-    question: "Brauche ich bereits Texte und Bilder?",
-    answer:
-      "Nein. Falls für ein Website-Projekt noch keine fertigen Inhalte vorhanden sind, kann 319Webdesign bei Struktur, Texten und der Auswahl geeigneter Bilder unterstützen.",
+    question: "Was kostet eine professionelle Website?",
+    answer: `Eine Landingpage startet ${websiteEntryPriceLabel}, eine Firmenwebsite ${firmenwebsitePriceLabel}. Größere Projekte oder Zusatzfunktionen kalkuliere ich individuell. Die Optimierung einer bestehenden Leistungsseite startet ${seoPriceLabel}.`,
   },
   {
     question: "Kann ich auch mit einer bestehenden Website anfragen?",
     answer:
-      "Ja. Bestehende Websites können analysiert, überarbeitet, erweitert oder vollständig neu aufgebaut werden.",
+      "Ja. Ich überarbeite, erweitere oder relaunchiere bestehende Websites – je nachdem, was für Ihr Ziel sinnvoll ist.",
   },
   {
-    question: "Was kostet eine Website?",
+    question:
+      "Arbeiten Sie auch mit Unternehmen außerhalb der Rhein-Main-Region zusammen?",
     answer:
-      "Eine Landingpage startet ab 890 €, eine Firmenwebsite ab 1.340 €. Mehr Seiten oder zusätzliche Funktionen kalkuliere ich als Business-Website auf Anfrage. Die SEO-Optimierung einer bestehenden Leistungsseite startet ab 329 €.",
-  },
-  {
-    question: "Arbeitest du nur mit Unternehmen aus der Region?",
-    answer:
-      "Der Schwerpunkt liegt auf regionalen Unternehmen und persönlichen Projekten im Rhein-Main-Gebiet. Eine Zusammenarbeit ist je nach Projekt jedoch auch vollständig digital möglich.",
+      "Mein Schwerpunkt liegt auf Unternehmen in Darmstadt, Groß-Gerau und Rhein-Main. Je nach Projekt ist eine Zusammenarbeit auch vollständig digital möglich.",
   },
 ] as const;
 
 export const kontaktClosing = {
-  headline: "Lieber direkt schreiben?",
-  lead: "Du erreichst mich ohne Formular per E-Mail oder WhatsApp. Eine kurze Beschreibung deines Vorhabens reicht.",
+  title: "Lieber direkt sprechen?",
+  text: "Sie erreichen mich auch telefonisch, per E-Mail oder über WhatsApp.",
   callCta: "Jetzt anrufen",
-  emailCta: "Per E-Mail anfragen",
+  whatsappCta: "Per WhatsApp schreiben",
 } as const;

@@ -1,4 +1,5 @@
 "use client";
+import { contactQuelleOnly } from "@/lib/build-contact-url";
 
 import Image from "next/image";
 import { Check, UserRound } from "lucide-react";
@@ -96,7 +97,7 @@ export function DesignProposalCta() {
 
             <div className="mt-12 flex flex-col gap-3 sm:mt-14 sm:flex-row sm:flex-wrap">
               <Button
-                href="/kontakt"
+                href={contactQuelleOnly("startseite")}
                 variant="primary"
                 size="md"
                 className="hover:-translate-y-0.5"

@@ -1,4 +1,18 @@
-import { kontaktTopics, type KontaktTopicId } from "@/data/kontakt";
+import {
+  kontaktLeistungEmailLabel,
+  resolveContactPaket,
+} from "@/data/contact-packages";
+import {
+  contactQuelleLabel,
+  isValidContactQuelle,
+} from "@/data/contact-sources";
+import {
+  kontaktServiceLabel,
+  kontaktTopics,
+  isKontaktServiceId,
+  type KontaktTopicId,
+} from "@/data/kontakt";
+import { isContactLeistung } from "@/lib/build-contact-url";
 import { isMailConfigured, sendContactMail } from "@/lib/send-contact-mail";
 import { NextResponse } from "next/server";
 
@@ -19,9 +33,14 @@ type ContactPayload = {
   phone?: string;
   message: string;
   topic?: string;
+  services?: string[];
+  leistung?: string;
+  paket?: string;
+  quelle?: string;
+  campaignDetail?: string;
   hasWebsite?: "ja" | "nein" | "";
   websiteUrl?: string;
-  hp_field?: string; // honeypot
+  hp_field?: string;
 };
 
 function getClientIp(request: Request): string {
@@ -70,12 +89,28 @@ function topicLabel(topicId: string): string {
   return kontaktTopics.find((t) => t.id === topicId)?.label ?? topicId;
 }
 
+function normalizeServices(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const unique: string[] = [];
+  for (const entry of raw) {
+    if (typeof entry !== "string") continue;
+    const id = entry.trim();
+    if (!isKontaktServiceId(id)) continue;
+    if (!unique.includes(id)) unique.push(id);
+    if (unique.length >= 7) break;
+  }
+  return unique;
+}
+
 export async function POST(request: Request) {
   const ip = getClientIp(request);
 
   if (isRateLimited(ip)) {
     return NextResponse.json(
-      { ok: false, error: "Zu viele Anfragen. Bitte versuch es später erneut." },
+      {
+        ok: false,
+        error: "Zu viele Anfragen. Bitte versuchen Sie es später erneut.",
+      },
       { status: 429 },
     );
   }
@@ -90,7 +125,6 @@ export async function POST(request: Request) {
     );
   }
 
-  // Honeypot: silently succeed for bots, without Lead-Conversion
   if (sanitize(body.hp_field, 200)) {
     return NextResponse.json({ ok: true, ignored: true });
   }
@@ -100,6 +134,18 @@ export async function POST(request: Request) {
   const phone = sanitize(body.phone, 60);
   const message = sanitize(body.message, 5000);
   const topic = sanitize(body.topic, 60);
+  const campaignDetail = sanitize(body.campaignDetail, 120);
+  const services = normalizeServices(body.services);
+  const leistungRaw = sanitize(body.leistung, 40);
+  const paketRaw = sanitize(body.paket, 60);
+  const quelleRaw = sanitize(body.quelle, 80);
+  const leistung = isContactLeistung(leistungRaw) ? leistungRaw : undefined;
+  const quelle = isValidContactQuelle(quelleRaw) ? quelleRaw : undefined;
+  const resolvedPaket =
+    leistung && paketRaw
+      ? resolveContactPaket(leistung, paketRaw)
+      : null;
+
   const hasWebsite =
     body.hasWebsite === "ja" || body.hasWebsite === "nein"
       ? body.hasWebsite
@@ -109,33 +155,39 @@ export async function POST(request: Request) {
   const fieldErrors: Record<string, string> = {};
 
   if (!name || name.length < 2) {
-    fieldErrors.name = "Bitte gib deinen Namen an.";
+    fieldErrors.name = "Bitte geben Sie Ihren Namen an.";
   }
   if (!email || !isValidEmail(email)) {
-    fieldErrors.email = "Bitte gib eine gültige E-Mail-Adresse an.";
+    fieldErrors.email = "Bitte geben Sie eine gültige E-Mail-Adresse an.";
+  }
+  if (phone && phone.length < 6) {
+    fieldErrors.phone = "Bitte geben Sie eine gültige Telefonnummer an.";
   }
   if (!message || message.length < 10) {
     fieldErrors.message =
-      "Bitte beschreibe dein Vorhaben mit mindestens ein paar Worten.";
+      "Bitte beschreiben Sie Ihr Vorhaben mit mindestens ein paar Worten.";
   }
   if (topic && !TOPIC_IDS.has(topic as KontaktTopicId)) {
-    fieldErrors.topic = "Bitte wähle ein gültiges Thema.";
+    fieldErrors.topic = "Bitte wählen Sie ein gültiges Thema.";
+  }
+  if (paketRaw && !resolvedPaket) {
+    fieldErrors.paket = "Bitte wählen Sie ein gültiges Paket.";
   }
   if (websiteUrl) {
     try {
-      // Allow domains without protocol
       const normalized = websiteUrl.startsWith("http")
         ? websiteUrl
         : `https://${websiteUrl}`;
       new URL(normalized);
     } catch {
-      fieldErrors.websiteUrl = "Bitte gib eine gültige Website-Adresse an.";
+      fieldErrors.websiteUrl =
+        "Bitte geben Sie eine gültige Website-Adresse an.";
     }
   }
 
   if (Object.keys(fieldErrors).length > 0) {
     return NextResponse.json(
-      { ok: false, error: "Bitte prüf deine Angaben.", fieldErrors },
+      { ok: false, error: "Bitte prüfen Sie Ihre Angaben.", fieldErrors },
       { status: 400 },
     );
   }
@@ -146,42 +198,87 @@ export async function POST(request: Request) {
       {
         ok: false,
         error:
-          "Das Formular ist momentan nicht erreichbar. Bitte schreib mir direkt eine E-Mail oder ruf an.",
+          "Das Formular ist momentan nicht erreichbar. Bitte schreiben Sie mir direkt eine E-Mail oder rufen Sie an.",
       },
       { status: 503 },
     );
   }
 
-  const topicLine = topic ? topicLabel(topic) : "Nicht angegeben";
+  const servicesLine =
+    services.length > 0
+      ? services.map((id) => kontaktServiceLabel(id)).join(", ")
+      : "Nicht angegeben";
+
+  const topicLine = topic ? topicLabel(topic) : null;
+  const campaignLine = campaignDetail || null;
+
+  const leistungLine = leistung ? kontaktLeistungEmailLabel[leistung] : "–";
+  const paketLine = resolvedPaket?.name ?? "–";
+  const paketPriceLine = resolvedPaket?.priceLine ?? "–";
+  const herkunftLine = quelle ? contactQuelleLabel(quelle) : "–";
+
   const websiteLine = websiteUrl
     ? websiteUrl
     : hasWebsite === "ja"
       ? "Ja (keine URL angegeben)"
       : hasWebsite === "nein"
         ? "Nein"
-        : "Nicht angegeben";
+        : "–";
+
+  const mailSubjectPaket = resolvedPaket?.name ?? "Projektanfrage";
 
   const textBody = [
-    `Neue Projektanfrage über 319webdesign.de`,
+    `Neue Projektanfrage – ${mailSubjectPaket}`,
+    ``,
+    `KONTAKTDATEN`,
     ``,
     `Name: ${name}`,
     `E-Mail: ${email}`,
     `Telefon: ${phone || "–"}`,
-    `Thema: ${topicLine}`,
     `Bestehende Website: ${websiteLine}`,
     ``,
-    `Vorhaben:`,
+    `PROJEKTINTERESSE`,
+    ``,
+    `Leistung: ${leistungLine}`,
+    `Paket: ${paketLine}`,
+    `Einstiegspreis: ${paketPriceLine}`,
+    `Ausgewählte Leistungen (Formular): ${servicesLine}`,
+    ...(campaignLine ? [`Kampagnen-Hinweis: ${campaignLine}`] : []),
+  ...(topicLine ? [`Thema (Legacy): ${topicLine}`] : []),
+    `Herkunft: ${herkunftLine}`,
+    ``,
+    `NACHRICHT`,
+    ``,
     message,
   ].join("\n");
 
   const htmlBody = `
-    <h2>Neue Projektanfrage</h2>
-    <p><strong>Name:</strong> ${escapeHtml(name)}<br/>
-    <strong>E-Mail:</strong> ${escapeHtml(email)}<br/>
-    <strong>Telefon:</strong> ${escapeHtml(phone || "–")}<br/>
-    <strong>Thema:</strong> ${escapeHtml(topicLine)}<br/>
-    <strong>Bestehende Website:</strong> ${escapeHtml(websiteLine)}</p>
-    <p><strong>Vorhaben:</strong></p>
+    <h2>Neue Projektanfrage – ${escapeHtml(mailSubjectPaket)}</h2>
+    <h3>KONTAKTDATEN</h3>
+    <p>
+      <strong>Name:</strong> ${escapeHtml(name)}<br/>
+      <strong>E-Mail:</strong> ${escapeHtml(email)}<br/>
+      <strong>Telefon:</strong> ${escapeHtml(phone || "–")}<br/>
+      <strong>Bestehende Website:</strong> ${escapeHtml(websiteLine)}
+    </p>
+    <h3>PROJEKTINTERESSE</h3>
+    <p>
+      <strong>Leistung:</strong> ${escapeHtml(leistungLine)}<br/>
+      <strong>Paket:</strong> ${escapeHtml(paketLine)}<br/>
+      <strong>Einstiegspreis:</strong> ${escapeHtml(paketPriceLine)}<br/>
+      <strong>Ausgewählte Leistungen (Formular):</strong> ${escapeHtml(servicesLine)}<br/>
+      <strong>Herkunft:</strong> ${escapeHtml(herkunftLine)}
+      ${
+        campaignLine
+          ? `<br/><strong>Kampagnen-Hinweis:</strong> ${escapeHtml(campaignLine)}`
+          : ""
+      }${
+        topicLine
+          ? `<br/><strong>Thema (Legacy):</strong> ${escapeHtml(topicLine)}`
+          : ""
+      }
+    </p>
+    <h3>NACHRICHT</h3>
     <p>${escapeHtml(message).replaceAll("\n", "<br/>")}</p>
   `;
 
@@ -189,7 +286,7 @@ export async function POST(request: Request) {
     await sendContactMail({
       name,
       email,
-      subject: `Projektanfrage von ${name}`,
+      subject: `Projektanfrage – ${mailSubjectPaket} (${name})`,
       text: textBody,
       html: htmlBody,
     });
@@ -203,7 +300,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         error:
-          "Die Anfrage konnte nicht gesendet werden. Bitte versuch es erneut oder schreib mir direkt.",
+          "Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt.",
       },
       { status: 502 },
     );
