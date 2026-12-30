@@ -1,20 +1,24 @@
+import { ratgeberArticleQuelle } from "@/data/contact-sources";
+import { contactLeistungOnly } from "@/lib/build-contact-url";
 import type { RatgeberArticle } from "../types";
+
+const quelle = ratgeberArticleQuelle("website-relaunch-ohne-seo-verluste");
 
 export const relaunchOhneSeoVerluste: RatgeberArticle = {
   slug: "website-relaunch-ohne-seo-verluste",
   status: "published",
   category: "website-relaunch",
   title:
-    "Website-Relaunch ohne SEO-Verluste? So schützt du deine bestehende Sichtbarkeit",
+    "Website-Relaunch ohne SEO-Verluste? So schützen Sie Ihre bestehende Sichtbarkeit",
   description:
-    "Bestandsaufnahme, URL-Plan, 301-Weiterleitungen und Monitoring: die vollständige Checkliste, damit ein Relaunch deine Rankings nicht unnötig kostet.",
+    "Bestandsaufnahme, URL-Plan, 301-Weiterleitungen und Monitoring: die vollständige Checkliste, damit ein Relaunch Ihre Rankings nicht unnötig kostet.",
   seoTitle: "Website-Relaunch und SEO: Checkliste für deine Rankings",
   metaDescription:
     "Website-Relaunch ohne Rankingverluste: Bestandsaufnahme, URL-Plan, 301-Weiterleitungen, technische Prüfung und Monitoring. Die komplette Checkliste für Unternehmen.",
   publishedAt: "2026-12-15",
   author: "maik-schmidt",
   intro:
-    "Eine neue Website soll mehr Anfragen bringen, nicht weniger. Trotzdem passiert es immer wieder: Nach dem Relaunch sieht die Seite besser aus, aber die Besucher aus Google bleiben weg. Fast immer liegt das nicht am Design, sondern an Adressen, Inhalten und Technik, die beim Umbau verloren gegangen sind. Dieser Ratgeber zeigt, wie du das verhinderst.",
+    "Eine neue Website soll mehr Anfragen bringen, nicht weniger. Trotzdem passiert es immer wieder: Nach dem Relaunch sieht die Seite besser aus, aber die Besucher aus Google bleiben weg. Fast immer liegt das nicht am Design, sondern an Adressen, Inhalten und Technik, die beim Umbau verloren gegangen sind. Dieser Ratgeber zeigt, wie Sie das verhindern.",
   shortAnswer:
     "Ein Relaunch ohne jedes Risiko ist nicht möglich, aber Verluste lassen sich mit Planung deutlich begrenzen. Entscheidend sind fünf Dinge: eine Bestandsaufnahme der Seiten, die heute Besucher bringen, ein vollständiger Plan von alten zu neuen URLs, dauerhafte 301-Weiterleitungen, erhaltene Inhalte und Seitentitel sowie eine enge Kontrolle in den Wochen nach dem Livegang. Vorübergehende Schwankungen sind laut Google normal.",
   keyTakeaways: [
@@ -31,7 +35,7 @@ export const relaunchOhneSeoVerluste: RatgeberArticle = {
       blocks: [
         {
           type: "p",
-          text: "Google kennt deine Website unter bestimmten Adressen. Jede dieser Adressen hat über die Jahre Signale gesammelt: für welche Suchbegriffe sie relevant ist, welche anderen Websites auf sie verweisen, wie sie in die Struktur deiner Website eingebunden ist.",
+          text: "Google kennt Ihre Website unter bestimmten Adressen. Jede dieser Adressen hat über die Jahre Signale gesammelt: für welche Suchbegriffe sie relevant ist, welche anderen Websites auf sie verweisen, wie sie in die Struktur Ihrer Website eingebunden ist.",
         },
         {
           type: "p",
@@ -80,7 +84,7 @@ export const relaunchOhneSeoVerluste: RatgeberArticle = {
           type: "callout",
           tone: "tip",
           title: "Daten sichern, bevor sie fehlen",
-          text: "Exportiere die Search-Console-Daten vor dem Livegang. Danach vermischen sich alte und neue URLs in den Berichten, und der Vergleich wird schwieriger.",
+          text: "Exportieren Sie die Search-Console-Daten vor dem Livegang. Danach vermischen sich alte und neue URLs in den Berichten, und der Vergleich wird schwieriger.",
         },
       ],
     },
@@ -90,7 +94,7 @@ export const relaunchOhneSeoVerluste: RatgeberArticle = {
       blocks: [
         {
           type: "p",
-          text: "Nicht jede Seite ist gleich wichtig. Für jede bestehende URL triffst du eine Entscheidung: übernehmen, zusammenführen oder entfernen. Die Daten aus der Bestandsaufnahme zeigen, wo du vorsichtig sein musst.",
+          text: "Nicht jede Seite ist gleich wichtig. Für jede bestehende URL treffen Sie eine Entscheidung: übernehmen, zusammenführen oder entfernen. Die Daten aus der Bestandsaufnahme zeigen, wo Sie vorsichtig sein müssen.",
         },
         {
           type: "table",
@@ -127,7 +131,7 @@ export const relaunchOhneSeoVerluste: RatgeberArticle = {
       blocks: [
         {
           type: "p",
-          text: "Die sicherste URL ist die, die sich nicht ändert. Wenn eine bestehende Adresse sinnvoll ist, behalte sie. Ändere URLs nur dort, wo es einen echten Grund gibt, etwa weil die alte Struktur unverständlich war oder Leistungen neu gegliedert werden.",
+          text: "Die sicherste URL ist die, die sich nicht ändert. Wenn eine bestehende Adresse sinnvoll ist, behalten Sie sie. Ändern Sie URLs nur dort, wo es einen echten Grund gibt, etwa weil die alte Struktur unverständlich war oder Leistungen neu gegliedert werden.",
         },
         {
           type: "list",
@@ -146,7 +150,7 @@ export const relaunchOhneSeoVerluste: RatgeberArticle = {
       blocks: [
         {
           type: "p",
-          text: "Für jede geänderte Adresse brauchst du eine dauerhafte Weiterleitung auf die inhaltlich passende neue Seite. Google empfiehlt in der [Dokumentation zu Weiterleitungen](https://developers.google.com/search/docs/crawling-indexing/301-redirects?hl=de) serverseitige Weiterleitungen mit den Statuscodes 301 oder 308, weil Google sie am zuverlässigsten versteht.",
+          text: "Für jede geänderte Adresse brauchen Sie eine dauerhafte Weiterleitung auf die inhaltlich passende neue Seite. Google empfiehlt in der [Dokumentation zu Weiterleitungen](https://developers.google.com/search/docs/crawling-indexing/301-redirects?hl=de) serverseitige Weiterleitungen mit den Statuscodes 301 oder 308, weil Google sie am zuverlässigsten versteht.",
         },
         {
           type: "table",
@@ -178,7 +182,7 @@ export const relaunchOhneSeoVerluste: RatgeberArticle = {
       blocks: [
         {
           type: "p",
-          text: "Eine Weiterleitung allein reicht nicht, wenn auf der neuen Seite die Inhalte fehlen, für die die alte gefunden wurde. Prüfe für jede wichtige Seite, welche Suchanfragen sie heute bedient, und stelle sicher, dass die neue Seite diese Fragen mindestens genauso gut beantwortet.",
+          text: "Eine Weiterleitung allein reicht nicht, wenn auf der neuen Seite die Inhalte fehlen, für die die alte gefunden wurde. Prüfen Sie für jede wichtige Seite, welche Suchanfragen sie heute bedient, und stellen Sie sicher, dass die neue Seite diese Fragen mindestens genauso gut beantwortet.",
         },
         {
           type: "list",
@@ -237,7 +241,7 @@ export const relaunchOhneSeoVerluste: RatgeberArticle = {
       blocks: [
         {
           type: "p",
-          text: "Nach dem Livegang beginnt die wichtigste Phase. Laut Google kann es bei mittelgroßen Websites einige Wochen oder länger dauern, bis der Umzug vollständig verarbeitet ist. In dieser Zeit solltest du regelmäßig prüfen:",
+          text: "Nach dem Livegang beginnt die wichtigste Phase. Laut Google kann es bei mittelgroßen Websites einige Wochen oder länger dauern, bis der Umzug vollständig verarbeitet ist. In dieser Zeit sollten Sie regelmäßig prüfen:",
         },
         {
           type: "timeline",
@@ -292,6 +296,7 @@ export const relaunchOhneSeoVerluste: RatgeberArticle = {
       id: "checkliste",
       title: "Die vollständige Relaunch-Checkliste",
       blocks: [
+        { type: "infographic", variant: "relaunch-phasen" },
         {
           type: "checklist",
           title: "Vor dem Umbau",
@@ -409,9 +414,16 @@ export const relaunchOhneSeoVerluste: RatgeberArticle = {
     },
   ],
   relatedArticles: ["wie-lange-dauert-seo", "was-braucht-eine-handwerker-website"],
+  inArticleCta: {
+    afterSectionId: "checkliste",
+    text: "Sie möchten Ihre Website modernisieren?",
+    buttonLabel: "Relaunch unverbindlich besprechen",
+    href: contactLeistungOnly("relaunch", quelle),
+  },
   cta: {
-    title: "Du planst einen Relaunch und willst deine Sichtbarkeit behalten?",
-    lead: "Schick mir den Link zu deiner aktuellen Website. Ich schaue mir an, welche Seiten heute gefunden werden und worauf wir beim Umbau achten sollten.",
-    primaryLabel: "Website-Relaunch besprechen",
+    title: "Sie planen einen Relaunch und möchten Ihre Sichtbarkeit behalten?",
+    lead: "Schicken Sie mir den Link zu Ihrer aktuellen Website. Ich schaue mir an, welche Seiten heute gefunden werden und worauf wir beim Umbau achten sollten.",
+    primaryLabel: "Kostenloses Erstgespräch",
+    primaryHref: contactLeistungOnly("relaunch", quelle),
   },
 };

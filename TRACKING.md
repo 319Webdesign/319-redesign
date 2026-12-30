@@ -36,9 +36,10 @@ Die ID darf nicht im Code stehen. Die bisherige Live-Property war `G-2F2YJSZXG5`
 Optional:
 
 ```bash
-NEXT_PUBLIC_PIRSCH_CODE=          # bestehendes Pirsch-Tracking, nach Consent
 NEXT_PUBLIC_GA_DEBUG=true         # lädt GA auch lokal / außerhalb von Vercel Production
 ```
+
+**Vercel (Aufräumen):** Falls noch gesetzt, `NEXT_PUBLIC_PIRSCH_CODE` in den Vercel-Projektumgebungen **manuell entfernen** – Pirsch ist nicht mehr im Code.
 
 Ohne `NEXT_PUBLIC_GA_DEBUG=true` wird Google nur geladen, wenn `VERCEL_ENV=production` und der Nutzer zugestimmt hat.
 
@@ -86,19 +87,27 @@ Zuordnung:
 
 ## 5. Consent / DSGVO
 
-Es bleibt das bestehende Banner (`Cookies & Analyse`), Speicherkey `319-consent`.
+Cookie-Banner mit drei Aktionen (**Alle akzeptieren** / **Alle ablehnen** / **Einstellungen**). Speicherkey `319-consent`, Format:
+
+```json
+{ "version": 2, "statistics": true, "marketing": false }
+```
+
+Kategorien:
+
+| Kategorie | Consent Mode | Events / Skript |
+| --- | --- | --- |
+| Technisch notwendig | — | Seite, Local Storage für Auswahl |
+| Statistik | `analytics_storage` | `page_view`, `click_phone`, `click_email`, `click_whatsapp` |
+| Marketing | `ad_storage`, `ad_user_data`, `ad_personalization` | `request_quote`, `conversion_event_request_quote`, `generate_lead` |
 
 Ablauf:
 
-1. Im Root-Layout setzt ein Inline-Skript in `<head>` Google Consent Mode v2 auf **denied**:
-   - `analytics_storage`
-   - `ad_storage`
-   - `ad_user_data`
-   - `ad_personalization`
-2. `gtag.js` und Pirsch werden **erst nach „Akzeptieren“** geladen.
-3. Danach: `consent update` auf **granted** für die vier Werte (ein Consent-Schalter im bestehenden Banner).
-4. „Ablehnen“ bzw. Widerruf über „Cookie-Einstellungen“ setzt Consent Mode wieder auf denied. Es werden keine Events mehr gesendet.
-5. Ohne Consent: Tracking-Funktionen sind No-Ops und erzeugen keine Frontend-Fehler.
+1. Im Root-Layout setzt ein Inline-Skript in `<head>` Google Consent Mode v2 auf **denied** (alle vier Signale).
+2. `gtag.js` wird geladen, sobald **Statistik oder Marketing** zugestimmt wurde und eine gültige Measurement-ID gesetzt ist.
+3. `consent update` setzt die vier Signale getrennt je nach Kategorie.
+4. Widerruf oder „Alle ablehnen“ setzt betroffene Signale auf denied; Events der Kategorie werden nicht mehr gesendet.
+5. Legacy-Speicher `{ "analytics": true }` wird beim Lesen auf beide Kategorien gemappt.
 
 ## 6. Tracking testen
 

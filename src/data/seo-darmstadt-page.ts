@@ -157,7 +157,7 @@ export const seoDarmstadtFaqSection = {
 } as const;
 
 export const seoDarmstadtFaqTitleClassName =
-  "max-w-none text-balance sm:max-w-none lg:max-w-none lg:text-[clamp(1.75rem,2.2vw,2.35rem)]";
+  "min-w-0 max-w-full text-balance [overflow-wrap:anywhere] sm:max-w-none lg:max-w-none lg:text-[clamp(1.75rem,2.2vw,2.35rem)]";
 
 export const seoDarmstadtPageFaq: FaqItem[] = [
   {

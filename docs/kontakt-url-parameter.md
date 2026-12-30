@@ -18,6 +18,8 @@ Nicht im Formular sichtbar; wird in der E-Mail als Herkunft ausgewiesen.
 
 - Feste IDs: `src/data/contact-sources.ts` → `CONTACT_QUELLEN`
 - Portfolio: `quelle=projekt-<slug>` (z. B. `projekt-he-immologis`)
+- Ratgeber-Übersicht: `quelle=ratgeber`
+- Ratgeber-Artikel: `quelle=ratgeber-<slug>` (z. B. `ratgeber-wie-lange-dauert-seo`)
 
 Beispiel: `/kontakt?leistung=webdesign&paket=firmenwebsite&quelle=handwerker`
 

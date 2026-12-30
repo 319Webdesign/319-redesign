@@ -9,7 +9,12 @@ export function CaseStudyHighlightVisual({
   highlight: CaseStudyHighlight;
 }) {
   if ("visual" in highlight && highlight.visual === "onoffice-sync") {
-    return <OnOfficeWebsiteFlowIllustration compact className="max-w-xl lg:ml-auto" />;
+    return (
+      <OnOfficeWebsiteFlowIllustration
+        compact
+        className="max-w-full min-w-0 lg:max-w-full xl:max-w-xl xl:ml-auto"
+      />
+    );
   }
 
   if ("visual" in highlight && highlight.visual === "career-form") {

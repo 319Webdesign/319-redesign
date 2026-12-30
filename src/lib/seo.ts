@@ -5,8 +5,6 @@ export const SITE_URL = "https://www.319webdesign.de";
 
 export const ANALYTICS = {
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "",
-  pirschCode:
-    process.env.NEXT_PUBLIC_PIRSCH_CODE ?? "vJWT37N3h190aNHNNLe4ZWy9zexmJm6H",
 } as const;
 
 export function isProductionDeployment(): boolean {

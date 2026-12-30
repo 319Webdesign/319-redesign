@@ -21,7 +21,7 @@ export const lokaleSeoPageHero = {
 } as const;
 
 export const lokaleSeoHeroCopyClassName =
-  "mx-auto w-full max-w-none text-center lg:mx-0 lg:max-w-[40.625rem] lg:min-w-0 lg:shrink-0 lg:pr-6 lg:text-left xl:max-w-[41rem] xl:pr-8";
+  "mx-auto w-full min-w-0 max-w-full text-center lg:mx-0 lg:max-w-[40.625rem] lg:shrink-0 lg:pr-6 lg:text-left xl:max-w-[41rem] xl:pr-8";
 
 export const lokaleSeoHeroTitleClassName =
   "!text-wrap max-w-none lg:text-[clamp(2.375rem,3.35vw,3.75rem)] !leading-[1.1] [&_span]:text-pretty";
@@ -35,7 +35,7 @@ export const lokaleSeoHeroGridClassName =
 export const lokaleSeoHeroAsideClassName =
   "lg:flex lg:items-center lg:justify-center lg:overflow-visible lg:py-3";
 
-export const lokaleSeoHeroSectionClassName = "overflow-visible";
+export const lokaleSeoHeroSectionClassName = "overflow-x-clip";
 
 export const lokaleSeoFaqTitleClassName =
   "max-w-none text-balance sm:max-w-none lg:max-w-none lg:text-[clamp(1.75rem,2.2vw,2.35rem)] lg:whitespace-normal xl:whitespace-nowrap";

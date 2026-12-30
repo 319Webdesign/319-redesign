@@ -44,7 +44,8 @@ export function OnOfficeWebsiteFlowIllustration({
       <div
         className={cn(
           "mt-6 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-2",
-          compact && "mt-5 gap-3",
+          compact &&
+            "mt-5 gap-3 lg:flex-col lg:items-stretch xl:flex-row xl:items-center",
         )}
       >
         {steps.map((step, index) => (

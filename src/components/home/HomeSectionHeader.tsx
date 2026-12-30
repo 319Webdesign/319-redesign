@@ -20,7 +20,7 @@ export function HomeSectionHeader({
   onDark = false,
 }: HomeSectionHeaderProps) {
   return (
-    <header className={cn("max-w-3xl text-left", className)}>
+    <header className={cn("max-w-3xl min-w-0 text-left", className)}>
       <p
         className={cn(
           "flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em]",
@@ -37,7 +37,7 @@ export function HomeSectionHeader({
       <h2
         id={titleId}
         className={cn(
-          "mt-4 font-display text-[2rem] font-medium leading-[1.12] tracking-tight sm:text-[2.5rem] lg:text-[2.75rem]",
+          "mt-4 min-w-0 max-w-full font-display text-[2rem] font-medium leading-[1.12] tracking-tight [overflow-wrap:anywhere] text-balance sm:text-[2.5rem] lg:text-[2.75rem]",
           onDark ? "text-white" : "text-brand-dark",
           titleClassName,
         )}

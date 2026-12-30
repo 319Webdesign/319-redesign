@@ -3,7 +3,9 @@
  * Paketnamen, Beträge und Leistungsmerkmale nur hier pflegen.
  */
 
-export const inquiryEmail = "maik.schmidt@319webdesign.de";
+import { siteConfig } from "@/data/site";
+
+export const inquiryEmail = siteConfig.email;
 export const inquiryCtaLabel = "Per E-Mail anfragen";
 export const whatsappCtaLabel = "Per WhatsApp schreiben";
 

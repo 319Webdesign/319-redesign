@@ -1,3 +1,5 @@
+import { contactLeistungOnly, contactQuelleOnly } from "@/lib/build-contact-url";
+import { ratgeberArticleQuelle } from "@/data/contact-sources";
 import { handwerkerWebsite } from "./artikel/was-braucht-eine-handwerker-website";
 import { relaunchOhneSeoVerluste } from "./artikel/website-relaunch-ohne-seo-verluste";
 import { wieLangeDauertSeo } from "./artikel/wie-lange-dauert-seo";
@@ -17,6 +19,55 @@ export const ratgeberMeta = {
   description:
     "Ratgeber zu Webdesign, SEO, Website-Relaunch und lokaler Sichtbarkeit bei Google: Praxiswissen von 319Webdesign aus Trebur, verständlich erklärt.",
 } as const;
+
+/** Filter-Chips auf der Übersicht (nur Kategorien mit veröffentlichten Artikeln). */
+export const ratgeberOverviewFilterSlugs = [
+  "webdesign",
+  "seo",
+  "website-relaunch",
+] as const;
+
+export type RatgeberOverviewFilterSlug =
+  (typeof ratgeberOverviewFilterSlugs)[number];
+
+export function getRatgeberOverviewFilters(): {
+  slug: RatgeberOverviewFilterSlug | "all";
+  label: string;
+}[] {
+  const active = new Set(getPublishedArticles().map((a) => a.category));
+  const items: { slug: RatgeberOverviewFilterSlug | "all"; label: string }[] = [
+    { slug: "all", label: "Alle Artikel" },
+  ];
+  for (const slug of ratgeberOverviewFilterSlugs) {
+    if (active.has(slug)) {
+      items.push({ slug, label: getCategory(slug).label });
+    }
+  }
+  return items;
+}
+
+export function articleContactQuelle(slug: string): string {
+  return ratgeberArticleQuelle(slug);
+}
+
+export const ratgeberContact = {
+  title: "Sie haben eine konkrete Frage zu Ihrer Website?",
+  lead: "Lassen Sie uns gemeinsam herausfinden, welche Schritte für Ihr Unternehmen sinnvoll sind.",
+  primaryLabel: "Kostenloses Erstgespräch",
+  primaryHref: contactQuelleOnly("ratgeber"),
+  whatsappLabel: "Per WhatsApp schreiben",
+  trust: "Persönlich · Unverbindlich · Aus Trebur für Rhein-Main",
+} as const;
+
+export function articleContactHref(
+  slug: string,
+  leistung?: Parameters<typeof contactLeistungOnly>[0],
+): string {
+  if (leistung) {
+    return contactLeistungOnly(leistung, articleContactQuelle(slug));
+  }
+  return contactQuelleOnly(articleContactQuelle(slug));
+}
 
 export const ratgeberCategories: RatgeberCategory[] = [
   {
@@ -106,6 +157,8 @@ function blockText(block: RatgeberBlock): string {
       return block.items.map((i) => `${i.title} ${i.text}`).join(" ");
     case "example":
       return `${block.title} ${block.text}`;
+    case "infographic":
+      return "";
   }
 }
 

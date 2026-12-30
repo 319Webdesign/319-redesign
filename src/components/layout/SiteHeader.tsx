@@ -94,6 +94,13 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
+    // Menü nach Navigation (inkl. Browser-Zurück) schließen
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- bewusster Reset bei pathname-Wechsel
+    setMobileOpen(false);
+    setMobileLeistungenOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -137,6 +144,7 @@ export function SiteHeader() {
       ref={headerRef}
       className={cn(
         "sticky top-0 z-50 border-b border-border bg-bg transition-[padding,box-shadow] duration-300",
+        mobileOpen && "z-[90]",
         scrolled && "shadow-[0_1px_0_0_var(--color-border)]",
       )}
       onMouseLeave={leistungenDropdown.scheduleClose}

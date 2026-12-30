@@ -1,8 +1,7 @@
 "use client";
 
 import {
-  disableAnalytics,
-  enableAnalytics,
+  applyConsentToTracking,
   isWhatsAppHref,
   trackEmailClick,
   trackPageView,
@@ -11,6 +10,7 @@ import {
 } from "@/lib/analytics";
 import {
   CONSENT_CHANGE_EVENT,
+  hasStatisticsConsent,
   readConsent,
   type ConsentState,
 } from "@/lib/consent";
@@ -20,29 +20,23 @@ import { useEffect, useRef, useState } from "react";
 export function Analytics({ enabled = false }: { enabled?: boolean }) {
   const pathname = usePathname();
   const lastTrackedPath = useRef<string | null>(null);
-  const [allowed, setAllowed] = useState(false);
+  const [statisticsAllowed, setStatisticsAllowed] = useState(false);
 
   useEffect(() => {
     if (!enabled) return;
 
-    const existing = readConsent();
-    if (existing?.analytics) {
-      enableAnalytics();
-      setAllowed(true);
-    }
+    const syncFromStorage = (state: ConsentState | null) => {
+      applyConsentToTracking(state);
+      setStatisticsAllowed(hasStatisticsConsent(state));
+    };
+
+    syncFromStorage(readConsent());
 
     const onConsentChange = (event: Event) => {
       const state =
         (event as CustomEvent<ConsentState>).detail ?? readConsent();
-      if (state?.analytics) {
-        enableAnalytics();
-        lastTrackedPath.current = null;
-        setAllowed(true);
-        return;
-      }
-      disableAnalytics();
+      syncFromStorage(state);
       lastTrackedPath.current = null;
-      setAllowed(false);
     };
 
     window.addEventListener(CONSENT_CHANGE_EVENT, onConsentChange);
@@ -52,14 +46,18 @@ export function Analytics({ enabled = false }: { enabled?: boolean }) {
   }, [enabled]);
 
   useEffect(() => {
-    if (!enabled || !allowed) return;
+    if (!enabled || !statisticsAllowed) return;
     if (lastTrackedPath.current === pathname) return;
     lastTrackedPath.current = pathname;
     trackPageView(pathname);
-  }, [allowed, enabled, pathname]);
+  }, [statisticsAllowed, enabled, pathname]);
 
   useEffect(() => {
+    if (!enabled) return;
+
     function onClick(event: MouseEvent) {
+      if (!hasStatisticsConsent()) return;
+
       const target = event.target;
       if (!(target instanceof Element)) return;
       const anchor = target.closest("a");
@@ -83,7 +81,7 @@ export function Analytics({ enabled = false }: { enabled?: boolean }) {
 
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, []);
+  }, [enabled]);
 
   return null;
 }

@@ -70,13 +70,13 @@ export function HomeHeroFrame({
         {aside ? (
           <div
             className={cn(
-              "grid w-full items-center gap-10 lg:grid-cols-2 lg:gap-12",
+              "grid w-full min-w-0 items-center gap-10 lg:grid-cols-2 lg:gap-12",
               asideGridClassName,
             )}
           >
             <div
               className={cn(
-                "hero-home-copy flex w-full flex-col justify-center",
+                "hero-home-copy flex w-full min-w-0 max-w-full flex-col justify-center",
                 copyClassName ?? defaultCopyClassName,
               )}
             >
@@ -94,7 +94,7 @@ export function HomeHeroFrame({
         ) : (
           <div
             className={cn(
-              "hero-home-copy w-full",
+              "hero-home-copy w-full min-w-0 max-w-full",
               copyClassName ?? defaultCopyClassName,
             )}
           >

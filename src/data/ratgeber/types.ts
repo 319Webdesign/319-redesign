@@ -18,6 +18,11 @@ export type RatgeberCategory = {
 
 export type RatgeberLink = { label: string; href: string };
 
+export type RatgeberInfographicVariant =
+  | "seo-zeitplan"
+  | "handwerker-website"
+  | "relaunch-phasen";
+
 export type RatgeberBlock =
   | { type: "p"; text: string }
   | { type: "h3"; text: string }
@@ -39,7 +44,8 @@ export type RatgeberBlock =
       type: "timeline";
       items: { period: string; title: string; text: string }[];
     }
-  | { type: "example"; label: string; title: string; text: string; link?: RatgeberLink };
+  | { type: "example"; label: string; title: string; text: string; link?: RatgeberLink }
+  | { type: "infographic"; variant: RatgeberInfographicVariant };
 
 export type RatgeberSection = {
   /** Anker für das Inhaltsverzeichnis. */
@@ -73,6 +79,18 @@ export type RatgeberArticle = {
   sources: RatgeberLink[];
   relatedServices: { label: string; text: string; href: string }[];
   relatedArticles: string[];
-  cta: { title: string; lead: string; primaryLabel: string };
+  cta: {
+    title: string;
+    lead: string;
+    primaryLabel: string;
+    primaryHref?: string;
+  };
+  /** Eine kompakte Kontaktmöglichkeit im Artikelfluss (nach Abschnitt). */
+  inArticleCta?: {
+    afterSectionId: string;
+    text: string;
+    buttonLabel: string;
+    href: string;
+  };
   featured?: boolean;
 };

@@ -224,7 +224,14 @@
     }
   }
 
+  .client-logos-marquee-section {
+    contain: layout paint;
+    isolation: isolate;
+  }
+
   .logo-marquee {
+    overflow: hidden;
+    max-width: 100%;
     -webkit-mask-image: linear-gradient(
       90deg,
       transparent,
@@ -241,13 +248,35 @@
     );
   }
 
+  .logo-marquee-viewport {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .logo-marquee-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
   .logo-marquee-track {
     animation: logo-marquee 42s linear infinite;
     width: max-content;
+    will-change: transform;
   }
 
   .logo-marquee-track:hover {
     animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-marquee-track {
+      animation: none;
+      will-change: auto;
+    }
   }
 
   @keyframes logo-marquee {

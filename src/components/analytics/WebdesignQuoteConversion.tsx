@@ -1,7 +1,7 @@
 "use client";
 
 import { isWhatsAppHref, trackRequestQuote } from "@/lib/analytics";
-import { hasAnalyticsConsent } from "@/lib/consent";
+import { hasMarketingConsent } from "@/lib/consent";
 import { useEffect, useRef } from "react";
 
 function isWebdesignQuoteHref(href: string) {
@@ -24,7 +24,7 @@ export function WebdesignQuoteConversion() {
 
   useEffect(() => {
     function onClick(event: MouseEvent) {
-      if (trackedRef.current || !hasAnalyticsConsent()) return;
+      if (trackedRef.current || !hasMarketingConsent()) return;
 
       const target = event.target;
       if (!(target instanceof Element)) return;

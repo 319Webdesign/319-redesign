@@ -1,4 +1,8 @@
+import { ratgeberArticleQuelle } from "@/data/contact-sources";
+import { contactLeistungOnly } from "@/lib/build-contact-url";
 import type { RatgeberArticle } from "../types";
+
+const quelle = ratgeberArticleQuelle("was-braucht-eine-handwerker-website");
 
 export const handwerkerWebsite: RatgeberArticle = {
   slug: "was-braucht-eine-handwerker-website",
@@ -13,9 +17,9 @@ export const handwerkerWebsite: RatgeberArticle = {
   publishedAt: "2026-12-15",
   author: "maik-schmidt",
   intro:
-    "Die meisten Handwerksbetriebe haben genug zu tun. Trotzdem lohnt sich eine gute Website: Sie bringt die passenden Aufträge statt irgendwelcher Anfragen, hilft bei der Suche nach Fachkräften und beantwortet Fragen, für die sonst das Telefon klingelt. Diese Checkliste zeigt, was dafür nötig ist und was du dir sparen kannst.",
+    "Die meisten Handwerksbetriebe haben genug zu tun. Trotzdem lohnt sich eine gute Website: Sie bringt die passenden Aufträge statt irgendwelcher Anfragen, hilft bei der Suche nach Fachkräften und beantwortet Fragen, für die sonst das Telefon klingelt. Diese Checkliste zeigt, was dafür nötig ist und was Sie sich sparen können.",
   shortAnswer:
-    "Eine gute Handwerker-Website braucht klare Seiten zu den einzelnen Leistungen, ein sichtbares Einsatzgebiet, Fotos echter Projekte, eine Telefonnummer, die am Smartphone mit einem Tipp erreichbar ist, und ein kurzes Anfrageformular. Dazu kommen Vertrauenssignale wie Team und Bewertungen, die lokalen SEO-Grundlagen und, wenn du Personal suchst, ein Karrierebereich.",
+    "Eine gute Handwerker-Website braucht klare Seiten zu den einzelnen Leistungen, ein sichtbares Einsatzgebiet, Fotos echter Projekte, eine Telefonnummer, die am Smartphone mit einem Tipp erreichbar ist, und ein kurzes Anfrageformular. Dazu kommen Vertrauenssignale wie Team und Bewertungen, die lokalen SEO-Grundlagen und, wenn Sie Personal suchen, ein Karrierebereich.",
   keyTakeaways: [
     "Kunden wollen in Sekunden sehen: Macht der Betrieb, was ich brauche, und kommt er zu mir?",
     "Eigene Seiten pro Leistung helfen Kunden und Google gleichermaßen.",
@@ -34,13 +38,13 @@ export const handwerkerWebsite: RatgeberArticle = {
         },
         {
           type: "p",
-          text: "Profile auf Portalen oder in sozialen Netzwerken sind eine sinnvolle Ergänzung, aber du bestimmst dort weder die Regeln noch die Darstellung. Die eigene Website ist der einzige Ort, an dem du selbst entscheidest, was Kunden über deinen Betrieb erfahren.",
+          text: "Profile auf Portalen oder in sozialen Netzwerken sind eine sinnvolle Ergänzung, aber Sie bestimmen dort weder die Regeln noch die Darstellung. Die eigene Website ist der einzige Ort, an dem Sie selbst entscheiden, was Kunden über Ihren Betrieb erfahren.",
         },
       ],
     },
     {
       id: "leistungsseiten",
-      title: "Klare Seiten zu deinen Leistungen",
+      title: "Klare Seiten zu Ihren Leistungen",
       blocks: [
         {
           type: "p",
@@ -65,7 +69,7 @@ export const handwerkerWebsite: RatgeberArticle = {
       blocks: [
         {
           type: "p",
-          text: "Die zweite Frage jedes Kunden lautet: Kommt der Betrieb zu mir? Nenne dein Einsatzgebiet konkret, etwa die Orte im Umkreis oder die Landkreise, in denen du arbeitest. Das hilft Besuchern und Google, deine Website richtig zuzuordnen.",
+          text: "Die zweite Frage jedes Kunden lautet: Kommt der Betrieb zu mir? Nennen Sie Ihr Einsatzgebiet konkret, etwa die Orte im Umkreis oder die Landkreise, in denen Sie arbeiten. Das hilft Besuchern und Google, Ihre Website richtig zuzuordnen.",
         },
         {
           type: "callout",
@@ -81,11 +85,11 @@ export const handwerkerWebsite: RatgeberArticle = {
       blocks: [
         {
           type: "p",
-          text: "Nichts überzeugt so sehr wie die eigene Arbeit. Zeige abgeschlossene Projekte mit Foto, einer kurzen Beschreibung der Aufgabe und, wenn der Kunde einverstanden ist, dem Ort. Vorher-nachher-Bilder wirken besonders stark, wenn du passendes Material hast.",
+          text: "Nichts überzeugt so sehr wie die eigene Arbeit. Zeigen Sie abgeschlossene Projekte mit Foto, einer kurzen Beschreibung der Aufgabe und, wenn der Kunde einverstanden ist, dem Ort. Vorher-nachher-Bilder wirken besonders stark, wenn Sie passendes Material haben.",
         },
         {
           type: "p",
-          text: "Gute Fotos müssen nicht vom Profi sein. Ein aktuelles Smartphone, Tageslicht und eine aufgeräumte Baustelle reichen oft. Wichtig ist, dass es deine Projekte sind und nicht Bilder aus einer Datenbank.",
+          text: "Gute Fotos müssen nicht vom Profi sein. Ein aktuelles Smartphone, Tageslicht und eine aufgeräumte Baustelle reichen oft. Wichtig ist, dass es Ihre Projekte sind und nicht Bilder aus einer Datenbank.",
         },
       ],
     },
@@ -103,7 +107,7 @@ export const handwerkerWebsite: RatgeberArticle = {
             "Telefonnummer als anklickbarer Link, gut sichtbar im oberen Bereich",
             "Ein Button zur Anfrage auf jeder Leistungsseite",
             "Erreichbarkeitszeiten, damit niemand ins Leere anruft",
-            "WhatsApp oder E-Mail als Alternative, wenn du das im Alltag nutzt",
+            "WhatsApp oder E-Mail als Alternative, wenn Sie das im Alltag nutzen",
           ],
         },
       ],
@@ -114,7 +118,7 @@ export const handwerkerWebsite: RatgeberArticle = {
       blocks: [
         {
           type: "p",
-          text: "Ein gutes Formular spart dir Rückfragen. Es fragt nur ab, was du für eine erste Einschätzung wirklich brauchst, und ist am Smartphone in einer Minute ausgefüllt.",
+          text: "Ein gutes Formular spart Ihnen Rückfragen. Es fragt nur ab, was Sie für eine erste Einschätzung wirklich brauchen, und ist am Smartphone in einer Minute ausgefüllt.",
         },
         {
           type: "checklist",
@@ -142,7 +146,7 @@ export const handwerkerWebsite: RatgeberArticle = {
           items: [
             "Fotos von Team, Inhaber und Fahrzeugen",
             "Qualifikationen wie Meisterbrief oder Innungsmitgliedschaft, wenn sie zutreffen",
-            "Echte Kundenstimmen oder ein Hinweis auf deine Google-Bewertungen",
+            "Echte Kundenstimmen oder ein Hinweis auf Ihre Google-Bewertungen",
             "Ein vollständiges Impressum mit Adresse",
             "Ein kurzer Abschnitt zur Geschichte des Betriebs",
           ],
@@ -172,7 +176,7 @@ export const handwerkerWebsite: RatgeberArticle = {
       blocks: [
         {
           type: "p",
-          text: "Damit dein Betrieb bei Suchen wie „Elektriker Groß-Gerau“ auftaucht, muss Google verstehen, was du machst und wo. Die Grundlagen gehören in jede Handwerker-Website:",
+          text: "Damit Ihr Betrieb bei Suchen wie „Elektriker Groß-Gerau“ auftaucht, muss Google verstehen, was Sie machen und wo. Die Grundlagen gehören in jede Handwerker-Website:",
         },
         {
           type: "checklist",
@@ -196,7 +200,7 @@ export const handwerkerWebsite: RatgeberArticle = {
       blocks: [
         {
           type: "p",
-          text: "Bei regionalen Suchen erscheinen oft zuerst die Einträge aus Google Maps. Das Unternehmensprofil und die Website sollten deshalb zusammenpassen: dieselben Kontaktdaten, dieselben Leistungen, und das Profil verlinkt auf die passende Seite deiner Website.",
+          text: "Bei regionalen Suchen erscheinen oft zuerst die Einträge aus Google Maps. Das Unternehmensprofil und die Website sollten deshalb zusammenpassen: dieselben Kontaktdaten, dieselben Leistungen, und das Profil verlinkt auf die passende Seite Ihrer Website.",
         },
         {
           type: "p",
@@ -214,7 +218,7 @@ export const handwerkerWebsite: RatgeberArticle = {
             "**Schnell:** Bilder komprimiert, keine unnötigen Erweiterungen.",
             "**Mobil:** Jede Seite auf dem Smartphone geprüft.",
             "**Sicher:** Verschlüsselte Verbindung (HTTPS) und regelmäßige Updates.",
-            "**Pflegbar:** Du kannst Projekte und Stellen selbst ergänzen, wenn das vereinbart ist.",
+            "**Pflegbar:** Sie können Projekte und Stellen selbst ergänzen, wenn das vereinbart ist.",
             "**Rechtlich:** Impressum, Datenschutzerklärung und, falls nötig, ein Cookie-Hinweis.",
           ],
         },
@@ -222,7 +226,7 @@ export const handwerkerWebsite: RatgeberArticle = {
           type: "callout",
           tone: "info",
           title: "Hinweis",
-          text: "Die rechtlichen Anforderungen hängen vom Einzelfall ab. Für verbindliche Auskünfte wende dich an eine Rechtsberatung.",
+          text: "Die rechtlichen Anforderungen hängen vom Einzelfall ab. Für verbindliche Auskünfte wenden Sie sich an eine Rechtsberatung.",
         },
       ],
     },
@@ -282,6 +286,7 @@ export const handwerkerWebsite: RatgeberArticle = {
       id: "checkliste",
       title: "Die vollständige Checkliste",
       blocks: [
+        { type: "infographic", variant: "handwerker-website" },
         {
           type: "checklist",
           title: "Inhalte",
@@ -291,7 +296,7 @@ export const handwerkerWebsite: RatgeberArticle = {
             "Echte Projektfotos mit kurzer Beschreibung",
             "Team, Inhaber und Qualifikationen vorgestellt",
             "Kundenstimmen oder Hinweis auf Bewertungen",
-            "Karrierebereich, wenn du Personal suchst",
+            "Karrierebereich, wenn Sie Personal suchen",
           ],
         },
         {
@@ -326,7 +331,7 @@ export const handwerkerWebsite: RatgeberArticle = {
         },
         {
           type: "p",
-          text: "Wie ich Websites für Handwerksbetriebe umsetze, steht auf der Seite [Webdesign für Handwerker](/webdesign-handwerker). Hast du schon eine Website, die nicht mehr passt, lies den Ratgeber zum [Relaunch ohne SEO-Verluste](/ratgeber/website-relaunch-ohne-seo-verluste) oder schau dir an, wie ein [Website-Relaunch](/website-relaunch) bei mir abläuft. Weitere Beispiele findest du im [Portfolio](/portfolio).",
+          text: "Wie ich Websites für Handwerksbetriebe umsetze, steht auf der Seite [Webdesign für Handwerker](/webdesign-handwerker). Haben Sie schon eine Website, die nicht mehr passt, lesen Sie den Ratgeber zum [Relaunch ohne SEO-Verluste](/ratgeber/website-relaunch-ohne-seo-verluste) oder schauen Sie sich an, wie ein [Website-Relaunch](/website-relaunch) bei mir abläuft. Weitere Beispiele finden Sie im [Portfolio](/portfolio).",
         },
       ],
     },
@@ -335,7 +340,7 @@ export const handwerkerWebsite: RatgeberArticle = {
     {
       question: "Wie viele Seiten braucht eine Handwerker-Website?",
       answer:
-        "So viele, wie du wichtige Leistungen hast, plus Startseite, Über uns, Referenzen, Kontakt und gegebenenfalls Karriere. Für viele Betriebe sind das zwischen fünf und fünfzehn Seiten.",
+        "So viele, wie Sie wichtige Leistungen haben, plus Startseite, Über uns, Referenzen, Kontakt und gegebenenfalls Karriere. Für viele Betriebe sind das zwischen fünf und fünfzehn Seiten.",
     },
     {
       question: "Brauche ich professionelle Fotos?",
@@ -345,7 +350,7 @@ export const handwerkerWebsite: RatgeberArticle = {
     {
       question: "Reicht ein Profil bei Google oder auf Social Media?",
       answer:
-        "Als Ergänzung ja, als Ersatz eher nicht. Auf der eigenen Website bestimmst du selbst Inhalte und Darstellung, und das Google Unternehmensprofil wirkt stärker, wenn es auf eine gute Website verlinkt.",
+        "Als Ergänzung ja, als Ersatz eher nicht. Auf der eigenen Website bestimmen Sie selbst Inhalte und Darstellung, und das Google Unternehmensprofil wirkt stärker, wenn es auf eine gute Website verlinkt.",
     },
     {
       question: "Sollte ich Preise auf meiner Website angeben?",
@@ -371,7 +376,7 @@ export const handwerkerWebsite: RatgeberArticle = {
     },
     {
       label: "Lokale SEO",
-      text: "Damit dein Betrieb bei Suchen mit Ortsbezug auftaucht.",
+      text: "Damit Ihr Betrieb bei Suchen mit Ortsbezug auftaucht.",
       href: "/lokale-seo",
     },
     {
@@ -386,9 +391,16 @@ export const handwerkerWebsite: RatgeberArticle = {
     },
   ],
   relatedArticles: ["wie-lange-dauert-seo", "website-relaunch-ohne-seo-verluste"],
+  inArticleCta: {
+    afterSectionId: "checkliste",
+    text: "Sie planen eine neue Website für Ihren Betrieb?",
+    buttonLabel: "Webdesign für Handwerker anfragen",
+    href: contactLeistungOnly("webdesign", quelle),
+  },
   cta: {
-    title: "Du willst wissen, was deiner Handwerker-Website noch fehlt?",
-    lead: "Schick mir dein Gewerk, deinen Standort und, falls vorhanden, den Link zu deiner Website. Ich sage dir, wo der größte Hebel liegt.",
+    title: "Sie möchten wissen, was Ihrer Handwerker-Website noch fehlt?",
+    lead: "Schicken Sie mir Ihr Gewerk, Ihren Standort und, falls vorhanden, den Link zu Ihrer Website. Ich sage Ihnen, wo der größte Hebel liegt.",
     primaryLabel: "Kostenloses Erstgespräch",
+    primaryHref: contactLeistungOnly("webdesign", quelle),
   },
 };

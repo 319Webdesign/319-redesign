@@ -1,16 +1,18 @@
+import { siteConfig } from "@/data/site";
+
 export const legalContact = {
   company: "319Webdesign",
-  legalForm: "Einzelunternehmer",
+  /** Geschäftsbezeichnung / Markenname */
+  tradeName: "319Webdesign",
+  legalForm: "Einzelunternehmen",
   owner: "Maik Schmidt",
   profession: "Webdesigner",
-  street: "Weserstrasse 4",
-  zipCity: "65468 Trebur",
-  country: "Deutschland",
-  taxNumber: "007 866 03257",
-  email: "kontakt@319webdesign.com",
-  phoneDisplay: "+49 177 323 64 54",
-  phoneHref: "tel:+491773236454",
-  odrUrl: "https://ec.europa.eu/consumers/odr/",
+  street: siteConfig.address.street,
+  zipCity: `${siteConfig.address.zip} ${siteConfig.address.city}`,
+  country: siteConfig.address.country,
+  email: siteConfig.email,
+  phoneDisplay: siteConfig.phone,
+  phoneHref: siteConfig.phoneHref,
 } as const;
 
 export type LegalMeta = {
@@ -36,16 +38,27 @@ export type LegalBlock =
   | { type: "link"; href: string; label: string; external?: boolean };
 
 export type LegalSection = {
+  id?: string;
   title: string;
   blocks: readonly LegalBlock[];
+};
+
+export type LegalImpressumGrid = {
+  companyTitle: string;
+  companyRows: readonly LegalRow[];
+  contactTitle: string;
+  contactRows: readonly LegalRow[];
 };
 
 export type LegalPageContent = {
   eyebrow: string;
   title: string;
   lead: string;
+  /** Zusätzlicher Einleitungstext unterhalb des Datenschutz-Hero (TOC-Bereich). */
+  datenschutzIntro?: string;
   breadcrumbLabel: string;
   path: string;
+  impressumGrid?: LegalImpressumGrid;
   sections: readonly LegalSection[];
 };
 
@@ -73,68 +86,48 @@ export const datenschutzMeta: LegalMeta = {
   canonical: "/datenschutz",
 };
 
+const impressumCompanyRows: LegalRow[] = [
+  { label: "Name", value: legalContact.owner },
+  {
+    label: "Geschäftsbezeichnung",
+    value: legalContact.tradeName,
+  },
+  { label: "Unternehmensform", value: legalContact.legalForm },
+  { label: "Berufsbezeichnung", value: legalContact.profession },
+  {
+    label: "Anschrift",
+    lines: [legalContact.street, legalContact.zipCity, legalContact.country],
+  },
+];
+
+const impressumContactRows: LegalRow[] = [
+  {
+    label: "E-Mail",
+    value: legalContact.email,
+    href: `mailto:${legalContact.email}`,
+  },
+  {
+    label: "Telefon",
+    value: legalContact.phoneDisplay,
+    href: legalContact.phoneHref,
+  },
+];
+
 export const impressumContent: LegalPageContent = {
   eyebrow: "Rechtliches",
   title: "Impressum",
-  lead: "Angaben gemäß § 5 DDG und weitere rechtliche Hinweise zu 319Webdesign.",
+  lead: "Angaben zum Anbieter und rechtliche Informationen zu 319Webdesign.",
   breadcrumbLabel: "Impressum",
   path: "/impressum",
+  impressumGrid: {
+    companyTitle: "Unternehmensangaben",
+    companyRows: impressumCompanyRows,
+    contactTitle: "Kontaktinformationen",
+    contactRows: impressumContactRows,
+  },
   sections: [
     {
-      title: "Angaben gemäß § 5 DDG",
-      blocks: [
-        {
-          type: "card",
-          rows: [
-            {
-              label: "Unternehmen",
-              lines: [legalContact.company, legalContact.legalForm],
-            },
-            {
-              label: "Name des Inhabers",
-              value: legalContact.owner,
-            },
-            {
-              label: "Berufsbezeichnung",
-              value: legalContact.profession,
-            },
-            {
-              label: "Anschrift",
-              lines: [
-                legalContact.street,
-                legalContact.zipCity,
-                legalContact.country,
-              ],
-            },
-            {
-              label: "Steuernummer",
-              value: legalContact.taxNumber,
-            },
-          ],
-        },
-      ],
-    },
-    {
-      title: "Kontakt",
-      blocks: [
-        {
-          type: "card",
-          rows: [
-            {
-              label: "E-Mail",
-              value: legalContact.email,
-              href: `mailto:${legalContact.email}`,
-            },
-            {
-              label: "Telefon",
-              value: legalContact.phoneDisplay,
-              href: legalContact.phoneHref,
-            },
-          ],
-        },
-      ],
-    },
-    {
+      id: "haftung-inhalte",
       title: "Haftung für Inhalte",
       blocks: [
         {
@@ -148,6 +141,7 @@ export const impressumContent: LegalPageContent = {
       ],
     },
     {
+      id: "haftung-links",
       title: "Haftung für Links",
       blocks: [
         {
@@ -161,6 +155,7 @@ export const impressumContent: LegalPageContent = {
       ],
     },
     {
+      id: "urheberrecht",
       title: "Urheberrecht",
       blocks: [
         {
@@ -174,18 +169,9 @@ export const impressumContent: LegalPageContent = {
       ],
     },
     {
-      title: "Online-Streitbeilegung",
+      id: "verbraucherschlichtung",
+      title: "Verbraucherschlichtung",
       blocks: [
-        {
-          type: "p",
-          text: "Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:",
-        },
-        {
-          type: "link",
-          href: legalContact.odrUrl,
-          label: legalContact.odrUrl,
-          external: true,
-        },
         {
           type: "p",
           text: "Wir sind weder verpflichtet noch bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
@@ -198,11 +184,14 @@ export const impressumContent: LegalPageContent = {
 export const datenschutzContent: LegalPageContent = {
   eyebrow: "Rechtliches",
   title: "Datenschutzerklärung",
-  lead: "Informationen zur Verarbeitung personenbezogener Daten auf dieser Website.",
+  lead: "Informationen zur Verarbeitung Ihrer personenbezogenen Daten beim Besuch dieser Website.",
+  datenschutzIntro:
+    "Die folgenden Hinweise beschreiben, welche personenbezogenen Daten beim Besuch dieser Website verarbeitet werden und zu welchem Zweck. Sofern Sie uns kontaktieren, verarbeiten wir die von Ihnen mitgeteilten Angaben zur Bearbeitung Ihrer Anfrage.",
   breadcrumbLabel: "Datenschutz",
   path: "/datenschutz",
   sections: [
     {
+      id: "datenschutz-auf-einen-blick",
       title: "1. Datenschutz auf einen Blick",
       blocks: [
         { type: "h3", text: "Allgemeine Hinweise" },
@@ -213,6 +202,7 @@ export const datenschutzContent: LegalPageContent = {
       ],
     },
     {
+      id: "verantwortliche-stelle",
       title: "2. Verantwortliche Stelle",
       blocks: [
         {
@@ -224,7 +214,7 @@ export const datenschutzContent: LegalPageContent = {
           rows: [
             {
               label: "Unternehmen",
-              lines: [legalContact.company, legalContact.legalForm],
+              lines: [legalContact.tradeName, legalContact.legalForm],
             },
             {
               label: "Name des Inhabers",
@@ -248,10 +238,6 @@ export const datenschutzContent: LegalPageContent = {
               value: legalContact.phoneDisplay,
               href: legalContact.phoneHref,
             },
-            {
-              label: "Steuernummer",
-              value: legalContact.taxNumber,
-            },
           ],
         },
         {
@@ -261,41 +247,24 @@ export const datenschutzContent: LegalPageContent = {
       ],
     },
     {
-      title: "3. Datenerfassung auf dieser Website",
+      id: "hosting",
+      title: "3. Hosting",
       blocks: [
-        { type: "h3", text: "Cookies" },
         {
           type: "p",
-          text: "Diese Website nutzt Cookies. Cookies sind kleine Textdateien und richten auf Ihrem Endgerät keinen Schaden an. Einige Cookies sind für den Betrieb der Website erforderlich (notwendige Cookies), während andere uns helfen, die Nutzung der Website zu analysieren und zu verbessern (Analytics-Cookies).",
-        },
-        {
-          type: "p",
-          text: "Sie können Ihre Cookie-Einstellungen jederzeit über das Cookie-Banner anpassen oder Ihre Browser-Einstellungen ändern, um Cookies zu blockieren. Bitte beachten Sie, dass die Funktionalität der Website dadurch eingeschränkt sein kann.",
-        },
-        { type: "h3", text: "Google Analytics 4 und Google Ads" },
-        {
-          type: "p",
-          text: "Diese Website nutzt Google Analytics 4 sowie Conversion-Messung für Google Ads (Anbieter: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland; Mutterkonzern: Google LLC, USA). Die Dienste werden nur geladen, wenn Sie über das Cookie-Banner zugestimmt haben.",
-        },
-        {
-          type: "p",
-          text: "Vor einer Einwilligung ist der Google Consent Mode v2 auf „denied“ gesetzt (analytics_storage, ad_storage, ad_user_data und ad_personalization). Nach Ihrer Zustimmung werden Seitenaufrufe sowie erfolgreiche Projektanfragen (Event „request_quote“) und optionale Interaktionen mit Telefon-, E-Mail- oder WhatsApp-Links erfasst. IP-Adressen werden anonymisiert. Ein Besuch der Kontaktseite oder das bloße Ausfüllen des Formulars ohne erfolgreichen Versand gilt nicht als Conversion.",
-        },
-        {
-          type: "p",
-          text: "Die Einwilligung können Sie jederzeit über den Link „Cookie-Einstellungen“ im Footer mit Wirkung für die Zukunft widerrufen. Rechtsgrundlage der Verarbeitung ist Art. 6 Abs. 1 lit. a DSGVO.",
+          text: "Diese Website wird bei Vercel Inc. gehostet. Beim Aufruf werden technisch erforderliche Daten verarbeitet, damit die Seite ausgeliefert werden kann. Dazu können Server-Log-Dateien gehören, die Ihr Browser bzw. Ihr Endgerät automatisch übermittelt. Welche Daten der Hoster genau speichert und wie lange, ergibt sich aus den Vereinbarungen mit dem Hoster und dessen Datenschutzinformationen.",
         },
         { type: "h3", text: "Server-Log-Dateien" },
         {
           type: "p",
-          text: "Der Provider der Seiten erhebt und speichert automatisch Informationen in so genannten Server-Log-Dateien, die Ihr Browser automatisch an uns übermittelt. Dies sind:",
+          text: "Der Provider erhebt und speichert automatisch Informationen in Server-Log-Dateien. Dies können insbesondere sein:",
         },
         {
           type: "ul",
           items: [
             "Browsertyp und Browserversion",
             "verwendetes Betriebssystem",
-            "Referrer URL",
+            "Referrer-URL",
             "Hostname des zugreifenden Rechners",
             "Uhrzeit der Serveranfrage",
             "IP-Adresse",
@@ -303,29 +272,95 @@ export const datenschutzContent: LegalPageContent = {
         },
         {
           type: "p",
-          text: "Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen. Die Erfassung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO.",
+          text: "Eine Zusammenführung dieser Daten mit anderen Datenquellen erfolgt durch uns nicht. Die Verarbeitung dient der technischen Bereitstellung und Sicherheit der Website.",
         },
       ],
     },
     {
-      title: "4. Kontaktformular",
+      id: "cookies-einwilligung",
+      title: "4. Cookies, Local Storage und Einwilligung",
       blocks: [
         {
           type: "p",
-          text: "Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.",
+          text: "Diese Website verwendet technisch notwendige Mechanismen für den Betrieb (z. B. Auslieferung der Seite). Optional können Sie zusätzlich Statistik- und Marketing-Dienste zulassen.",
         },
         {
           type: "p",
-          text: "Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit der Erfüllung eines Vertrags zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist. In allen übrigen Fällen beruht die Verarbeitung auf unserem berechtigten Interesse an der effektiven Bearbeitung der an uns gerichteten Anfragen (Art. 6 Abs. 1 lit. f DSGVO) oder auf Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), sofern diese abgefragt wurde.",
+          text: "Ihre Auswahl speichern wir im Local Storage Ihres Browsers unter dem Schlüssel „319-consent“ (Kategorien Statistik und Marketing). Notwendige Funktionen bleiben auch ohne Zustimmung nutzbar.",
         },
         {
           type: "p",
-          text: "Die von Ihnen im Kontaktformular eingegebenen Daten verbleiben bei uns, bis Sie uns zur Löschung auffordern, Ihre Einwilligung zur Speicherung widerrufen oder der Zweck für die Datenspeicherung entfällt (z. B. nach abgeschlossener Bearbeitung Ihrer Anfrage). Zwingende gesetzliche Bestimmungen – insbesondere Aufbewahrungsfristen – bleiben unberührt.",
+          text: "Sie können Ihre Entscheidung jederzeit über „Cookie-Einstellungen“ im Footer oder auf dieser Seite ändern oder widerrufen. Vor einer Einwilligung für Google-Dienste setzen wir den Google Consent Mode v2 auf „denied“ (analytics_storage, ad_storage, ad_user_data, ad_personalization).",
+        },
+        { type: "h3", text: "Google Analytics 4 (Statistik)" },
+        {
+          type: "p",
+          text: "Mit Ihrer Zustimmung zur Kategorie „Statistik“ nutzen wir Google Analytics 4 (Anbieter: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland; Mutterkonzern: Google LLC, USA). Das Google-Tag wird erst nach Ihrer Einwilligung geladen. Wir erfassen dann u. a. Seitenaufrufe sowie Klicks auf Telefon-, E-Mail- und WhatsApp-Links. IP-Adressen werden in der Konfiguration anonymisiert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO.",
+        },
+        { type: "h3", text: "Google Ads (Marketing)" },
+        {
+          type: "p",
+          text: "Mit Ihrer Zustimmung zur Kategorie „Marketing“ messen wir erfolgreiche Projektanfragen (Events „request_quote“ und „conversion_event_request_quote“) für Google Ads. Ein bloßer Besuch der Kontaktseite oder das Ausfüllen des Formulars ohne erfolgreichen Versand gilt nicht als Conversion. Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO.",
         },
       ],
     },
     {
-      title: "5. Ihre Rechte",
+      id: "google-bewertungen",
+      title: "5. Google-Unternehmensprofil und Bewertungen",
+      blocks: [
+        {
+          type: "p",
+          text: "Auf dieser Website können Kundenbewertungen aus meinem Google-Unternehmensprofil angezeigt werden. Dazu ruft unser Server die Bewertungsdaten über die Google Places API ab. Verarbeitet werden serverseitig u. a. Bewertungstexte, Sternebewertungen, Autorennamen und Zeitangaben. Diese Inhalte werden auf der Website ausgegeben.",
+        },
+        {
+          type: "p",
+          text: "Profilbilder der Rezensenten werden, sofern von Google bereitgestellt, in Ihrem Browser direkt von Servern von Google (googleusercontent.com) geladen. Dabei kann Google technische Daten (z. B. IP-Adresse, Browserinformationen) erhalten, weil Ihr Gerät eine Verbindung zu Google aufbaut. Die Darstellung dient der authentischen Wiedergabe öffentlicher Bewertungen.",
+        },
+        {
+          type: "p",
+          text: "Sofern Bewertungstexte zur Anzeige ins Deutsche übersetzt werden, erfolgt dies serverseitig über die Google Cloud Translation API.",
+        },
+      ],
+    },
+    {
+      id: "kontaktformular",
+      title: "6. Kontaktformular und E-Mail",
+      blocks: [
+        {
+          type: "p",
+          text: "Wenn Sie das Kontaktformular nutzen, verarbeiten wir die von Ihnen eingegebenen Daten zur Bearbeitung Ihrer Anfrage. Dazu gehören insbesondere Name, E-Mail-Adresse, optional Telefonnummer und Nachricht, Angaben zu einer bestehenden Website sowie die im Formular gewählten Leistungen. Zusätzlich können interne Herkunftsinformationen (z. B. von welcher Seite Sie kamen) und ein Hinweis zu Leistung oder Paket in der Benachrichtigungs-E-Mail enthalten sein.",
+        },
+        {
+          type: "p",
+          text: "Die Übermittlung erfolgt verschlüsselt über HTTPS an unseren Server. Von dort werden die Daten per E-Mail an uns übermittelt und in unserem E-Mail-Postfach bearbeitet. Für das Kontaktformular betreiben wir keine separate Datenbank auf dieser Website.",
+        },
+        {
+          type: "p",
+          text: "Zum Schutz vor Missbrauch verwenden wir ein unsichtbares Honeypot-Feld sowie eine kurzfristige Begrenzung der Anzahl von Anfragen pro IP-Adresse im Arbeitsspeicher des Servers. Die IP-Adresse wird dabei nicht in den E-Mail-Inhalt aufgenommen.",
+        },
+        {
+          type: "p",
+          text: "Der Versand erfolgt über einen von uns konfigurierten E-Mail-Dienst (SMTP oder Resend). Anbieter und Verarbeitungsdetails ergeben sich aus dem jeweils eingesetzten Versandweg.",
+        },
+        {
+          type: "p",
+          text: "Sofern Sie uns Links mit Werbe-Parametern in der Adresszeile (z. B. utm_-Parameter oder gclid) folgen, können diese in der URL sichtbar sein. Sie werden derzeit nicht automatisch an das Kontaktformular übermittelt.",
+        },
+      ],
+    },
+    {
+      id: "externe-links",
+      title: "7. Externe Links (WhatsApp und soziale Netzwerke)",
+      blocks: [
+        {
+          type: "p",
+          text: "Auf der Website finden sich Links zu WhatsApp, Instagram und Facebook. Beim Anklicken verlassen Sie unsere Website. Für die Datenverarbeitung auf den Seiten der Anbieter gelten deren Datenschutzhinweise.",
+        },
+      ],
+    },
+    {
+      id: "ihre-rechte",
+      title: "8. Ihre Rechte",
       blocks: [
         { type: "p", text: "Sie haben jederzeit das Recht:" },
         {
@@ -350,7 +385,8 @@ export const datenschutzContent: LegalPageContent = {
       ],
     },
     {
-      title: "6. Stand dieser Datenschutzerklärung",
+      id: "stand",
+      title: "9. Stand dieser Datenschutzerklärung",
       blocks: [
         {
           type: "p",
@@ -358,7 +394,7 @@ export const datenschutzContent: LegalPageContent = {
         },
         {
           type: "p",
-          text: "Stand: September 2026",
+          text: "Stand: Dezember 2026",
         },
       ],
     },

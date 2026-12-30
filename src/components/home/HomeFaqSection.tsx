@@ -8,7 +8,7 @@ export function HomeFaqSection() {
       className="border-b border-border bg-[#F7F8FA]"
       aria-labelledby="home-faq-heading"
     >
-      <div className="site-container py-8 md:py-12 lg:py-16">
+      <div className="site-container min-w-0 py-8 md:py-12 lg:py-16">
         <HomeSectionHeader
           eyebrow={homeFaqContent.eyebrow}
           title={homeFaqContent.title}

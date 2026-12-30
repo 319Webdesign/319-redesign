@@ -69,7 +69,7 @@ export function ClientLogosSection({
 
   return (
     <section
-      className="border-b border-border bg-bg-soft/60"
+      className="client-logos-marquee-section w-full max-w-[100vw] overflow-hidden border-b border-border bg-bg-soft/60"
       aria-labelledby="client-logos-heading"
     >
       <div className="site-container pb-4 pt-8 sm:pb-5 sm:pt-10">
@@ -81,7 +81,7 @@ export function ClientLogosSection({
         </p>
       </div>
 
-      <div className="logo-marquee relative overflow-hidden py-2 pb-8 sm:pb-10">
+      <div className="logo-marquee relative w-full overflow-hidden py-2 pb-8 sm:pb-10">
         {prefersReducedMotion ? (
           <ul className="site-container flex list-none flex-wrap items-center justify-center gap-y-6">
             {items.map((client) => (
@@ -89,8 +89,9 @@ export function ClientLogosSection({
             ))}
           </ul>
         ) : (
+          <div className="logo-marquee-viewport relative h-12 w-full sm:h-14">
           <ul
-            className="logo-marquee-track flex list-none items-center"
+            className="logo-marquee-track flex h-full w-max list-none items-center"
             aria-label="Kundenlogos"
           >
             {items.map((client) => (
@@ -100,6 +101,7 @@ export function ClientLogosSection({
               <LogoItem key={`b-${client.src}`} {...client} decorative />
             ))}
           </ul>
+          </div>
         )}
       </div>
     </section>

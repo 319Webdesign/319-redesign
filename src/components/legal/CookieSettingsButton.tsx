@@ -1,6 +1,6 @@
 "use client";
 
-import { openCookieSettings } from "@/components/legal/CookieConsent";
+import { openCookieSettings } from "@/lib/consent";
 
 export function CookieSettingsButton() {
   return (

@@ -17,6 +17,7 @@ export const CONTACT_QUELLEN = [
   "handwerker",
   "immobilienmakler",
   "webdesign-darmstadt",
+  "ratgeber",
 ] as const;
 
 export type ContactQuelle = (typeof CONTACT_QUELLEN)[number];
@@ -32,8 +33,27 @@ export function isPortfolioProjectQuelle(value: string): boolean {
   return /^projekt-[a-z0-9-]+$/.test(value) && value.length <= 80;
 }
 
+/** Ratgeber-Artikel: `ratgeber-<slug>` */
+export function isRatgeberArticleQuelle(value: string): boolean {
+  return /^ratgeber-[a-z0-9-]+$/.test(value) && value.length <= 96;
+}
+
 export function isValidContactQuelle(value: string): boolean {
-  return isContactQuelle(value) || isPortfolioProjectQuelle(value);
+  return (
+    isContactQuelle(value) ||
+    isPortfolioProjectQuelle(value) ||
+    isRatgeberArticleQuelle(value)
+  );
+}
+
+export function ratgeberArticleQuelle(slug: string): string {
+  const normalized = slug
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+  return `ratgeber-${normalized}`;
 }
 
 export function portfolioProjectQuelle(slug: string): string {
@@ -64,6 +84,7 @@ const quelleLabels: Record<ContactQuelle, string> = {
   handwerker: "Webdesign für Handwerker",
   immobilienmakler: "Webdesign für Immobilienmakler",
   "webdesign-darmstadt": "Webdesign Darmstadt",
+  ratgeber: "Ratgeber-Übersicht",
 };
 
 export function contactQuelleLabel(quelle: string): string {
@@ -73,6 +94,10 @@ export function contactQuelleLabel(quelle: string): string {
   if (isPortfolioProjectQuelle(quelle)) {
     const slug = quelle.replace(/^projekt-/, "");
     return `Portfolio-Referenz (${slug})`;
+  }
+  if (isRatgeberArticleQuelle(quelle)) {
+    const slug = quelle.replace(/^ratgeber-/, "");
+    return `Ratgeber (${slug})`;
   }
   return quelle;
 }

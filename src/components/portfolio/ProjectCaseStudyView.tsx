@@ -281,7 +281,7 @@ export function ProjectCaseStudyView({
         <section className="border-b border-border bg-brand-dark text-white">
           <div className="site-container py-8 md:py-10 lg:py-12">
             <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/55">
                   {caseStudy.highlight.eyebrow}
                 </p>
@@ -292,7 +292,9 @@ export function ProjectCaseStudyView({
                   {caseStudy.highlight.description}
                 </p>
               </div>
-              <CaseStudyHighlightVisual highlight={caseStudy.highlight} />
+              <div className="min-w-0">
+                <CaseStudyHighlightVisual highlight={caseStudy.highlight} />
+              </div>
             </div>
           </div>
         </section>

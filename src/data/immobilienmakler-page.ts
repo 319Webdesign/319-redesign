@@ -33,7 +33,7 @@ export const immobilienmaklerHeroGridClassName =
   "lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:items-center lg:gap-10 xl:gap-12";
 
 export const immobilienmaklerHeroAsideClassName =
-  "lg:flex lg:min-w-0 lg:w-full lg:items-center lg:justify-end lg:overflow-visible lg:pl-0 lg:py-2 xl:-mr-1";
+  "lg:flex lg:min-w-0 lg:w-full lg:items-center lg:justify-end lg:overflow-hidden lg:pl-0 lg:py-2 xl:-mr-1 xl:overflow-visible";
 
 export const immobilienmaklerHeroSectionClassName = "overflow-visible";
 

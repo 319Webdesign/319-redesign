@@ -29,7 +29,7 @@ export function FaqAccordion({
   const [openIndex, setOpenIndex] = useState<number | null>(defaultOpenIndex);
 
   return (
-    <div className={cn("divide-y divide-border border-y border-border", className)}>
+    <div className={cn("min-w-0 divide-y divide-border border-y border-border", className)}>
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         const panelId = `${baseId}-panel-${index}`;
@@ -49,7 +49,7 @@ export function FaqAccordion({
                 )}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
               >
-                <span className="font-display text-base font-medium tracking-tight text-ink sm:text-lg">
+                <span className="min-w-0 flex-1 font-display text-base font-medium tracking-tight text-ink [overflow-wrap:anywhere] sm:text-lg">
                   {item.question}
                 </span>
                 {indicator === "plus-minus" ? (

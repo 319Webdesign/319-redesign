@@ -5,8 +5,8 @@ export const siteConfig = {
   phone: "+49 177 3236454",
   phoneHref: "tel:+491773236454",
   whatsappHref: "https://wa.me/491773236454",
-  email: "Maik.Schmidt@319Webdesign.de",
-  legalEmail: "kontakt@319webdesign.com",
+  /** Öffentliche geschäftliche Kontakt-E-Mail (Impressum, Footer, Mailto, JSON-LD). */
+  email: "maik.schmidt@319webdesign.de",
   address: {
     street: "Weserstrasse 4",
     zip: "65468",
