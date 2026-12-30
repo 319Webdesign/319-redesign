@@ -1,6 +1,7 @@
 import { CorporateDesignPage } from "@/components/services/CorporateDesignPage";
 import { corporateDesignFaq, corporateDesignMeta } from "@/data/corporate-design";
 import { breadcrumbJsonLd, faqJsonLd, JsonLd } from "@/lib/json-ld";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { defaultOpenGraph } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -17,7 +18,9 @@ export const metadata: Metadata = {
   ),
 };
 
-export default function CorporateDesignRoutePage() {
+export default async function CorporateDesignRoutePage() {
+  const reviews = await getGoogleReviews();
+
   return (
     <>
       <JsonLd
@@ -28,7 +31,7 @@ export default function CorporateDesignRoutePage() {
         ])}
       />
       <JsonLd data={faqJsonLd(corporateDesignFaq)} />
-      <CorporateDesignPage />
+      <CorporateDesignPage reviews={reviews} />
     </>
   );
 }

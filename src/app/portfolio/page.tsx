@@ -1,12 +1,10 @@
-import { SiteShell } from "@/components/layout/SiteShell";
 import {
-  PortfolioApproach,
-  PortfolioCta,
-  PortfolioFacts,
-  PortfolioFeatured,
-  PortfolioHero,
-  PortfolioTestimonials,
+  PortfolioContactSection,
+  PortfolioOverviewSection,
+  PortfolioPageHero,
 } from "@/components/portfolio";
+import { SiteShell } from "@/components/layout/SiteShell";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { breadcrumbJsonLd, JsonLd } from "@/lib/json-ld";
 import { defaultOpenGraph } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -23,7 +21,9 @@ export const metadata: Metadata = {
   ),
 };
 
-export default function PortfolioPage() {
+export default async function PortfolioPage() {
+  const { reviews } = await getGoogleReviews();
+
   return (
     <SiteShell>
       <JsonLd
@@ -33,12 +33,9 @@ export default function PortfolioPage() {
         ])}
       />
       <main>
-        <PortfolioHero />
-        <PortfolioFacts />
-        <PortfolioFeatured />
-        <PortfolioApproach />
-        <PortfolioTestimonials />
-        <PortfolioCta />
+        <PortfolioPageHero />
+        <PortfolioOverviewSection reviews={reviews} />
+        <PortfolioContactSection />
       </main>
     </SiteShell>
   );

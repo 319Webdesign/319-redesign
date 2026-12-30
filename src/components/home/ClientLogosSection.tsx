@@ -57,8 +57,15 @@ function LogoItem({
   );
 }
 
-export function ClientLogosSection() {
+export function ClientLogosSection({
+  logos = clientLogos,
+  lead = "Unternehmen, die bereits auf 319Webdesign vertrauen",
+}: {
+  logos?: readonly ClientLogo[];
+  lead?: string;
+} = {}) {
   const prefersReducedMotion = useHydratedReducedMotion();
+  const items = [...logos];
 
   return (
     <section
@@ -70,14 +77,14 @@ export function ClientLogosSection() {
           id="client-logos-heading"
           className="text-center text-sm text-ink-muted"
         >
-          Unternehmen, die bereits auf 319Webdesign vertrauen
+          {lead}
         </p>
       </div>
 
       <div className="logo-marquee relative overflow-hidden py-2 pb-8 sm:pb-10">
         {prefersReducedMotion ? (
           <ul className="site-container flex list-none flex-wrap items-center justify-center gap-y-6">
-            {clientLogos.map((client) => (
+            {items.map((client) => (
               <LogoItem key={client.src} {...client} />
             ))}
           </ul>
@@ -86,10 +93,10 @@ export function ClientLogosSection() {
             className="logo-marquee-track flex list-none items-center"
             aria-label="Kundenlogos"
           >
-            {clientLogos.map((client) => (
+            {items.map((client) => (
               <LogoItem key={`a-${client.src}`} {...client} />
             ))}
-            {clientLogos.map((client) => (
+            {items.map((client) => (
               <LogoItem key={`b-${client.src}`} {...client} decorative />
             ))}
           </ul>

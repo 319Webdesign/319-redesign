@@ -1,3 +1,4 @@
+import { getProjectDevicePreview } from "@/data/portfolio-device-assets";
 import { getProjectBySlug } from "@/data/projects";
 
 export const ueberMichMeta = {
@@ -5,279 +6,179 @@ export const ueberMichMeta = {
     absolute: "Über 319Webdesign | Persönliches Webdesign mit Maik Schmidt",
   },
   description:
-    "Lernen Sie Maik Schmidt und 319Webdesign kennen: persönliche Betreuung, direkte Kommunikation und individuelles Webdesign für Unternehmen und Handwerksbetriebe.",
+    "Maik Schmidt, Gründer von 319Webdesign in Trebur: persönliches Webdesign für Handwerk und regionale Unternehmen in Darmstadt, Groß-Gerau und Rhein-Main.",
   ogTitle: "Über 319Webdesign | Persönliches Webdesign mit Maik Schmidt",
   ogDescription:
-    "Lernen Sie Maik Schmidt und 319Webdesign kennen: persönliche Betreuung, direkte Kommunikation und individuelles Webdesign für Unternehmen und Handwerksbetriebe.",
+    "Maik Schmidt, Gründer von 319Webdesign in Trebur: persönliches Webdesign für Handwerk und regionale Unternehmen in Darmstadt, Groß-Gerau und Rhein-Main.",
   canonical: "/uber-mich",
 } as const;
 
 export const ueberMichHero = {
-  eyebrow: "Über 319Webdesign",
-  headline: "Persönliches Webdesign. Direkte Zusammenarbeit. Klare Ergebnisse.",
-  lead: "Ich bin Maik Schmidt und begleite Unternehmen persönlich bei der Entwicklung ihres digitalen Auftritts – von der ersten Idee bis zum Livegang und auf Wunsch auch darüber hinaus.",
-  primaryCta: "Projekt unverbindlich besprechen",
+  eyebrow: "ÜBER MICH",
+  titleLine1: "Hallo, ich bin Maik.",
+  titleLine2: "Ihr Webdesigner aus Trebur.",
+  lead: "Ich unterstütze Handwerksbetriebe und regionale Unternehmen dabei, sich online professionell zu präsentieren. Von der ersten Idee bis zur fertigen Website haben Sie bei mir einen festen Ansprechpartner.",
+  primaryCta: "Kostenloses Erstgespräch",
   primaryHref: "/kontakt",
-  secondaryCta: "Projekte ansehen",
+  secondaryCta: "Meine Projekte ansehen",
   secondaryHref: "/portfolio",
-  image: {
+  portrait: {
     src: "/maik.webp",
-    alt: "Maik Schmidt an seinem Arbeitsplatz – Webdesigner und Inhaber von 319Webdesign",
+    alt: "Porträt von Maik Schmidt, Webdesigner und Gründer von 319Webdesign",
+    width: 800,
+    height: 1000,
   },
 } as const;
 
-export const ueberMichIntro = {
-  eyebrow: "Wer hinter 319Webdesign steht",
-  headline: "Hallo, ich bin Maik.",
+export const ueberMichStory = {
+  eyebrow: "MEIN WEG",
+  title: "Wie aus einem Hobby 319Webdesign wurde.",
   paragraphs: [
-    "Ich entwickle Websites und digitale Lösungen für Unternehmen, die online professionell auftreten und einen direkten Ansprechpartner an ihrer Seite haben möchten.",
-    "Jedes Projekt beginne ich mit dem Zuhören: Was braucht Ihr Unternehmen wirklich? Welche Ziele soll die Website erfüllen? Daraus entsteht eine klare Struktur, ein individuelles Design und eine technische Umsetzung, die im Alltag funktioniert.",
-    "Ich mag klare Lösungen, direkte Kommunikation und Websites, die nicht nur gut aussehen, sondern im Alltag eines Unternehmens wirklich funktionieren.",
+    "2022 habe ich angefangen, mir Webdesign selbst beizubringen. Mich hat fasziniert, wie aus einer ersten Idee Schritt für Schritt eine funktionierende Website entsteht.",
+    "Aus dem anfänglichen Hobby wurde mit der Zeit der Wunsch, auch anderen Unternehmen bei ihrem Online-Auftritt zu helfen. Im Januar 2026 habe ich deshalb 319Webdesign gegründet.",
+    "Parallel dazu absolviere ich eine Ausbildung zum Fachinformatiker für Systemintegration. Dabei vertiefe ich mein technisches Verständnis, das mir auch bei der Entwicklung und Betreuung von Websites zugutekommt.",
+  ],
+  timeline: [
+    {
+      year: "2022",
+      title: "Die ersten eigenen Websites",
+      text: "Webdesign als Hobby entdeckt und eigenständig erlernt.",
+    },
+    {
+      year: "Januar 2026",
+      title: "Gründung von 319Webdesign",
+      text: "Der Schritt in die Selbstständigkeit.",
+    },
+    {
+      year: "Heute",
+      title: "Webdesign und IT",
+      text: "Kundenprojekte, persönliche Betreuung und Ausbildung zum Fachinformatiker für Systemintegration.",
+    },
   ],
 } as const;
 
-export const ueberMichWhy = {
-  eyebrow: "Warum es 319Webdesign gibt",
-  headline: "Webdesign ohne Agentur-Umwege.",
-  lead: "Viele Unternehmen möchten einen professionellen Webauftritt, aber keine komplizierten Agenturprozesse, wechselnde Ansprechpartner oder unnötige Abstimmungsschleifen.",
-  statements: [
-    {
-      reject: "Keine wechselnden Ansprechpartner.",
-      affirm: "Direkter Kontakt.",
-    },
-    {
-      reject: "Keine Standardlösung.",
-      affirm: "Individuelle Umsetzung.",
-    },
-    {
-      reject: "Keine unnötigen Prozesse.",
-      affirm: "Klare Abstimmung.",
-    },
+export const ueberMichBrand = {
+  eyebrow: "DER NAME HINTER DER MARKE",
+  title: "Warum eigentlich 319?",
+  paragraphs: [
+    "Die 319 stammt aus der Postleitzahl 64319 – der Postleitzahl von Pfungstadt. Einer Stadt, mit der ich mich bis heute besonders verbunden fühle.",
+    "Als ich einen Namen für mein Unternehmen gesucht habe, wollte ich etwas wählen, das einen persönlichen Bezug zu mir hat. So entstand 319Webdesign.",
+    "Heute arbeite ich von Trebur aus für Unternehmen in Darmstadt, Groß-Gerau und der gesamten Rhein-Main-Region.",
+  ],
+  plzSuffix: "Pfungstadt · Hessen",
+  regionHeadline: "In Trebur zu Hause. In Rhein-Main für Sie da.",
+  regionText:
+    "Von Trebur aus unterstütze ich Unternehmen in Darmstadt, Groß-Gerau, Pfungstadt und der gesamten Rhein-Main-Region bei ihrem digitalen Auftritt.",
+  regionLinks: [
+    { label: "Webdesign Darmstadt", href: "/webdesign/darmstadt" },
+    { label: "SEO Darmstadt", href: "/seo-darmstadt" },
+    { label: "Webdesign für Handwerker", href: "/webdesign-handwerker" },
+    { label: "Lokale SEO", href: "/lokale-seo" },
   ],
 } as const;
 
-export const ueberMichPrinciples = {
-  eyebrow: "Mein Anspruch",
-  headline: "Eine Website muss mehr können als gut aussehen.",
-  items: [
+export const ueberMichWorkStyle = {
+  eyebrow: "ZUSAMMENARBEIT",
+  title: "Was Sie von mir erwarten können.",
+  columns: [
     {
       number: "01",
-      title: "Verständlichkeit",
-      text: "Besucher sollen schnell verstehen, was ein Unternehmen anbietet.",
+      title: "Persönlicher Kontakt",
+      text: "Sie sprechen direkt mit der Person, die Ihre Website plant, gestaltet und entwickelt.",
     },
     {
       number: "02",
-      title: "Vertrauen",
-      text: "Ein professioneller Auftritt muss Kompetenz und Seriosität vermitteln.",
+      title: "Verständliche Beratung",
+      text: "Ich erkläre Ihnen, welche Lösungen für Ihr Unternehmen sinnvoll sind und welche Kosten damit verbunden sind.",
     },
     {
       number: "03",
-      title: "Nutzerfreundlichkeit",
-      text: "Die Website muss einfach bedienbar sein – auf Desktop und Smartphone.",
+      title: "Langfristige Betreuung",
+      text: "Auch nach der Veröffentlichung unterstütze ich Sie auf Wunsch bei Änderungen, Erweiterungen und der laufenden Betreuung Ihrer Website.",
     },
-    {
-      number: "04",
-      title: "Nachhaltigkeit",
-      text: "Die Website soll nicht nach sechs Monaten veraltet sein, sondern langfristig weiterentwickelt werden können.",
-    },
-  ],
-} as const;
-
-export const ueberMichCollaboration = {
-  eyebrow: "Direkt & transparent",
-  headline: "Sie wissen immer, mit wem Sie sprechen.",
-  lead: "Vom ersten Gespräch bis zur Umsetzung bleibt die Kommunikation direkt. Fragen gehen nicht durch mehrere Abteilungen und Entscheidungen müssen nicht über verschiedene Ansprechpartner laufen.",
-  steps: [
-    "Erstgespräch",
-    "Konzept",
-    "Design",
-    "Entwicklung",
-    "Abstimmung",
-    "Livegang",
-    "Betreuung",
-  ],
-  closing: "Ein Ansprechpartner über das gesamte Projekt hinweg.",
-} as const;
-
-export const ueberMichPersonalAdvantage = {
-  eyebrow: "Persönlich statt anonym",
-  headline: "Keine Hotline. Kein Ticketsystem. Kein Weiterreichen.",
-  lead: "Gerade bei kleineren und mittelständischen Unternehmen ist es hilfreich, wenn der Ansprechpartner das Unternehmen und das Projekt wirklich kennt.",
-  benefits: [
-    "weniger Missverständnisse",
-    "schnellere Abstimmungen",
-    "persönlicher Kontext bleibt erhalten",
-    "direkter Austausch",
-    "Entscheidungen werden einfacher",
   ],
 } as const;
 
 export const ueberMichProjectsSection = {
-  eyebrow: "Aus der Praxis",
-  headline: "Nicht nur Theorie – echte Projekte für echte Unternehmen.",
-  lead: "Ausgewählte Arbeiten, die zeigen, wie 319Webdesign Unternehmen online aufstellt.",
-  ctaLabel: "Alle Projekte ansehen",
+  eyebrow: "AUSGEWÄHLTE PROJEKTE",
+  title: "Einblicke in meine Arbeit.",
+  ctaLabel: "Alle Referenzen ansehen",
   ctaHref: "/portfolio",
 } as const;
 
 const projectSlugs = [
-  "he-immologis",
   "elektrotechnik-betrieb",
-  "heinerfilm",
+  "tierhotel-rhein-main",
+  "he-immologis",
 ] as const;
 
-const projectResults: Record<(typeof projectSlugs)[number], string> = {
-  "he-immologis":
-    "Moderner Immobilienauftritt mit direkter onOffice-Anbindung für die Objektverwaltung.",
+const projectSummaries: Record<(typeof projectSlugs)[number], string> = {
   "elektrotechnik-betrieb":
-    "Professioneller Unternehmensauftritt mit klarer Leistungsstruktur und einfacher Kontaktaufnahme.",
-  heinerfilm:
-    "Klarer Webauftritt zur Präsentation von Videoprojekten und unkomplizierter Anfrage.",
+    "Strukturierter Unternehmensauftritt mit klarer Leistungsdarstellung und Karriereweg.",
+  "tierhotel-rhein-main":
+    "Relaunch mit vertrauenswürdigem Auftritt und übersichtlicher Darstellung des Angebots.",
+  "he-immologis":
+    "Moderne Immobilienwebsite mit übersichtlicher Präsentation und onOffice-Anbindung.",
 };
 
-export function getUeberMichProjects() {
+export function getUeberMichProjectCards() {
   return projectSlugs
-    .map((slug) => getProjectBySlug(slug))
-    .filter((project): project is NonNullable<typeof project> => Boolean(project))
-    .map((project) => ({
-      title: project.shortTitle,
-      industry: project.industry,
-      result:
-        projectResults[project.slug as (typeof projectSlugs)[number]] ??
-        project.teaserResult,
-      href: project.href,
-      image: project.image,
-      service: project.service,
-    }));
+    .map((slug) => {
+      const project = getProjectBySlug(slug);
+      if (!project) return null;
+      const preview = getProjectDevicePreview(slug);
+      const imageSrc = preview?.desktop.src ?? project.image.src;
+      return {
+        slug,
+        industry: project.industry,
+        title: project.shortTitle,
+        description: projectSummaries[slug],
+        href: project.href,
+        image: {
+          src: imageSrc,
+          alt: `Website-Projekt ${project.shortTitle}`,
+          width: preview?.desktop.width ?? project.image.width,
+          height: preview?.desktop.height ?? project.image.height,
+        },
+      };
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
 }
 
-export const ueberMichAudience = {
-  eyebrow: "Passende Zusammenarbeit",
-  headline: "Am besten funktioniert die Zusammenarbeit, wenn …",
-  conditions: [
-    "… Sie einen direkten Ansprechpartner möchten.",
-    "… Ihr Unternehmen professioneller auftreten soll.",
-    "… Ihre aktuelle Website nicht mehr zu Ihrem Unternehmen passt.",
-    "… Sie Wert auf individuelle Lösungen legen.",
-    "… Sie keine komplizierte Agenturstruktur möchten.",
-    "… Sie langfristig jemanden für Website und digitalen Auftritt suchen.",
-  ],
-  focusLabel: "319Webdesign arbeitet vor allem mit:",
-  focus: [
-    "Handwerksbetrieben",
-    "regionalen Unternehmen",
-    "Dienstleistern",
-    "kleinen und mittelständischen Unternehmen",
-  ],
+export const ueberMichTestimonialsSection = {
+  eyebrow: "KUNDENSTIMMEN",
+  title: "Was meine Kunden über die Zusammenarbeit sagen.",
+  googleLinkLabel: "Alle Bewertungen auf Google ansehen",
 } as const;
 
-export const ueberMichQuality = {
-  eyebrow: "So arbeite ich",
-  headline: "Lieber sauber durchdacht als schnell zusammengesteckt.",
-  lead: "Jedes Projekt wird individuell aufgebaut und an Unternehmen, Zielgruppe und Anforderungen angepasst.",
-  items: [
-    {
-      title: "Klare Seitenstruktur",
-      text: "Inhalte werden so geordnet, dass Besucher schnell finden, was sie suchen.",
-    },
-    {
-      title: "Individuelles Design",
-      text: "Das Erscheinungsbild orientiert sich an Ihrem Unternehmen – nicht an Vorlagen.",
-    },
-    {
-      title: "Saubere technische Umsetzung",
-      text: "Stabil, wartbar und so gebaut, dass die Website im Alltag zuverlässig läuft.",
-    },
-    {
-      title: "Mobile Optimierung",
-      text: "Die Website funktioniert auf Smartphone und Desktop gleichermaßen gut.",
-    },
-    {
-      title: "SEO-Grundlagen",
-      text: "Technische und inhaltliche Grundlagen, damit Suchmaschinen die Seite verstehen können.",
-    },
-    {
-      title: "Performance",
-      text: "Schnelle Ladezeiten und eine ruhige Nutzerführung ohne unnötigen Ballast.",
-    },
-    {
-      title: "Sinnvolle Funktionen",
-      text: "Nur das, was Ihrem Unternehmen wirklich weiterhilft – keine Feature-Sammlung.",
-    },
-    {
-      title: "Persönliche Abstimmung",
-      text: "Entscheidungen entstehen im direkten Austausch, nicht über Umwege.",
-    },
-  ],
-  relatedLinks: [
-    { label: "Webdesign für Unternehmen", href: "/webdesign" },
-    { label: "Webdesign für Handwerker", href: "/webdesign-handwerker" },
-    {
-      label: "Professionelles Webdesign in Darmstadt",
-      href: "/webdesign/darmstadt",
-    },
-    {
-      label: "Suchmaschinenoptimierung in Darmstadt",
-      href: "/seo-darmstadt",
-    },
-  ],
-} as const;
-
-export const ueberMichPersonalNote = {
-  eyebrow: "Noch ein paar Worte zu mir",
-  headline: "Technik interessiert mich. Gute Zusammenarbeit noch mehr.",
-  text: "Mich begeistert an Webdesign die Kombination aus Gestaltung, Technik und dem direkten Austausch mit Unternehmen. Besonders spannend finde ich Projekte, bei denen aus einer ersten Idee Schritt für Schritt ein professioneller Auftritt entsteht, mit dem sich der Kunde wirklich identifizieren kann.",
-  valuesLabel: "Was mir wichtig ist:",
-  values: [
-    "Zuverlässigkeit",
-    "direkte Kommunikation",
-    "ehrliche Einschätzung",
-    "saubere Arbeit",
-    "langfristige Zusammenarbeit",
-  ],
+export const ueberMichContact = {
+  title: "Lernen wir uns kennen.",
+  lead: "Erzählen Sie mir von Ihrem Unternehmen und Ihren Ideen. In einem kostenlosen Erstgespräch finden wir gemeinsam heraus, wie ich Sie unterstützen kann.",
+  primaryLabel: "Kostenloses Erstgespräch",
+  primaryHref: "/kontakt",
+  whatsappLabel: "Per WhatsApp schreiben",
+  trust: "Unverbindlich · Persönlich · Transparente Festpreise",
 } as const;
 
 export const ueberMichFaq = [
   {
-    question: "Arbeite ich direkt mit dir zusammen?",
+    question: "Arbeite ich direkt mit Ihnen zusammen?",
     answer:
-      "Ja. Während des gesamten Projekts ist Maik Schmidt der direkte Ansprechpartner – von der ersten Abstimmung bis zum Livegang.",
+      "Ja. Sie sprechen während des gesamten Projekts direkt mit mir – von der ersten Abstimmung bis zum Livegang.",
   },
   {
-    question: "Arbeitest du alleine oder als Agentur?",
+    question: "Führen Sie 319Webdesign allein?",
     answer:
-      "319Webdesign wird persönlich geführt. Je nach Projekt können externe Leistungen oder Partner sinnvoll sein – die zentrale Kommunikation und Projektbetreuung bleibt jedoch bei 319Webdesign.",
+      "Ja. 319Webdesign ist mein Einzelunternehmen. Je nach Projekt können spezialisierte Partner sinnvoll sein – die zentrale Ansprechperson und Betreuung bleiben bei mir.",
   },
   {
-    question: "Mit welchen Unternehmen arbeitest du?",
+    question: "Mit welchen Unternehmen arbeiten Sie?",
     answer:
-      "Der Schwerpunkt liegt auf Handwerksbetrieben, regionalen Unternehmen, Dienstleistern und kleinen bis mittelständischen Unternehmen.",
+      "Mein Schwerpunkt liegt auf Handwerksbetrieben, Selbstständigen und regionalen Unternehmen in Darmstadt, Groß-Gerau und der Rhein-Main-Region.",
   },
   {
-    question: "Kannst du auch bestehende Websites übernehmen?",
+    question: "Unterstützen Sie mich auch nach dem Livegang?",
     answer:
-      "Ja. Bestehende Websites können analysiert, überarbeitet oder vollständig neu aufgebaut werden.",
-  },
-  {
-    question: "Begleitest du Projekte auch nach dem Livegang?",
-    answer:
-      "Ja. Auf Wunsch übernimmt 319Webdesign Wartung, Updates, Backups und kleinere Änderungen im Rahmen einer laufenden Betreuung.",
-  },
-  {
-    question: "Arbeitest du nur regional?",
-    answer:
-      "Die persönliche Ausrichtung hat einen starken regionalen Fokus rund um Darmstadt und das Rhein-Main-Gebiet. Projekte können je nach Umfang aber auch unabhängig vom Standort umgesetzt werden.",
+      "Ja. Auf Wunsch begleite ich Sie nach der Veröffentlichung bei Änderungen, Erweiterungen und der laufenden Betreuung Ihrer Website.",
   },
 ] as const;
-
-export const ueberMichClosing = {
-  eyebrow: "Lassen Sie uns sprechen",
-  headline:
-    "Sie suchen keinen großen Agenturapparat, sondern einen direkten Ansprechpartner?",
-  lead: "Erzählen Sie mir von Ihrem Unternehmen und Ihrem Projekt. In einem unverbindlichen Gespräch schauen wir gemeinsam, welche Lösung sinnvoll ist.",
-  primaryCta: "Kostenloses Erstgespräch vereinbaren",
-  primaryHref: "/kontakt",
-  secondaryCta: "Projekte ansehen",
-  secondaryHref: "/portfolio",
-  trust: "Persönlich · Unverbindlich · Direkter Ansprechpartner",
-} as const;

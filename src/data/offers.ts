@@ -63,9 +63,24 @@ export const inquiries = {
     "Hallo Maik, ich möchte meine bestehende Website überarbeiten lassen. Link zur bestehenden Website:",
   ),
   seo: inquiry(
-    "Anfrage zur SEO-Optimierung",
-    "Hallo Maik,\n\nich möchte eine bestehende Leistungsseite überarbeiten lassen.\n\nLink zur bestehenden Website:\n\nMein Vorhaben:\n",
-    "Hallo Maik, ich möchte eine bestehende Leistungsseite überarbeiten lassen. Link zur bestehenden Website:",
+    "Anfrage: Kostenloses SEO-Erstgespräch",
+    "Hallo Maik,\n\nich interessiere mich für lokale Suchmaschinenoptimierung.\n\nLink zur bestehenden Website:\n\nKurz zu meinem Unternehmen und meiner Region:\n",
+    "Hallo Maik, ich interessiere mich für lokale SEO. Link zur bestehenden Website:",
+  ),
+  seoStart: inquiry(
+    "Anfrage: SEO Start",
+    "Hallo Maik,\n\nich interessiere mich für das Paket SEO Start (einmalige Optimierung ab 490 €).\n\nLink zur bestehenden Website:\n\nKurz zu meinem Unternehmen:\n",
+    "Hallo Maik, ich interessiere mich für SEO Start (einmalige lokale SEO-Optimierung).",
+  ),
+  seoBasis: inquiry(
+    "Anfrage: SEO Basis",
+    "Hallo Maik,\n\nich interessiere mich für das Paket SEO Basis (99 € monatlich).\n\nLink zur bestehenden Website:\n\nKurz zu meinem Unternehmen:\n",
+    "Hallo Maik, ich interessiere mich für SEO Basis (monatliche SEO-Betreuung).",
+  ),
+  seoPlus: inquiry(
+    "Anfrage: SEO Plus",
+    "Hallo Maik,\n\nich interessiere mich für das Paket SEO Plus (179 € monatlich).\n\nLink zur bestehenden Website:\n\nKurz zu meinem Unternehmen:\n",
+    "Hallo Maik, ich interessiere mich für SEO Plus (laufende lokale SEO mit Optimierung).",
   ),
   webdesign: inquiry(
     "Anfrage zum Webdesign",
@@ -92,17 +107,173 @@ export const inquiries = {
     "Hallo Maik,\n\nich interessiere mich für Corporate Design.\n\nMein Vorhaben:\n",
     "Hallo Maik, ich interessiere mich für Corporate Design.",
   ),
+  corporateLogo: inquiry(
+    "Anfrage: Logo-Paket (ab 290 €)",
+    "Hallo Maik,\n\nich interessiere mich am Logo-Paket (ab 290 €).\n\nKurz zu meinem Unternehmen:\n",
+    "Hallo Maik, ich interessiere mich am Logo-Paket.",
+  ),
+  corporateDesignPackage: inquiry(
+    "Anfrage: Corporate Design (ab 590 €)",
+    "Hallo Maik,\n\nich interessiere mich am Corporate-Design-Paket (ab 590 €).\n\nKurz zu meinem Unternehmen:\n",
+    "Hallo Maik, ich interessiere mich am Corporate-Design-Paket (ab 590 €).",
+  ),
+  corporateBusinessBranding: inquiry(
+    "Anfrage: Business Branding (ab 990 €)",
+    "Hallo Maik,\n\nich interessiere mich am Business-Branding-Paket (ab 990 €).\n\nKurz zu meinem Unternehmen:\n",
+    "Hallo Maik, ich interessiere mich am Business-Branding-Paket.",
+  ),
   digital: inquiry(
     "Anfrage zu digitalen Lösungen",
     "Hallo Maik,\n\nich interessiere mich für eine digitale Lösung.\n\nMein Vorhaben:\n",
     "Hallo Maik, ich interessiere mich für eine digitale Lösung.",
+  ),
+  googleProfilSetup: inquiry(
+    "Anfrage: Google Unternehmensprofil einrichten (199 €)",
+    "Hallo Maik,\n\nich möchte mein Google Unternehmensprofil einrichten bzw. optimieren lassen (199 € einmalig).\n\nLink zum bestehenden Profil oder Website:\n\nKurz zu meinem Unternehmen:\n",
+    "Hallo Maik, ich möchte mein Google Unternehmensprofil optimieren lassen.",
+  ),
+  googleProfilCare: inquiry(
+    "Anfrage: Google Profilpflege (59 €/Monat)",
+    "Hallo Maik,\n\nich interessiere mich für die monatliche Profilpflege (59 € monatlich).\n\nLink zum Unternehmensprofil:\n\nKurz zu meinem Unternehmen:\n",
+    "Hallo Maik, ich interessiere mich für die monatliche Google-Profilpflege.",
+  ),
+  digitalOs: inquiry(
+    "Ähnliche digitale Lösung besprechen",
+    "Hallo Maik,\n\nich möchte eine ähnliche digitale Lösung wie Ihr 319Webdesign OS besprechen.\n\nMein Vorhaben:\n",
+    "Hallo Maik, ich möchte eine ähnliche digitale Lösung besprechen.",
   ),
   seoDarmstadt: inquiry(
     "Anfrage zur SEO-Optimierung in Darmstadt",
     "Hallo Maik,\n\nich möchte eine bestehende Leistungsseite überarbeiten lassen.\n\nLink zur bestehenden Website:\n\nMein Vorhaben:\n",
     "Hallo Maik, ich möchte eine bestehende Leistungsseite in Darmstadt überarbeiten lassen. Link zur bestehenden Website:",
   ),
+  betreuung: inquiry(
+    "Anfrage zur Website-Betreuung",
+    "Hallo Maik,\n\nich interessiere mich für die monatliche Website-Betreuung.\n\nLink zur bestehenden Website:\n\nKurz zu meinem Änderungsbedarf:\n",
+    "Hallo Maik, ich interessiere mich für die Website-Betreuung.",
+  ),
+  betreuungBusiness: inquiry(
+    "Anfrage: Business-Betreuung (89 €/Monat)",
+    "Hallo Maik,\n\nich interessiere mich für das Business-Betreuungspaket (89 € monatlich).\n\nLink zur bestehenden Website:\n\nKurz zu meinem Änderungsbedarf:\n",
+    "Hallo Maik, ich interessiere mich für das Business-Betreuungspaket (89 € monatlich).",
+  ),
+  betreuungPremium: inquiry(
+    "Anfrage: Premium-Betreuung (149 €/Monat)",
+    "Hallo Maik,\n\nich interessiere mich für das Premium-Betreuungspaket (149 € monatlich).\n\nLink zur bestehenden Website:\n\nKurz zu meinem Änderungsbedarf:\n",
+    "Hallo Maik, ich interessiere mich für das Premium-Betreuungspaket (149 € monatlich).",
+  ),
+  betreuungEinzel: inquiry(
+    "Anfrage: Einzelauftrag Website",
+    "Hallo Maik,\n\nich benötige Unterstützung für einzelne Änderungen an meiner Website (ohne monatlichen Vertrag).\n\nLink zur bestehenden Website:\n\nGewünschte Änderung:\n",
+    "Hallo Maik, ich benötige Unterstützung für einzelne Änderungen an meiner Website.",
+  ),
 } as const;
+
+/** Monatliche Website-Betreuung – zentrale Paketwerte */
+export const maintenancePackages = {
+  business: {
+    id: "business" as const,
+    name: "Business",
+    priceLabel: "89\u00a0€ / Monat",
+    minutesPerMonth: 45,
+    extraHourLabel: "75\u00a0€ pro Stunde",
+  },
+  premium: {
+    id: "premium" as const,
+    name: "Premium",
+    priceLabel: "149\u00a0€ / Monat",
+    minutesPerMonth: 90,
+    extraHourLabel: "75\u00a0€ pro Stunde",
+  },
+  adHocHourLabel: "85\u00a0€ / Stunde",
+  extraHourLabel: "75\u00a0€ pro Stunde",
+} as const;
+
+export const maintenancePackageTerms = [
+  "Die Änderungszeit gilt jeweils pro Monat.",
+  "Nicht genutzte Minuten verfallen zum Monatsende.",
+  "Technische Regelkontrollen und Kurzberichte werden nicht vom Änderungskontingent abgezogen.",
+  "Zusätzliche Arbeiten erfolgen ausschließlich nach vorheriger Abstimmung.",
+  "Mehraufwand wird mit 75 €/Stunde im 5-Minuten-Takt abgerechnet.",
+  "Beide Pakete haben drei Monate Mindestlaufzeit und sind anschließend monatlich kündbar.",
+  "Hosting, Domains und externe Lizenzkosten werden separat vereinbart.",
+] as const;
+
+/** Einstiegspreise digitale Lösungen – zentral für Landingpage und Listen */
+/** Google Unternehmensprofil – zentrale Paketwerte */
+export const googleProfilPackages = {
+  setup: {
+    id: "einrichtung",
+    name: "Einrichtung & Optimierung",
+    priceLabel: "199 €",
+    priceSuffix: "einmalig",
+    inquiry: inquiries.googleProfilSetup,
+    ctaLabel: "Profil optimieren lassen",
+  },
+  care: {
+    id: "profilpflege",
+    name: "Laufende Profilpflege",
+    priceLabel: "59 €",
+    priceSuffix: "/ Monat",
+    inquiry: inquiries.googleProfilCare,
+    ctaLabel: "Profilpflege anfragen",
+  },
+} as const;
+
+export const googleProfilPackageNotes = [
+  "Das Google Unternehmensprofil selbst ist kostenlos. Die genannten Preise beziehen sich auf meine Dienstleistungen für Einrichtung, Optimierung und Betreuung.",
+  "Zusätzliche Standorte, umfangreiche Datenpflege oder aufwendige Wiederherstellungsverfahren werden nach vorheriger Abstimmung separat angeboten.",
+  "Die genannten Preise verstehen sich als Startpreise für die beschriebene Leistung; der genaue Umfang wird vor Projektstart schriftlich festgehalten.",
+] as const;
+
+export const digitalSolutionPricing = [
+  {
+    id: "forms",
+    name: "Individuelle Formulare und Preisrechner",
+    priceLabel: "ab 290 €",
+  },
+  {
+    id: "automation",
+    name: "Automatisierungen",
+    priceLabel: "ab 490 €",
+  },
+  {
+    id: "api",
+    name: "API-Schnittstellen",
+    priceLabel: "ab 590 €",
+  },
+  {
+    id: "dashboard",
+    name: "Individuelle Dashboards",
+    priceLabel: "ab 890 €",
+  },
+  {
+    id: "portal",
+    name: "Kundenportale",
+    priceLabel: "ab 1.490 €",
+  },
+  {
+    id: "webapp",
+    name: "Individuelle Webanwendungen",
+    priceLabel: "ab 2.490 €",
+  },
+] as const;
+
+export const digitalSolutionPricingNotes = [
+  "Die genannten Preise sind Einstiegspreise für klar abgegrenzte, einfache Projekte im jeweiligen Bereich.",
+  "Nach einem persönlichen Erstgespräch erhalten Sie ein individuelles Angebot für den vereinbarten Funktionsumfang. Laufende Hosting-, Lizenz- und Drittanbieterkosten werden separat ausgewiesen, sofern sie für Ihr Projekt erforderlich sind.",
+  "Die genannten Preise verstehen sich als Startpreise für die beschriebene Leistung; der genaue Umfang wird vor Projektstart schriftlich festgehalten.",
+] as const;
+
+export const corporateDesignPackageNotes = [
+  "Druckkosten, kostenpflichtige Schriftlizenzen, zusätzliche Entwürfe und weitere Korrekturrunden werden bei Bedarf separat kalkuliert.",
+  "Die genannten Preise verstehen sich als Startpreise für die beschriebene Leistung; der genaue Umfang wird vor Projektstart schriftlich festgehalten.",
+] as const;
+
+export const maintenancePackageNotes = [
+  "Die genannten Monatspreise verstehen sich als Festpreise für die beschriebene Betreuung im jeweiligen Paket.",
+  "Einzelaufträge ohne Vertrag werden mit 85 € pro Stunde abgerechnet, Mehraufwand in den Paketen mit 75 € pro Stunde – jeweils im 5-Minuten-Takt nach vorheriger Abstimmung.",
+] as const;
 
 export type WebsitePackageId = "landingpage" | "firmenwebsite" | "business";
 
@@ -133,7 +304,7 @@ export const websitePackages: readonly WebsitePackage[] = [
       "Eine gebündelte Korrekturrunde, Funktionsprüfung und Veröffentlichung",
     ],
     inquiry: inquiries.landingpage,
-    href: "/webdesign#landingpage",
+    href: "/landingpage-erstellen-lassen",
   },
   {
     id: "firmenwebsite",
@@ -205,7 +376,7 @@ export const seoOffer = {
   priceNote:
     "Der Einstieg umfasst die Prüfung und konkrete Überarbeitung einer bestehenden Leistungsseite.",
   result:
-    "Du bekommst eine überarbeitete Leistungsseite und eine kurze Zusammenfassung der umgesetzten Änderungen.",
+    "Sie erhalten eine überarbeitete Leistungsseite und eine kurze Zusammenfassung der umgesetzten Änderungen.",
   includes: [
     "Prüfung einer bestehenden Leistungsseite",
     "Je nach Befund: Seitentitel, Meta-Beschreibung, Überschriften, Inhalte und interne Links",
@@ -213,7 +384,7 @@ export const seoOffer = {
     "Kurze Zusammenfassung der umgesetzten Änderungen",
   ],
   googleNote:
-    "Google und KI-Suchen lesen Seitentitel, Überschriften und den eigentlichen Seitentext. Wenn eine Leistungsseite klar sagt, welche Leistung du anbietest, für wen und in welchem Gebiet, können Suchsysteme und Besucher sie besser einordnen. Eine bestimmte Platzierung oder Empfehlung lässt sich daraus nicht ableiten.",
+    "Google und KI-Suchen lesen Seitentitel, Überschriften und den eigentlichen Seitentext. Wenn eine Leistungsseite klar sagt, welche Leistung Sie anbieten, für wen und in welchem Gebiet, können Suchsysteme und Besucher sie besser einordnen. Eine bestimmte Platzierung oder Empfehlung lässt sich daraus nicht ableiten.",
   extraNote:
     "Weitere Seiten, technische Sonderfälle oder eine umfangreichere Betreuung kalkuliere ich nach Sichtung. Dafür nenne ich hier keinen Pauschalpreis.",
   inquiry: inquiries.seo,
@@ -227,7 +398,7 @@ export const compactOffers = [
     name: websitePackages[0].name,
     priceLabel: websitePackages[0].priceLabel,
     result: websitePackages[0].result,
-    href: "/webdesign#landingpage",
+    href: "/landingpage-erstellen-lassen",
     linkLabel: "Landingpage ansehen",
   },
   {
@@ -376,6 +547,100 @@ export const websitePackageComparison = [
   label: string;
   values: Record<WebsitePackageId, WebsitePackageCell>;
 }[];
+
+export type SeoPackageId = "seo-start" | "seo-basis" | "seo-plus";
+
+export type SeoPackage = {
+  id: SeoPackageId;
+  name: string;
+  priceLabel: string;
+  priceSuffix?: string;
+  description: string;
+  features: readonly string[];
+  footnote?: string;
+  featured?: boolean;
+  featuredBadge?: string;
+  contractBadge?: string;
+  inquiry: OfferInquiry;
+  ctaLabel: string;
+};
+
+export const seoPackages: readonly SeoPackage[] = [
+  {
+    id: "seo-start",
+    name: "SEO Start",
+    priceLabel: "ab 490\u00a0€",
+    priceSuffix: "Einmalige Optimierung",
+    description:
+      "Für Unternehmen, die eine solide Grundlage für ihre lokale Sichtbarkeit schaffen möchten.",
+    features: [
+      "Website-Analyse",
+      "Lokale Keyword-Recherche",
+      "Technische SEO-Prüfung",
+      "Meta-Titel & Beschreibungen",
+      "Überschriftenstruktur",
+      "Interne Verlinkung",
+      "Strukturierte Daten",
+      "Google Unternehmensprofil",
+      "Search Console einrichten/prüfen",
+      "Abschlusskontrolle",
+    ],
+    footnote:
+      "Preisgrundlage: bis zu fünf bestehende Inhaltsseiten und ein Standort. Umfangreiche technische Anpassungen und zusätzliche Seiten werden nach Aufwand angeboten.",
+    inquiry: inquiries.seoStart,
+    ctaLabel: "SEO Start anfragen",
+  },
+  {
+    id: "seo-basis",
+    name: "SEO Basis",
+    priceLabel: "99\u00a0€ / Monat",
+    contractBadge: "Mindestlaufzeit 3 Monate",
+    description:
+      "Für Unternehmen, die ihre Sichtbarkeit regelmäßig überwachen und Veränderungen frühzeitig erkennen möchten.",
+    features: [
+      "Monatliche Console-Auswertung",
+      "Entwicklung Suchanfragen",
+      "Technische SEO-Kontrolle",
+      "Google-Profil kontrollieren",
+      "Monatlicher Kurzbericht",
+      "Handlungsempfehlungen",
+    ],
+    footnote:
+      "Monitoring und Auswertung – größere Umsetzungen separat. Mindestlaufzeit 3 Monate, danach monatlich kündbar.",
+    inquiry: inquiries.seoBasis,
+    ctaLabel: "SEO Basis anfragen",
+  },
+  {
+    id: "seo-plus",
+    name: "SEO Plus",
+    priceLabel: "179\u00a0€ / Monat",
+    contractBadge: "Mindestlaufzeit 3 Monate",
+    description:
+      "Für Unternehmen, die ihre bestehende Website kontinuierlich weiterentwickeln möchten.",
+    features: [
+      "Alles aus SEO Basis",
+      "Inhalte optimieren",
+      "Meta-Titel & Beschreibungen",
+      "Interne Verlinkung verbessern",
+      "Google-Profil pflegen",
+      "1 Google-Beitrag / Monat",
+      "Wettbewerbsbeobachtung",
+      "Optimierungsbericht",
+    ],
+    footnote:
+      "Aktive Optimierung im Rahmen von bis zu 2 Stunden/Monat inkl. Monitoring. Mindestlaufzeit 3 Monate, danach monatlich kündbar.",
+    featured: true,
+    featuredBadge: "Für kontinuierliche Optimierung",
+    inquiry: inquiries.seoPlus,
+    ctaLabel: "SEO Plus anfragen",
+  },
+] as const;
+
+export const seoPackageNotes = [
+  "Für die laufende Betreuung sollte eine geeignete SEO-Grundlage vorhanden sein. Bereits optimierte Websites können nach einer kurzen Prüfung direkt in die monatliche Betreuung übernommen werden.",
+  "Neue Landingpages, umfangreiche technische Anpassungen, ausführliche Ratgeberartikel und Werbekampagnen sind nicht Bestandteil der monatlichen Pakete. Zusatzleistungen erfolgen ausschließlich nach vorheriger Abstimmung für 75 € pro Stunde.",
+  "Eine bestimmte Platzierung bei Google lässt sich aus den genannten Leistungen nicht ableiten. Suchmaschinenoptimierung ist ein langfristiger Prozess – Ergebnisse können je nach Wettbewerb und Ausgangslage variieren.",
+] as const;
 
 export const websitePackageNotes = [
   "Bei Landingpage und Firmenwebsite ist eine gebündelte Korrekturrunde enthalten. Jede Website ist von Anfang an für Smartphone, Tablet und Desktop gebaut. SEO-Grundlagen wie Seitentitel, Meta-Beschreibung und eine klare Seitenstruktur gehören dazu. Eine bestimmte Platzierung bei Google lässt sich daraus nicht ableiten.",

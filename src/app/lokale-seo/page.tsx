@@ -1,6 +1,7 @@
 import { LokaleSeoPage } from "@/components/services/LokaleSeoPage";
 import { lokaleSeoFaq, lokaleSeoMeta } from "@/data/lokale-seo";
 import { breadcrumbJsonLd, faqJsonLd, JsonLd } from "@/lib/json-ld";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { defaultOpenGraph } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -17,7 +18,9 @@ export const metadata: Metadata = {
   ),
 };
 
-export default function LokaleSeoRoutePage() {
+export default async function LokaleSeoRoutePage() {
+  const reviews = await getGoogleReviews();
+
   return (
     <>
       <JsonLd
@@ -28,7 +31,7 @@ export default function LokaleSeoRoutePage() {
         ])}
       />
       <JsonLd data={faqJsonLd(lokaleSeoFaq)} />
-      <LokaleSeoPage />
+      <LokaleSeoPage reviews={reviews} />
     </>
   );
 }

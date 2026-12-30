@@ -9,8 +9,14 @@ function formatRating(value: number) {
   return value.toFixed(1).replace(".", ",");
 }
 
-export async function HeroGoogleRating({ className }: { className?: string }) {
-  const data = await getGoogleReviews();
+export async function HeroGoogleRating({
+  className,
+  prefetched,
+}: {
+  className?: string;
+  prefetched?: Awaited<ReturnType<typeof getGoogleReviews>>;
+}) {
+  const data = prefetched ?? (await getGoogleReviews());
 
   if (data.rating == null || data.userRatingsTotal == null) {
     return null;

@@ -38,9 +38,13 @@ function rowSurface(index: number) {
 
 const packageDivider = "border-l border-border-strong";
 
-export function WebsitePackageTable() {
+export function WebsitePackageTable({
+  embedded = false,
+}: {
+  embedded?: boolean;
+}) {
   return (
-    <div className="mt-8">
+    <div className={embedded ? undefined : "mt-8"}>
       <p className="mb-3 text-sm text-ink-muted md:hidden">
         Die Tabelle lässt sich seitlich verschieben, damit alle Pakete lesbar
         bleiben.

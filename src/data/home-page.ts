@@ -25,7 +25,7 @@ export const homePricingPackages = [
       "SEO-Grundlagen",
     ],
     ctaLabel: "Landingpage entdecken",
-    href: "/webdesign#landingpage",
+    href: "/landingpage-erstellen-lassen",
     image: {
       src: "/hero/hofmann-preview.webp",
       alt: "Website-Vorschau Baudienstleistungen Hofmann",

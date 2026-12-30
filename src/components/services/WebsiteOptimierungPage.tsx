@@ -1,285 +1,110 @@
-import { HeroSection } from "@/components/home/HeroSection";
-import { ProcessSection } from "@/components/home/ProcessSection";
+import { ClientLogosSection } from "@/components/home/ClientLogosSection";
 import { SiteShell } from "@/components/layout/SiteShell";
-import { InquiryActions } from "@/components/offers/InquiryActions";
-import { OfferIncludes } from "@/components/offers/OfferIncludes";
+import { ServiceAboutSection } from "@/components/service/ServiceAboutSection";
+import { ServiceContactSection } from "@/components/service/ServiceContactSection";
+import { ServiceContextLinksSection } from "@/components/service/ServiceContextLinksSection";
+import { ServiceFaqSection } from "@/components/service/ServiceFaqSection";
+import { ServiceFeaturesSection } from "@/components/service/ServiceFeaturesSection";
+import { ServiceHero } from "@/components/service/ServiceHero";
+import { ServiceLokaleSeoProcessSection } from "@/components/service/ServiceLokaleSeoProcessSection";
+import { ServiceProblemSection } from "@/components/service/ServiceProblemSection";
+import { ServiceSeoOfferSection } from "@/components/service/ServiceSeoOfferSection";
+import { WebsiteOptimierungExampleSection } from "@/components/service/website-optimierung/WebsiteOptimierungExampleSection";
+import { WebsiteOptimierungRelaunchSection } from "@/components/service/website-optimierung/WebsiteOptimierungRelaunchSection";
+import { inquiries } from "@/data/offers";
 import {
-  Button,
-  CtaBlock,
-  FaqAccordion,
-  RelatedLinks,
-  Reveal,
-  SectionHeader,
-} from "@/components/ui";
-import { inquiries, seoOffer, seoPriceLabel } from "@/data/offers";
-import {
-  websiteOptimierungCases,
-  websiteOptimierungClosing,
-  websiteOptimierungExample,
-  websiteOptimierungExampleId,
-  websiteOptimierungFaq,
-  websiteOptimierungFaqTitle,
-  websiteOptimierungHero,
-  websiteOptimierungOffer,
-  websiteOptimierungOfferId,
-  websiteOptimierungProcess,
-  websiteOptimierungRelated,
-  websiteOptimierungReference,
+  websiteOptimierungAbout,
+  websiteOptimierungContact,
+  websiteOptimierungContextLinks,
+  websiteOptimierungFaqSection,
+  websiteOptimierungFeatures,
+  websiteOptimierungHeroCopyClassName,
+  websiteOptimierungHeroLeadClassName,
+  websiteOptimierungHeroSectionClassName,
+  websiteOptimierungHeroTitleClassName,
+  websiteOptimierungPageFaq,
+  websiteOptimierungPageHero,
+  websiteOptimierungProblems,
+  websiteOptimierungProcessContent,
+  websiteOptimierungProcessCta,
   websiteOptimierungTitle,
-} from "@/data/website-optimierung";
-import { getProjectBySlug } from "@/data/projects";
-import { siteConfig } from "@/data/site";
-import { cn } from "@/lib/cn";
-import Image from "next/image";
-import Link from "next/link";
+} from "@/data/website-optimierung-page";
+import type { GoogleReviewsResponse } from "@/lib/google-reviews";
+import { FileQuestion, LayoutList, MousePointerClick } from "lucide-react";
 
-const frameShadow =
-  "shadow-[0_20px_50px_rgba(15,23,42,0.12),0_8px_20px_rgba(15,23,42,0.08)]";
+const websiteOptimierungBreadcrumbs = [
+  { label: "Start", href: "/" },
+  { label: "Leistungen", href: "/leistungen" },
+  { label: websiteOptimierungTitle },
+] as const;
 
-export function WebsiteOptimierungPage() {
-  const mager = getProjectBySlug(websiteOptimierungReference.projectSlug);
+const websiteOptimierungProblemIcons = [
+  FileQuestion,
+  LayoutList,
+  MousePointerClick,
+] as const;
 
+export function WebsiteOptimierungPage({
+  reviews,
+}: {
+  reviews: GoogleReviewsResponse;
+}) {
   return (
     <SiteShell>
       <main>
-        <HeroSection
-          headline={websiteOptimierungHero.headline}
-          lead={websiteOptimierungHero.lead}
-          primaryCta={websiteOptimierungHero.primaryCta}
-          primaryHref={websiteOptimierungHero.primaryHref}
-          secondaryCta={websiteOptimierungHero.secondaryCta}
-          secondaryHref={websiteOptimierungHero.secondaryHref}
-          inquiry={inquiries.seo}
-          showTrust={false}
-          breadcrumbs={[
-            { label: "Start", href: "/" },
-            { label: "Leistungen", href: "/leistungen" },
-            { label: websiteOptimierungTitle },
-          ]}
+        <ServiceHero
+          content={websiteOptimierungPageHero}
+          breadcrumbs={websiteOptimierungBreadcrumbs}
+          reviews={reviews}
+          showProjectShowcase
+          copyClassName={websiteOptimierungHeroCopyClassName}
+          titleClassName={websiteOptimierungHeroTitleClassName}
+          leadClassName={websiteOptimierungHeroLeadClassName}
+          sectionClassName={websiteOptimierungHeroSectionClassName}
         />
 
-        <OfferIncludes
-          items={seoOffer.includes}
-          lead={`${seoOffer.result} Bearbeitet wird eine bestehende Leistungsseite.`}
-          note={[seoOffer.googleNote, seoOffer.extraNote]}
-          priceLabel={seoPriceLabel}
+        <ClientLogosSection />
+
+        <ServiceProblemSection
+          eyebrow={websiteOptimierungProblems.eyebrow}
+          title={websiteOptimierungProblems.title}
+          lead={websiteOptimierungProblems.lead}
+          items={websiteOptimierungProblems.items}
+          icons={[...websiteOptimierungProblemIcons]}
         />
 
-        <section className="border-b border-border bg-bg">
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
-            <Reveal variant="slide">
-              <SectionHeader
-                title={websiteOptimierungCases.title}
-                lead={websiteOptimierungCases.lead}
-              />
-            </Reveal>
-            <div className="mt-14">
-              {websiteOptimierungCases.items.map((item, index) => (
-                <Reveal key={item.title} variant="slide" delay={index * 0.05}>
-                  <article className="border-t border-border py-10 last:border-b lg:py-12">
-                    <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-                      <div className="lg:col-span-4">
-                        <p className="font-display text-sm tabular-nums text-brand">
-                          {String(index + 1).padStart(2, "0")}
-                        </p>
-                        <h3 className="mt-3 max-w-xs font-display text-2xl font-medium tracking-tight text-ink sm:text-3xl">
-                          {item.title}
-                        </h3>
-                      </div>
-                      <div className="grid gap-6 sm:grid-cols-3 lg:col-span-8">
-                        <div>
-                          <p className="text-sm font-medium uppercase tracking-[0.12em] text-brand">
-                            Ausgangslage
-                          </p>
-                          <p className="mt-2 text-base leading-relaxed text-ink-muted">
-                            {item.problem}
-                          </p>
-                        </div>
-                        <div>
-                          <p className="text-sm font-medium uppercase tracking-[0.12em] text-brand">
-                            Änderung
-                          </p>
-                          <p className="mt-2 text-base leading-relaxed text-ink-muted">
-                            {item.change}
-                          </p>
-                        </div>
-                        <div>
-                          <p className="text-sm font-medium uppercase tracking-[0.12em] text-brand">
-                            Nutzen
-                          </p>
-                          <p className="mt-2 text-base leading-relaxed text-ink-muted">
-                            {item.benefit}
-                          </p>
-                        </div>
-                        {"example" in item && item.example ? (
-                          <p className="text-base leading-relaxed text-ink-subtle sm:col-span-3">
-                            {item.example}
-                          </p>
-                        ) : null}
-                      </div>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-            <Reveal variant="fade" delay={0.08}>
-              <div className="mt-12 max-w-3xl space-y-4 text-base leading-relaxed text-ink-muted sm:text-lg">
-                <p>{websiteOptimierungCases.feasibility}</p>
-                <p>{websiteOptimierungCases.region}</p>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        <section
-          id={websiteOptimierungOfferId}
-          tabIndex={-1}
-          className="scroll-mt-24 border-b border-border bg-bg-soft outline-none"
-        >
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
-            <Reveal variant="slide">
-              <SectionHeader title={websiteOptimierungOffer.title} />
-            </Reveal>
-            <Reveal variant="slide" delay={0.06}>
-              <p className="mt-6 max-w-3xl text-base leading-relaxed text-ink-muted sm:text-lg">
-                {websiteOptimierungOffer.note}
-              </p>
-              <div className="mt-8">
-                <InquiryActions inquiry={inquiries.seo} />
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        <section
-          id={websiteOptimierungExampleId}
-          tabIndex={-1}
-          className="scroll-mt-24 border-b border-border bg-bg-soft outline-none"
-        >
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
-            <Reveal variant="slide">
-              <SectionHeader title={websiteOptimierungExample.title} />
-            </Reveal>
-            <Reveal variant="fade" delay={0.04}>
-              <p className="mt-6 text-sm font-medium uppercase tracking-[0.12em] text-brand">
-                {websiteOptimierungExample.badge}
-              </p>
-              <p className="mt-3 max-w-3xl text-base leading-relaxed text-ink-subtle sm:text-lg">
-                {websiteOptimierungExample.note}
-              </p>
-            </Reveal>
-
-            <div className="mt-14 grid gap-10 lg:grid-cols-3 lg:gap-12">
-              {websiteOptimierungExample.parts.map((part, index) => (
-                <Reveal key={part.title} variant="slide" delay={index * 0.05}>
-                  <div className="border-t border-border-strong pt-6">
-                    <h3 className="font-display text-xl font-medium tracking-tight text-ink sm:text-2xl">
-                      {part.title}
-                    </h3>
-                    <p className="mt-3 text-base leading-relaxed text-ink-muted sm:text-lg">
-                      {part.text}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-
-            {mager ? (
-              <Reveal variant="slide" delay={0.06}>
-                <div className="mt-16 grid items-center gap-8 border-t border-border-strong pt-12 md:grid-cols-12 md:gap-10">
-                  <div className="md:col-span-5">
-                    <div
-                      className={cn(
-                        "overflow-hidden rounded-lg border border-border-strong bg-bg",
-                        frameShadow,
-                      )}
-                    >
-                      <Image
-                        src={mager.image.src}
-                        alt={mager.image.alt}
-                        width={mager.image.width}
-                        height={mager.image.height}
-                        sizes="(max-width: 768px) 100vw, 40vw"
-                        className="h-auto w-full"
-                      />
-                    </div>
-                  </div>
-                  <div className="md:col-span-7">
-                    <h3 className="font-display text-2xl font-medium tracking-tight text-ink sm:text-3xl">
-                      {websiteOptimierungReference.title}
-                    </h3>
-                    <p className="mt-3 text-sm text-ink-subtle">
-                      Projektart: {mager.projectType}
-                    </p>
-                    <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
-                      {websiteOptimierungReference.text}
-                    </p>
-                    <div className="mt-6">
-                      <Button
-                        href={mager.href}
-                        variant="secondary"
-                        size="md"
-                        className="w-full sm:w-auto"
-                      >
-                        {websiteOptimierungReference.linkLabel}
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            ) : null}
-          </div>
-        </section>
-
-        <ProcessSection
-          eyebrow={false}
-          title={websiteOptimierungProcess.title}
-          lead={websiteOptimierungProcess.lead}
-          steps={websiteOptimierungProcess.steps.map((step) => ({
-            title: step.title,
-            description: step.text,
-          }))}
-          showCta={false}
-          footer={
-            <p className="max-w-3xl text-base leading-relaxed text-white/75 sm:text-lg">
-              {websiteOptimierungProcess.relaunchBefore}{" "}
-              <Link
-                href={websiteOptimierungProcess.relaunchLink.href}
-                className="font-medium text-white underline underline-offset-4 transition-motion hover:text-cta"
-              >
-                {websiteOptimierungProcess.relaunchLink.label}
-              </Link>
-            </p>
-          }
+        <ServiceFeaturesSection
+          eyebrow={websiteOptimierungFeatures.eyebrow}
+          title={websiteOptimierungFeatures.title}
+          rows={websiteOptimierungFeatures.rows}
         />
 
-        <RelatedLinks
-          eyebrow={websiteOptimierungRelated.eyebrow}
-          title={websiteOptimierungRelated.title}
-          lead={websiteOptimierungRelated.lead}
-          items={websiteOptimierungRelated.items}
+        <WebsiteOptimierungExampleSection />
+
+        <ServiceSeoOfferSection inquiry={inquiries.seo} />
+
+        <WebsiteOptimierungRelaunchSection />
+
+        <ServiceLokaleSeoProcessSection
+          content={websiteOptimierungProcessContent}
+          cta={websiteOptimierungProcessCta}
+          stepNumberClassName="text-brand/28"
         />
 
-        <section className="border-b border-border bg-bg">
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
-            <Reveal variant="slide">
-              <SectionHeader title={websiteOptimierungFaqTitle} />
-            </Reveal>
-            <Reveal variant="slide" delay={0.08}>
-              <div className="mt-12">
-                <FaqAccordion items={websiteOptimierungFaq} />
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        <ServiceAboutSection content={websiteOptimierungAbout} />
 
-        <CtaBlock
-          title={websiteOptimierungClosing.title}
-          lead={websiteOptimierungClosing.lead}
-          inquiry={inquiries.seo}
-          phoneHref={siteConfig.phoneHref}
-          phoneLabel={siteConfig.phone}
+        <ServiceFaqSection
+          eyebrow={websiteOptimierungFaqSection.eyebrow}
+          title={websiteOptimierungFaqSection.title}
+          items={websiteOptimierungPageFaq}
         />
+
+        <ServiceContextLinksSection
+          title={websiteOptimierungContextLinks.title}
+          links={websiteOptimierungContextLinks.links}
+        />
+
+        <ServiceContactSection content={websiteOptimierungContact} />
       </main>
     </SiteShell>
   );

@@ -1,5 +1,6 @@
 import { UeberMichPage } from "@/components/about/UeberMichPage";
 import { ueberMichFaq, ueberMichMeta } from "@/data/ueber-mich";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import {
   breadcrumbJsonLd,
   faqJsonLd,
@@ -22,7 +23,9 @@ export const metadata: Metadata = {
   ),
 };
 
-export default function UeberMichRoutePage() {
+export default async function UeberMichRoutePage() {
+  const reviewsData = await getGoogleReviews();
+
   return (
     <>
       <JsonLd
@@ -33,7 +36,7 @@ export default function UeberMichRoutePage() {
       />
       <JsonLd data={personJsonLd()} />
       <JsonLd data={faqJsonLd(ueberMichFaq)} />
-      <UeberMichPage />
+      <UeberMichPage reviewsData={reviewsData} />
     </>
   );
 }

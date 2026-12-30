@@ -11,11 +11,11 @@ import {
   JsonLd,
   serviceJsonLd,
 } from "@/lib/json-ld";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { defaultOpenGraph } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  // `absolute` umgeht das Titeltemplate, damit die Marke nur einmal vorkommt.
   title: { absolute: handwerkerMeta.title },
   description: handwerkerMeta.description,
   alternates: { canonical: handwerkerPath },
@@ -26,7 +26,9 @@ export const metadata: Metadata = {
   ),
 };
 
-export default function WebdesignHandwerkerPage() {
+export default async function WebdesignHandwerkerPage() {
+  const reviews = await getGoogleReviews();
+
   return (
     <>
       <JsonLd
@@ -44,7 +46,7 @@ export default function WebdesignHandwerkerPage() {
         })}
       />
       <JsonLd data={faqJsonLd(handwerkerFaq)} />
-      <HandwerkerPage />
+      <HandwerkerPage reviews={reviews} />
     </>
   );
 }

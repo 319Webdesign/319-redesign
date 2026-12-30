@@ -13,6 +13,8 @@ import { useEffect, useState, type RefObject } from "react";
 
 type HeroProjectShowcaseProps = {
   sectionRef: RefObject<HTMLElement | null>;
+  leftColumn?: readonly HeroShowcaseImage[];
+  rightColumn?: readonly HeroShowcaseImage[];
 };
 
 function ShowcaseCard({ image }: { image: HeroShowcaseImage }) {
@@ -87,6 +89,8 @@ function ShowcaseColumn({
 
 export function HeroProjectShowcase({
   sectionRef,
+  leftColumn = heroShowcaseLeftColumn,
+  rightColumn = heroShowcaseRightColumn,
 }: HeroProjectShowcaseProps) {
   const reducedMotion = useHydratedReducedMotion();
   const [isMdUp, setIsMdUp] = useState(false);
@@ -135,12 +139,12 @@ export function HeroProjectShowcase({
             <div className="hero-showcase-rotate flex h-full w-full items-center justify-end pr-6 max-[1279px]:justify-center min-[1280px]:pr-10 min-[1536px]:pr-14">
               <div className="flex origin-center gap-6 max-[1199px]:scale-[0.9] min-[1280px]:translate-x-14 min-[1280px]:scale-100 min-[1536px]:translate-x-[5.5rem]">
                 <ShowcaseColumn
-                  images={heroShowcaseLeftColumn}
+                  images={leftColumn}
                   direction="up"
                   paused={animationPaused}
                 />
                 <ShowcaseColumn
-                  images={heroShowcaseRightColumn}
+                  images={rightColumn}
                   direction="down"
                   paused={animationPaused}
                   className="mt-14 hidden min-[1280px]:mt-16 min-[1280px]:block"

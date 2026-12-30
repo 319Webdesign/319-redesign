@@ -857,6 +857,72 @@ export const portfolioProjects: PortfolioProject[] = [
         "Projekt: Website-Relaunch für Tierhotel Rhein-Main – vom veralteten Auftritt zu einer klaren, modernen und anfrageorientierten Website.",
     },
   },
+  {
+    slug: "da-sound",
+    title: "Da-Sound",
+    shortTitle: "Da-Sound",
+    industry: "Eventtechnik",
+    role: "PA-Verleih",
+    location: "Rhein-Main",
+    duration: "4 Wochen",
+    service: "Website Relaunch",
+    href: "/portfolio/da-sound",
+    liveUrl: "https://www.da-sound.de",
+    logoSrc: "/kunden-logo/da-sound.svg",
+    heroLine: "Eventtechnik · Webdesign · Verleih",
+    serviceLabel: "Webdesign & Entwicklung",
+    projectType: "Website-Relaunch",
+    specialty: "Verleih & Anfrage",
+    summary:
+      "Überarbeiteter Webauftritt für PA-Verleih und Veranstaltungstechnik mit verständlichem Angebot und klaren Anfragewegen.",
+    teaserResult:
+      "Übersichtlicher Auftritt für Verleih, Technik und Anfragen – auch mobil gut nutzbar.",
+    result:
+      "Der Auftritt erklärt das Verleihangebot verständlich und macht Anfragen für Events einfacher.",
+    situationHeadline: "Was sollte sich verändern?",
+    situation:
+      "Das Angebot aus Verleih und Technik sollte online schneller erfassbar sein. Interessenten brauchten verständliche Leistungswege und zuverlässige Kontakt- sowie Shopfunktionen.",
+    goalHeadline: "Angebot verständlich, Anfragen ohne Umwege.",
+    goal:
+      "Eine Website, die Produktbereiche, Leistungen und Anfragen klar strukturiert – für Veranstalter, die kurzfristig Technik planen.",
+    implementationHeadline: "So wurde der Auftritt überarbeitet.",
+    implementation:
+      "Struktur, Design und Inhalte wurden auf das Verleihgeschäft ausgerichtet. Bewährte Anfrage- und Shopfunktionen blieben eingebunden.",
+    features: [
+      {
+        title: "Produktdarstellung",
+        text: "PA-Technik und Kategorien sind übersichtlich aufbereitet.",
+      },
+      {
+        title: "Leistungen",
+        text: "Veranstaltungstechnik und Vermietung sind verständlich beschrieben.",
+      },
+      {
+        title: "Anfragen",
+        text: "Kontakt- und Shopfunktionen bleiben für Bestandskunden erreichbar.",
+      },
+    ],
+    outcome:
+      "Veranstalter finden das passende Equipment schneller und erreichen Da-Sound ohne lange Suche.",
+    services: ["Webdesign", "Entwicklung", "Struktur", "Responsive Design"],
+    image: {
+      src: "/portfolio/desktop/da-sound.webp",
+      alt: "Startseite der Website von Da-Sound",
+      width: 1920,
+      height: 1200,
+    },
+    featured: false,
+    moreOrder: 6,
+    relatedServices: [
+      { label: "Webdesign für Unternehmen", href: "/webdesign" },
+      { label: "Digitale Lösungen", href: "/digitale-loesungen" },
+    ],
+    seo: {
+      title: "Da-Sound · Website für Eventtechnik",
+      description:
+        "Projekt: Webauftritt für Da-Sound – übersichtliche Produktdarstellung, Veranstaltungstechnik und klare Anfragewege für den PA-Verleih.",
+    },
+  },
 ];
 
 export function getProjectBySlug(slug: string) {

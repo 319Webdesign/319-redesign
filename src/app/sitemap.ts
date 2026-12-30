@@ -13,6 +13,7 @@ const STATIC_PATHS = [
   "/",
   "/leistungen",
   "/webdesign",
+  "/landingpage-erstellen-lassen",
   "/lokale-seo",
   "/corporate-design",
   "/digitale-loesungen",
@@ -31,7 +32,9 @@ const STATIC_PATHS = [
  */
 const LAST_MODIFIED: Record<string, string> = {
   "/website-relaunch": "2026-12-15",
-  "/seo-darmstadt": "2026-12-15",
+  "/seo-darmstadt": "2026-12-30",
+  "/webdesign/darmstadt": "2026-12-30",
+  "/website-optimierung": "2026-12-30",
   "/webdesign-handwerker": "2026-12-15",
   "/leistungen/google-unternehmensprofil": "2026-12-15",
   "/immobilienmakler-webdesign": "2026-12-15",

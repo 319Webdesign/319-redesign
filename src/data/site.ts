@@ -65,7 +65,7 @@ export const leistungenMegaMenu = {
         { label: "Website erstellen lassen", href: "/webdesign" },
         {
           label: "Landingpage erstellen lassen",
-          href: "/webdesign#landingpage",
+          href: "/landingpage-erstellen-lassen",
         },
         { label: "Website-Relaunch", href: "/website-relaunch" },
       ],
@@ -214,7 +214,7 @@ export const services = [
   {
     title: "Website-Betreuung",
     description:
-      "Wartung, Updates, Backups und kleinere Änderungen – persönlich und optional für 79 € im Monat.",
+      "Planbare monatliche Betreuung mit Zeitkontingent – Business ab 89 €, Premium ab 149 €. Optional und persönlich.",
     href: "/betreuung",
     icon: "shield" as const,
   },
@@ -339,7 +339,7 @@ export const faqItems = [
   {
     question: "Übernimmst du auch Wartung und Betreuung?",
     answer:
-      "Ja. Auf Wunsch übernehme ich die technische Betreuung Ihrer Website. Das Wartungspaket beinhaltet Updates, Backups sowie bis zu zwei Arbeitsstunden pro Monat für kleinere Änderungen oder Anpassungen. Eine Wartung ist nicht verpflichtend, wird jedoch empfohlen, damit Ihre Website langfristig sicher und aktuell bleibt.",
+      "Ja. Auf Wunsch betreue ich Ihre Website mit monatlichem Zeitkontingent (Business ab 89 € mit 45 Minuten Änderungszeit, Premium ab 149 € mit 90 Minuten), technischer Regelkontrolle und persönlichem Ansprechpartner. Eine Betreuung ist nicht verpflichtend – sinnvoll, wenn Sie Pflege und kleinere Änderungen nicht selbst übernehmen möchten.",
   },
   {
     question: "Kannst du auch bestehende Websites überarbeiten?",

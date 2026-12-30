@@ -20,6 +20,8 @@ const dedicatedSlugs = new Set([
   "website-optimierung",
   "homepage-handwerker",
   "immobilienmakler-webdesign",
+  "google-unternehmensprofil",
+  "webdesign-darmstadt",
 ]);
 
 export function generateStaticParams() {

@@ -5,6 +5,7 @@ type HomeSectionHeaderProps = {
   title: string;
   lead?: string;
   titleId?: string;
+  titleClassName?: string;
   className?: string;
   onDark?: boolean;
 };
@@ -14,6 +15,7 @@ export function HomeSectionHeader({
   title,
   lead,
   titleId,
+  titleClassName,
   className,
   onDark = false,
 }: HomeSectionHeaderProps) {
@@ -37,6 +39,7 @@ export function HomeSectionHeader({
         className={cn(
           "mt-4 font-display text-[2rem] font-medium leading-[1.12] tracking-tight sm:text-[2.5rem] lg:text-[2.75rem]",
           onDark ? "text-white" : "text-brand-dark",
+          titleClassName,
         )}
       >
         {title}

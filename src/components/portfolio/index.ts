@@ -1,8 +1,14 @@
 export { PortfolioHero } from "./PortfolioHero";
+export { PortfolioPageHero } from "./PortfolioPageHero";
 export { PortfolioFacts } from "./PortfolioFacts";
 export { PortfolioFeatured } from "./PortfolioFeatured";
 export { PortfolioCaseBlock } from "./PortfolioCaseBlock";
 export { PortfolioApproach } from "./PortfolioApproach";
 export { PortfolioTestimonials } from "./PortfolioTestimonials";
 export { PortfolioCta } from "./PortfolioCta";
+export { PortfolioOverviewSection } from "./PortfolioOverviewSection";
+export { PortfolioProjectShowcase } from "./PortfolioProjectShowcase";
+export { PortfolioContactSection } from "./PortfolioContactSection";
+export { ProjectDevicePreview } from "./ProjectDevicePreview";
+export { ProjectCaseStudyView } from "./ProjectCaseStudyView";
 export { ProjectDetailView } from "./ProjectDetailView";

@@ -1,9 +1,37 @@
 import {
-  websiteOptimierungCardLead,
+  seoDarmstadtContact,
+  seoDarmstadtContextLinks,
+  seoDarmstadtFeatures,
+  seoDarmstadtMeta,
+  seoDarmstadtPageFaq,
+  seoDarmstadtPageHero,
+  seoDarmstadtProblems,
+} from "@/data/seo-darmstadt-page";
+import {
+  webdesignDarmstadtContact,
+  webdesignDarmstadtContextLinks,
+  webdesignDarmstadtFeatures,
+  webdesignDarmstadtMeta,
+  webdesignDarmstadtPageFaq,
+  webdesignDarmstadtPageHero,
+  webdesignDarmstadtProblems,
+} from "@/data/webdesign-darmstadt-page";
+import type { FaqItem } from "@/components/ui/FaqAccordion";
+import {
   websiteOptimierungFaq,
+  websiteOptimierungMeta,
+  websiteOptimierungPageHero,
   websiteOptimierungPath,
   websiteOptimierungTitle,
 } from "@/data/website-optimierung";
+
+function mapFaqForServiceLanding(items: readonly FaqItem[]) {
+  return items.map(({ question, answer, links }) => ({
+    question,
+    answer,
+    ...(links ? { links: links.map((link) => ({ ...link })) } : {}),
+  }));
+}
 import {
   handwerkerCosts,
   handwerkerCta,
@@ -460,44 +488,33 @@ export const serviceLandings: ServiceLanding[] = [
     slug: "webdesign-darmstadt",
     title: "Webdesign Darmstadt",
     path: "/webdesign/darmstadt",
-    metaTitle: "Webdesign Darmstadt | Websites für Unternehmen",
-    metaDescription:
-      "Webdesign in Darmstadt für Unternehmen und Handwerk: individuelle Websites, klare Kontaktwege und persönliche Betreuung aus der Region. Unverbindlich sprechen.",
+    metaTitle: webdesignDarmstadtMeta.title,
+    metaDescription: webdesignDarmstadtMeta.description,
     hero: {
-      eyebrow: "Webdesign Darmstadt",
-      headline: "Websites, die lokal Vertrauen aufbauen und Anfragen bringen",
-      lead: "Individuelle Websites für Handwerksbetriebe und regionale Unternehmen im Raum Darmstadt — persönlich betreut, ohne Baukasten.",
-      primaryCta: "Per E-Mail anfragen",
-      secondaryCta: "Referenzen ansehen",
+      eyebrow: webdesignDarmstadtPageHero.eyebrow,
+      headline: webdesignDarmstadtPageHero.title,
+      lead: webdesignDarmstadtPageHero.lead,
+      primaryCta: webdesignDarmstadtPageHero.primaryCta,
+      secondaryCta: webdesignDarmstadtPageHero.secondaryCta,
       secondaryHref: "/portfolio",
       hideMedia: true,
     },
     problem: {
-      eyebrow: "Das Problem",
-      title: "Eine Website ohne Wirkung kostet dich Aufträge",
-      lead: "Viele Betriebe haben „eine Homepage“ — aber keine Seite, die überzeugt, gefunden wird und zum Anruf führt.",
-      items: [
-        {
-          title: "Austauschbares Design",
-          text: "Baukasten-Look signalisiert Durchschnitt. Genau das Vertrauen, das Auftraggeber brauchen, fehlt.",
-        },
-        {
-          title: "Keine lokale Klarheit",
-          text: "Wer du bist, wo du arbeitest und warum man dich wählen soll, steht nirgends greifbar.",
-        },
-        {
-          title: "Schwache Conversion",
-          text: "Besucher scrollen — und gehen. Ohne klare nächste Schritte bleiben Anfragen aus.",
-        },
-      ],
+      eyebrow: webdesignDarmstadtProblems.eyebrow,
+      title: webdesignDarmstadtProblems.title,
+      lead: webdesignDarmstadtProblems.lead,
+      items: webdesignDarmstadtProblems.items.map(({ title, description }) => ({
+        title,
+        text: description,
+      })),
     },
     solution: {
       eyebrow: "Die Lösung",
-      title: "Individuelles Webdesign mit einem Ziel: qualifizierte Anfragen",
-      lead: "Ich baue keine Visitenkarte online — sondern eine Website, die deinen Betrieb premium und greifbar macht.",
+      title: "Individuelles Webdesign mit Fokus auf qualifizierte Anfragen",
+      lead: "Ich baue keine Visitenkarte online – sondern eine Website, die Ihren Betrieb greifbar und vertrauenswürdig macht.",
       paragraphs: [
-        "Von der Struktur über Texte und Design bis zur technischen Umsetzung: alles aus einer Hand, direkt mit mir.",
-        "SEO, Ladezeiten und mobile Nutzung sind von Anfang an Teil des Konzepts — nicht ein Nachgedanke.",
+        "Von Struktur über Texte und Design bis zur technischen Umsetzung: alles aus einer Hand, direkt mit mir.",
+        "SEO-Grundlagen, Ladezeiten und mobile Nutzung sind von Anfang an Teil des Konzepts – nicht ein Nachgedanke.",
       ],
       note: {
         text: "Den Ablauf ohne Ortsbezug beschreibe ich auf der Seite zum",
@@ -505,128 +522,82 @@ export const serviceLandings: ServiceLanding[] = [
         href: "/webdesign",
       },
       alternative: {
-        text: "Wenn die Website in Darmstadt auch gefunden werden soll, gehört die regionale Sichtbarkeit dazu:",
+        text: "Wenn Ihre Website in Darmstadt auch gefunden werden soll, gehört die regionale Sichtbarkeit dazu:",
         linkLabel: "Suchmaschinenoptimierung in Darmstadt",
         href: "/seo-darmstadt",
       },
     },
     benefits: {
-      eyebrow: "Vorteile",
-      title: "Was du konkret bekommst",
-      lead: "Ergebnisorientiert — nicht Feature-Listen.",
-      items: [
-        {
-          title: "Design, das zu deinem Betrieb passt",
-          text: "Keine Templates. Eine klare visuelle Sprache, die Handwerk und Regionalität ernst nimmt.",
-        },
-        {
-          title: "Struktur für Google und Menschen",
-          text: "Seitenaufbau, Headings und Inhalte so, dass Besucher und Suchmaschinen dich verstehen.",
-        },
-        {
-          title: "Schnelle, moderne Technik",
-          text: "Kurze Ladezeiten, saubere Umsetzung, ohne Page-Builder-Ballast.",
-        },
-        {
-          title: "Persönliche Betreuung",
-          text: "Kurze Wege, ehrliches Feedback, Entscheidungen ohne Agentur-Umwege.",
-        },
-      ],
+      eyebrow: webdesignDarmstadtFeatures.eyebrow,
+      title: webdesignDarmstadtFeatures.title,
+      lead: "Konkrete Bausteine – abgestimmt auf Handwerk und regionale Unternehmen.",
+      items: webdesignDarmstadtFeatures.rows.map(({ title, description }) => ({
+        title,
+        text: description,
+      })),
     },
     relatedProjectHrefs: [
       "/portfolio/elektrotechnik-betrieb",
       "/portfolio/he-immologis",
     ],
-    faq: [
-      {
-        question: "Was kostet Webdesign in Darmstadt bei dir?",
-        answer:
-          "Dieselben Pakete wie auf der Webdesign-Seite: Landingpage ab 890 €, Firmenwebsite ab 1.340 €, Business-Website auf Anfrage. Der Basispreis gilt für den beschriebenen Umfang.",
-      },
-      {
-        question: "Wie lange dauert ein neues Webdesign-Projekt?",
-        answer:
-          "Typisch wenige Wochen bis etwa zwei Monate — abhängig von Feedback und Content-Lieferung.",
-      },
-      {
-        question: "Erstelle ich auch die Texte?",
-        answer:
-          "Ja, auf Wunsch. Wir können Inhalte gemeinsam erarbeiten oder vorhandene Texte professionell schärfen.",
-      },
-      {
-        question: "Für wen ist das Angebot gedacht?",
-        answer:
-          "Für Handwerksbetriebe und regionale Unternehmen im Raum Darmstadt / Rhein-Main, die Anfragen wollen — nicht nur Online-Präsenz.",
-      },
-    ],
+    faq: mapFaqForServiceLanding(webdesignDarmstadtPageFaq),
     related: {
       eyebrow: "Weiterlesen",
-      title: "Passende Leistungen für dein Unternehmen",
-      lead: "Webdesign in Darmstadt steht neben dem allgemeinen Angebot und den Seiten für bestimmte Betriebe.",
+      title: webdesignDarmstadtContextLinks.title,
+      lead: "Webdesign in Darmstadt ergänzt sich mit SEO, Handwerker-Seiten und Relaunch.",
       items: [
         {
-          label: "Webdesign für Handwerker",
-          text: "Leistungsseiten, Einsatzgebiet und ein kurzer Weg zur Anfrage für Handwerksbetriebe.",
-          href: "/webdesign-handwerker",
+          label: webdesignDarmstadtContextLinks.links[0].label,
+          text: "Regionale Sichtbarkeit und Optimierung bestehender Leistungsseiten.",
+          href: webdesignDarmstadtContextLinks.links[0].href,
         },
         {
-          label: "Website neu aufbauen",
-          text: "Wenn die bestehende Homepage veraltet ist, startet ein Relaunch bei Struktur, Technik und Anfragen.",
-          href: "/website-relaunch",
+          label: webdesignDarmstadtContextLinks.links[2].label,
+          text: "Leistungsseiten und klarer Anfrageweg für Handwerksbetriebe.",
+          href: webdesignDarmstadtContextLinks.links[2].href,
         },
         {
           label: "Projekte aus der Praxis",
-          text: "Echte Auftritte, darunter Betriebe aus Darmstadt und dem Rhein-Main-Gebiet.",
+          text: "Echte Auftritte aus Rhein-Main – unter anderem Groß-Gerau und Rhein-Neckar.",
           href: "/portfolio",
         },
       ],
     },
     cta: {
-      title: "Bereit für Webdesign, das wirkt?",
-      lead: "Schreib mir kurz dein Vorhaben. Wenn schon eine Website existiert, reicht zusätzlich der Link.",
+      title: webdesignDarmstadtContact.title,
+      lead: webdesignDarmstadtContact.lead,
     },
   },
   {
     slug: "seo-darmstadt",
     title: "SEO Darmstadt",
     path: "/seo-darmstadt",
-    metaTitle: "SEO Darmstadt | Suchmaschinenoptimierung",
-    metaDescription:
-      "Suchmaschinenoptimierung in Darmstadt für regionale Unternehmen: Struktur, Inhalte und Google-Unternehmensprofil. Persönlich und ohne Ranking-Garantien.",
+    metaTitle: seoDarmstadtMeta.title,
+    metaDescription: seoDarmstadtMeta.description,
     hero: {
-      eyebrow: "SEO Darmstadt",
-      headline: "Bestehende Leistungsseite für Darmstadt überarbeiten",
-      lead: "Ich prüfe eine bestehende Leistungsseite und überarbeite Titel, Texte und interne Links so, dass Leistung und Region klarer werden. Ohne Ranking-Versprechen.",
-      primaryCta: "Per E-Mail anfragen",
-      secondaryCta: "Leistungen ansehen",
+      eyebrow: seoDarmstadtPageHero.eyebrow,
+      headline: seoDarmstadtPageHero.title,
+      lead: seoDarmstadtPageHero.lead,
+      primaryCta: seoDarmstadtPageHero.primaryCta,
+      secondaryCta: seoDarmstadtPageHero.secondaryCta,
       secondaryHref: "/leistungen",
     },
     problem: {
-      eyebrow: "Das Problem",
-      title: "Ohne lokale SEO bleibst du unsichtbar",
-      lead: "Die beste Website hilft wenig, wenn niemand dich bei Google findet — genau dann, wenn der Bedarf da ist.",
-      items: [
-        {
-          title: "Falsche Keywords",
-          text: "Seiten ranken für Begriffe, die keine Aufträge bringen — oder gar nicht.",
-        },
-        {
-          title: "Schwache Seitenstruktur",
-          text: "Wichtige Leistungen und Orte sind versteckt oder fehlen komplett.",
-        },
-        {
-          title: "Technik bremst Ranking",
-          text: "Langsame Ladezeiten, unklare Headings und fehlende Basis-SEO kosten Positionen.",
-        },
-      ],
+      eyebrow: seoDarmstadtProblems.eyebrow,
+      title: seoDarmstadtProblems.title,
+      lead: seoDarmstadtProblems.lead,
+      items: seoDarmstadtProblems.items.map(({ title, description }) => ({
+        title,
+        text: description,
+      })),
     },
     solution: {
       eyebrow: "Die Lösung",
-      title: "Lokales SEO, das zu deinem Betrieb passt",
-      lead: "Ich optimiere nicht „irgendwas“ — sondern die Themen und Orte, mit denen deine Kunden wirklich suchen.",
+      title: "Lokale Suchmaschinenoptimierung für Ihre Leistungsseiten",
+      lead: "Ich optimiere nicht „irgendwas“ – sondern die Themen und Orte, mit denen Ihre Kunden wirklich suchen.",
       paragraphs: [
-        "Analyse, Keyword-Strategie, On-Page-Optimierung und technische Grundlage gehören zusammen.",
-        "Wenn nötig, bauen wir fehlende Leistungs- und Ortsseiten so, dass sie Conversion und SEO gleichzeitig bedienen.",
+        "Analyse, Suchbegriffe, On-Page-Überarbeitung und technische Grundlage gehören zusammen.",
+        "Wo sinnvoll, ergänze ich fehlende Leistungs- und Ortsbezüge – ohne Ranking-Versprechen.",
       ],
       note: {
         text: "Die Leistung ohne Festlegung auf eine Stadt erkläre ich unter",
@@ -635,128 +606,52 @@ export const serviceLandings: ServiceLanding[] = [
       },
       alternative: {
         text: "Wenn in Darmstadt zuerst die Website entstehen oder erneuert werden soll:",
-        linkLabel: "Website erstellen lassen in Darmstadt",
+        linkLabel: "Webdesign in Darmstadt",
         href: "/webdesign/darmstadt",
       },
     },
     benefits: {
-      eyebrow: "Vorteile",
-      title: "Was SEO bei 319Webdesign bedeutet",
-      lead: "Nachhaltig und nachvollziehbar — kein Versprechen von Platz 1 über Nacht.",
-      items: [
-        {
-          title: "Lokaler Fokus",
-          text: "Darmstadt, Umgebung und deine echten Einsatzgebiete — nicht generische Rankings.",
-        },
-        {
-          title: "Inhalte mit Kaufintention",
-          text: "Seiten und Texte, die Suchende zu Anfragen führen.",
-        },
-        {
-          title: "Technische Basis",
-          text: "Schnelle Seiten, saubere Struktur, sinnvolle interne Verlinkung.",
-        },
-        {
-          title: "Messbar und ehrlich",
-          text: "Klare Prioritäten und realistische Erwartungen statt SEO-Märchen.",
-        },
-      ],
+      eyebrow: seoDarmstadtFeatures.eyebrow,
+      title: seoDarmstadtFeatures.title,
+      lead: "Gezielte Überarbeitung bestehender Seiten – Preis für eine Leistungsseite ab 329 €.",
+      items: seoDarmstadtFeatures.rows.map(({ title, description }) => ({
+        title,
+        text: description,
+      })),
     },
-    relatedProjectHrefs: ["/portfolio/he-immologis"],
+    relatedProjectHrefs: ["/portfolio/elektrotechnik-betrieb"],
     hideProcess: true,
-    faq: [
-      {
-        question: "Wie lange dauert SEO in Darmstadt?",
-        answer:
-          "Erste Veränderungen zeigen sich oft nach einigen Wochen, belastbare Entwicklungen meist erst nach mehreren Monaten. Der Standort ändert daran wenig, entscheidend sind Ausgangslage, Wettbewerb in deiner Branche und Umfang der Maßnahmen. Google empfiehlt selbst, nach Änderungen einige Wochen abzuwarten, bevor man ihre Wirkung beurteilt.",
-        links: [
-          { label: "Ratgeber: Wie lange dauert SEO?", href: "/ratgeber/wie-lange-dauert-seo" },
-        ],
-      },
-      {
-        question: "Was kostet SEO in Darmstadt?",
-        answer:
-          "Die SEO-Optimierung einer bestehenden Leistungsseite startet ab 329 €. Ich prüfe die Seite und überarbeite je nach Befund Titel, Beschreibung, Überschriften, Inhalte und interne Links. Eine umfangreichere Betreuung kalkuliere ich nach Sichtung. Rankings oder KI-Empfehlungen kann ich nicht zusagen.",
-      },
-      {
-        question: "Woran erkenne ich eine seriöse SEO-Agentur?",
-        answer:
-          "Daran, dass sie erklärt, was sie tut, realistische Zeiträume nennt und keine Platzierungen garantiert. Gute Anbieter zeigen nachvollziehbare Referenzen, messen Erfolg an Klicks und Anfragen statt nur an Rankings und lassen dich jederzeit Zugriff auf deine eigenen Daten behalten.",
-      },
-      {
-        question: "Kann eine SEO-Agentur Platz 1 bei Google garantieren?",
-        answer:
-          "Nein. Google entscheidet selbst über die Reihenfolge der Suchergebnisse. Google rät ausdrücklich zur Vorsicht bei Anbietern, die eine Platzierung auf Position 1 garantieren.",
-      },
-      {
-        question: "Welche Maßnahmen gehören zu einer SEO-Betreuung?",
-        answer:
-          "Typisch sind eine Analyse der Ausgangslage, die Planung von Themen und Suchbegriffen, die Überarbeitung von Seitentiteln, Texten und Struktur, technische Korrekturen, interne Verlinkung, das Google Unternehmensprofil und eine regelmäßige Auswertung. Welche Bausteine sinnvoll sind, hängt von deiner Website ab.",
-        links: [
-          { label: "Google Unternehmensprofil", href: "/leistungen/google-unternehmensprofil" },
-        ],
-      },
-      {
-        question: "Wie wird SEO-Erfolg gemessen?",
-        answer:
-          "Mit den Daten der Google Search Console und deinen eigenen Anfragen. Impressionen, Klicks, Klickrate und durchschnittliche Position zeigen die Sichtbarkeit. Ob SEO sich lohnt, zeigt sich aber erst daran, ob über die Leistungsseiten mehr passende Anfragen kommen.",
-      },
-      {
-        question: "Brauche ich SEO, wenn ich Google Ads nutze?",
-        answer:
-          "Beides ergänzt sich. Anzeigen bringen sofort Sichtbarkeit, aber nur, solange du dafür bezahlst. Organische Rankings brauchen länger, wirken dafür ohne Kosten pro Klick. Viele Unternehmen nutzen Anzeigen für den Start und bauen parallel die organische Sichtbarkeit auf.",
-      },
-      {
-        question: "Funktioniert SEO auch für kleine Unternehmen?",
-        answer:
-          "Ja, gerade bei regionalen Suchanfragen. Wer in Darmstadt oder im Umland nach einem Betrieb sucht, sieht meist nur wenige lokale Anbieter. Mit gut strukturierten Leistungsseiten und einem gepflegten Unternehmensprofil können auch kleine Betriebe dort sichtbar werden.",
-        links: [{ label: "Lokale SEO", href: "/lokale-seo" }],
-      },
-      {
-        question: "Muss meine Website für SEO neu erstellt werden?",
-        answer:
-          "Nicht unbedingt. Ist die technische Basis solide, reicht oft eine gezielte Überarbeitung von Struktur und Inhalten. Ein Relaunch lohnt sich erst, wenn System, Ladezeit oder Aufbau die Optimierung dauerhaft ausbremsen.",
-        links: [
-          { label: "Website-Optimierung", href: "/website-optimierung" },
-          { label: "Website-Relaunch", href: "/website-relaunch" },
-        ],
-      },
-      {
-        question: "Arbeitest du mit Black-Hat-Methoden?",
-        answer:
-          "Nein. Gekaufte Links, versteckte Texte oder automatisch erzeugte Massenseiten verstoßen gegen die Richtlinien von Google und können Sichtbarkeit kosten. Ich arbeite ausschließlich mit nachvollziehbaren Maßnahmen.",
-      },
-    ],
+    faq: mapFaqForServiceLanding(seoDarmstadtPageFaq),
     related: {
       eyebrow: "Ergänzende Leistungen",
-      title: "Mehr Möglichkeiten für deinen Online-Auftritt",
+      title: seoDarmstadtContextLinks.title,
       lead: "SEO Darmstadt greift dort, wo Profil, Website und konkrete Seiten zusammenpassen.",
       items: [
         {
-          label: "Wie lange dauert SEO? Der ausführliche Ratgeber",
+          label: seoDarmstadtContextLinks.links[5].label,
           text: "Crawling, Indexierung, Rankings und Anfragen: was wann realistisch ist.",
-          href: "/ratgeber/wie-lange-dauert-seo",
+          href: seoDarmstadtContextLinks.links[5].href,
         },
         {
-          label: "Google Unternehmensprofil",
-          text: "Profil, Kategorien, Fotos und Bewertungen so aufstellen, dass sie zur Website passen.",
-          href: "/leistungen/google-unternehmensprofil",
+          label: seoDarmstadtContextLinks.links[2].label,
+          text: "Profil, Kategorien und Bewertungen so aufstellen, dass sie zur Website passen.",
+          href: seoDarmstadtContextLinks.links[2].href,
         },
         {
-          label: "Bestehende Website verbessern",
-          text: "Wenn die Seite bleiben soll und nur Kontaktweg oder eine Leistungsseite klarer werden muss.",
-          href: "/website-optimierung",
+          label: seoDarmstadtContextLinks.links[3].label,
+          text: "Wenn die Seite bleiben soll und nur eine Leistungsseite klarer werden muss.",
+          href: seoDarmstadtContextLinks.links[3].href,
         },
         {
-          label: "Website-Relaunch mit SEO-Migration",
-          text: "Wenn die Technik eine Optimierung nicht mehr trägt und die Seite neu entstehen soll.",
-          href: "/website-relaunch",
+          label: seoDarmstadtContextLinks.links[4].label,
+          text: "Wenn Technik und Aufbau eine Optimierung dauerhaft ausbremsen.",
+          href: seoDarmstadtContextLinks.links[4].href,
         },
       ],
     },
     cta: {
-      title: "Welche Leistungsseite soll ich mir ansehen?",
-      lead: "Schick mir den Link zu deiner Website und schreib kurz, welche Seite ich überarbeiten soll.",
+      title: seoDarmstadtContact.title,
+      lead: seoDarmstadtContact.lead,
     },
   },
   {
@@ -979,15 +874,14 @@ export const serviceLandings: ServiceLanding[] = [
     slug: "website-optimierung",
     title: websiteOptimierungTitle,
     path: websiteOptimierungPath,
-    metaTitle: "Bestehende Website verbessern lassen | 319Webdesign",
-    metaDescription:
-      "Deine Website steht bereits? Ich prüfe eine bestehende Leistungsseite und überarbeite Titel, Inhalt und interne Links. SEO-Optimierung ab 329 €.",
+    metaTitle: websiteOptimierungMeta.title,
+    metaDescription: websiteOptimierungMeta.description,
     hero: {
-      eyebrow: websiteOptimierungTitle,
-      headline: "Bestehende Website verbessern lassen",
-      lead: websiteOptimierungCardLead,
-      primaryCta: "Website und Anliegen schicken",
-      secondaryCta: "Beispiel ansehen",
+      eyebrow: websiteOptimierungPageHero.eyebrow,
+      headline: websiteOptimierungPageHero.title,
+      lead: websiteOptimierungPageHero.lead,
+      primaryCta: websiteOptimierungPageHero.primaryCta,
+      secondaryCta: websiteOptimierungPageHero.secondaryCta,
       secondaryHref: "/website-optimierung#praxisbeispiel",
       hideMedia: true,
     },
@@ -1068,16 +962,16 @@ export const serviceLandings: ServiceLanding[] = [
     slug: "website-wartung",
     title: "Website-Betreuung",
     path: "/betreuung",
-    metaTitle: "Website Wartung & Betreuung für Unternehmen",
+    metaTitle: "Website-Betreuung und Wartung für Unternehmen",
     metaDescription:
-      "Website-Wartung für 79 € monatlich: Updates, Backups, Support und bis zu 2 Arbeitsstunden für kleinere Änderungen. Persönliche Betreuung durch 319Webdesign.",
+      "Persönliche Website-Betreuung ab 89 € monatlich (45 Min. Änderungszeit) oder Premium ab 149 € (90 Min.). Technische Regelkontrolle und direkter Ansprechpartner.",
     hero: {
       eyebrow: "Website-Betreuung & Wartung",
-      headline: "Ihre Website läuft. Wir kümmern uns um den Rest.",
-      lead: "Mit der Website-Betreuung von 319Webdesign haben Sie auch nach dem Livegang einen festen Ansprechpartner für Wartung, Updates, Backups und kleinere Änderungen.",
+      headline: "Sie kümmern sich um Ihr Unternehmen. Ich mich um Ihre Website.",
+      lead: "Von kleinen Inhaltsänderungen bis zur regelmäßigen technischen Kontrolle – persönliche Betreuung zu planbaren monatlichen Kosten.",
       primaryCta: "Betreuung anfragen",
-      secondaryCta: "Wartungspaket ansehen",
-      secondaryHref: "/betreuung#wartungspaket",
+      secondaryCta: "Pakete vergleichen",
+      secondaryHref: "/betreuung#preise",
     },
     problem: {
       eyebrow: "Nach dem Livegang",
@@ -1101,28 +995,28 @@ export const serviceLandings: ServiceLanding[] = [
     solution: {
       eyebrow: "Persönliche Betreuung",
       title: "Ein Ansprechpartner für alles rund um Ihre Website.",
-      lead: "Wartung, Aktualisierungen, Backups und kleinere Änderungen – optional und transparent.",
+      lead: "Technische Regelkontrolle, dokumentierte Änderungszeit und ein fester Ansprechpartner – optional und transparent.",
       paragraphs: [
-        "Das Wartungspaket kostet 79 € pro Monat und enthält bis zu zwei Arbeitsstunden für kleinere Anpassungen.",
-        "Die Betreuung ist nicht verpflichtend – sinnvoll, wenn Sie die technische Pflege nicht selbst übernehmen möchten.",
+        "Business (89 €/Monat) enthält 45 Minuten Änderungszeit, Premium (149 €/Monat) 90 Minuten sowie priorisierte Bearbeitung.",
+        "Die Betreuung ist nicht verpflichtend – sinnvoll, wenn Sie Pflege und kleinere Änderungen nicht selbst übernehmen möchten.",
       ],
     },
     benefits: {
       eyebrow: "Im Paket",
-      title: "Was für 79 € im Monat enthalten ist.",
-      lead: "Klar und verständlich – ohne komplizierte Paketstufen.",
+      title: "Monatliche Betreuung mit klarem Zeitkontingent.",
+      lead: "Zwei Pakete für unterschiedlichen Änderungsbedarf – Mindestlaufzeit drei Monate, danach monatlich kündbar.",
       items: [
         {
-          title: "Wartung & Updates",
-          text: "Regelmäßige technische Pflege und notwendige Aktualisierungen.",
+          title: "Technische Regelkontrolle",
+          text: "Vereinbarte Kurzprüfungen wichtiger Funktionen und Seiten.",
         },
         {
-          title: "Backups",
-          text: "Regelmäßige Sicherungen als zusätzliche Absicherung.",
+          title: "Änderungszeit",
+          text: "45 oder 90 Minuten pro Monat für Inhalte, Bilder und kleinere Anpassungen.",
         },
         {
-          title: "2 Arbeitsstunden",
-          text: "Kleinere Änderungen ohne jedes Mal eine neue Rechnung.",
+          title: "Kurzbericht",
+          text: "Monatlicher Überblick über Arbeiten und Kontingentnutzung.",
         },
         {
           title: "Persönlicher Support",
@@ -1145,7 +1039,7 @@ export const serviceLandings: ServiceLanding[] = [
       {
         question: "Was kostet die Website-Betreuung?",
         answer:
-          "Das Wartungspaket kostet 79 € pro Monat und beinhaltet Wartung, Aktualisierungen, Backups sowie bis zu zwei Arbeitsstunden für kleinere Änderungen.",
+          "Business kostet 89 € monatlich mit 45 Minuten Änderungszeit, Premium 149 € monatlich mit 90 Minuten. Technische Regelkontrollen und Kurzberichte werden nicht vom Kontingent abgezogen. Einzelaufträge ohne Vertrag sind ab 85 € pro Stunde möglich.",
       },
       {
         question: "Kann auch eine bestehende Website betreut werden?",

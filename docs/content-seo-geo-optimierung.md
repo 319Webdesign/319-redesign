@@ -261,7 +261,7 @@ Noch offen nach dem Deployment: Lighthouse und PageSpeed auf der Preview-URL, Ri
 
 **Preise und Kosten**
 - [ ] Relaunch, SEO und GBP sind ohne Preis formuliert („transparentes Angebot nach dem Erstgespräch“). Stimmt das so?
-- [ ] Unverändert übernommen: Wartung 79 €/Monat, Optimierung „ab 229 €“, Festpreisangebot bei Handwerker-Websites.
+- [ ] Unverändert übernommen: Wartung Business ab 89 €/Monat (45 Min.) / Premium ab 149 €/Monat (90 Min.), Optimierung „ab 229 €“, Festpreisangebot bei Handwerker-Websites.
 
 **Leistungsversprechen**
 - [ ] Relaunch: „In den Wochen nach dem Livegang behalte ich Fehlerseiten, Indexierung und Search Console im Blick.“ Ist dieses Monitoring Teil jedes Relaunch-Angebots?

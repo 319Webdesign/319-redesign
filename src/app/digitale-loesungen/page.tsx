@@ -4,6 +4,7 @@ import {
   digitaleLoesungenMeta,
 } from "@/data/digitale-loesungen";
 import { breadcrumbJsonLd, faqJsonLd, JsonLd } from "@/lib/json-ld";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { defaultOpenGraph } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -20,7 +21,9 @@ export const metadata: Metadata = {
   ),
 };
 
-export default function DigitaleLoesungenRoutePage() {
+export default async function DigitaleLoesungenRoutePage() {
+  const reviews = await getGoogleReviews();
+
   return (
     <>
       <JsonLd
@@ -31,7 +34,7 @@ export default function DigitaleLoesungenRoutePage() {
         ])}
       />
       <JsonLd data={faqJsonLd(digitaleLoesungenFaq)} />
-      <DigitaleLoesungenPage />
+      <DigitaleLoesungenPage reviews={reviews} />
     </>
   );
 }

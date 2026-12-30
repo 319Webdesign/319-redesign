@@ -12,7 +12,10 @@ export type PermanentRedirect = {
 export const permanentRedirects: PermanentRedirect[] = [
   { source: "/ueber-mich", destination: "/uber-mich" },
   { source: "/leistungen/webdesign", destination: "/webdesign" },
-  { source: "/leistungen/webdesign-launch", destination: "/webdesign" },
+  {
+    source: "/leistungen/webdesign-launch",
+    destination: "/landingpage-erstellen-lassen",
+  },
   { source: "/leistungen/website-wartung", destination: "/betreuung" },
   {
     source: "/leistungen/strategische-begleitung",
@@ -40,7 +43,6 @@ export const permanentRedirects: PermanentRedirect[] = [
   { source: "/webdesign/gross-gerau", destination: "/webdesign" },
   { source: "/webdesign/rhein-main", destination: "/webdesign" },
   { source: "/webdesign/suedhessen", destination: "/webdesign" },
-  { source: "/portfolio/da-sound", destination: "/portfolio" },
   { source: "/portfolio/1klang-massage", destination: "/portfolio" },
 ];
 

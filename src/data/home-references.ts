@@ -68,6 +68,7 @@ export const homeReferenceProjects: readonly HomeReferenceProjectConfig[] = [
     backgroundColor: "#102D4C",
     logoSrc: "/kunden-logo/da-sound.svg",
     websiteUrl: "https://www.da-sound.de",
+    portfolioHref: "/portfolio/da-sound",
     screenshot: {
       src: "/referenzen/da-sound-referenz-lang.webp",
       width: 1440,

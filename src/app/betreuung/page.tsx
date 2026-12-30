@@ -1,6 +1,7 @@
 import { BetreuungPage } from "@/components/services/BetreuungPage";
 import { betreuungFaq, betreuungMeta } from "@/data/betreuung";
 import { breadcrumbJsonLd, faqJsonLd, JsonLd } from "@/lib/json-ld";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { defaultOpenGraph } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -17,7 +18,9 @@ export const metadata: Metadata = {
   ),
 };
 
-export default function BetreuungRoutePage() {
+export default async function BetreuungRoutePage() {
+  const reviews = await getGoogleReviews();
+
   return (
     <>
       <JsonLd
@@ -28,7 +31,7 @@ export default function BetreuungRoutePage() {
         ])}
       />
       <JsonLd data={faqJsonLd(betreuungFaq)} />
-      <BetreuungPage />
+      <BetreuungPage reviews={reviews} />
     </>
   );
 }

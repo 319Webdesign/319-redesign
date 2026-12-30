@@ -4,6 +4,7 @@ import {
   getListedPortfolioProjects,
   getProjectBySlug,
 } from "@/data/projects";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { breadcrumbJsonLd, JsonLd } from "@/lib/json-ld";
 import { defaultOpenGraph } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -42,6 +43,8 @@ export default async function PortfolioDetailPage({ params }: Props) {
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
+  const { reviews } = await getGoogleReviews();
+
   return (
     <SiteShell>
       <JsonLd
@@ -51,7 +54,7 @@ export default async function PortfolioDetailPage({ params }: Props) {
           { name: project.shortTitle, path: project.href },
         ])}
       />
-      <ProjectDetailView project={project} />
+      <ProjectDetailView project={project} reviews={reviews} />
     </SiteShell>
   );
 }

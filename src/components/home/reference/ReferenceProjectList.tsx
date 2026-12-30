@@ -7,8 +7,12 @@ import Link from "next/link";
 
 export function ReferenceProjectList({
   slides,
+  portfolioHref = "/portfolio",
+  portfolioLabel = "Alle Referenzen entdecken",
 }: {
   slides: HomeReferenceSlide[];
+  portfolioHref?: string;
+  portfolioLabel?: string;
 }) {
   return (
     <>
@@ -27,10 +31,10 @@ export function ReferenceProjectList({
 
       <p className="mt-8 text-center lg:mt-10">
         <Link
-          href="/portfolio"
+          href={portfolioHref}
           className="group inline-flex items-center gap-2 text-base font-semibold text-brand-dark underline-offset-4 transition-colors hover:text-brand hover:underline"
         >
-          Alle Referenzen entdecken
+          {portfolioLabel}
           <span
             className="inline-block transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
             aria-hidden

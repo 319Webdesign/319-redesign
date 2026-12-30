@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Star } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export type TestimonialProps = {
@@ -15,6 +15,8 @@ export type TestimonialProps = {
   rating?: number;
   /** Ab dieser Zeichenanzahl erscheint „Mehr lesen“ */
   collapseAt?: number;
+  /** Gleiche Kartenhöhe: Zitat wächst, Autor bleibt unten bündig */
+  cardLayout?: boolean;
   className?: string;
 };
 
@@ -27,15 +29,23 @@ export function Testimonial({
   photo,
   rating = 5,
   collapseAt = 160,
+  cardLayout = false,
   className,
 }: TestimonialProps) {
   const [expanded, setExpanded] = useState(false);
+  const quoteId = useId();
   const isLong = quote.length > collapseAt;
   const visibleQuote =
     !expanded && isLong ? `${quote.slice(0, collapseAt).trimEnd()}…` : quote;
 
   return (
-    <figure className={cn("border-t border-border pt-6", className)}>
+    <figure
+      className={cn(
+        "border-t border-border pt-6",
+        cardLayout && "flex h-full min-h-0 flex-col",
+        className,
+      )}
+    >
       <div
         className="mb-3 flex gap-0.5 text-cta"
         aria-label={`${rating} von 5 Sternen auf Google`}
@@ -52,22 +62,33 @@ export function Testimonial({
         ))}
       </div>
 
-      <blockquote className="text-base leading-relaxed text-ink sm:text-[1.0625rem]">
-        „{visibleQuote}“
-      </blockquote>
-
-      {isLong ? (
-        <button
-          type="button"
-          onClick={() => setExpanded((value) => !value)}
-          className="mt-2 text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
-          aria-expanded={expanded}
+      <div className={cn(cardLayout && "flex min-h-0 flex-1 flex-col")}>
+        <blockquote
+          id={quoteId}
+          className="text-base leading-relaxed text-ink sm:text-[1.0625rem]"
         >
-          {expanded ? "Weniger" : "Mehr lesen"}
-        </button>
-      ) : null}
+          „{visibleQuote}“
+        </blockquote>
 
-      <figcaption className="mt-5 flex items-center gap-3">
+        {isLong ? (
+          <button
+            type="button"
+            onClick={() => setExpanded((value) => !value)}
+            className="mt-2 text-left text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
+            aria-expanded={expanded}
+            aria-controls={quoteId}
+          >
+            {expanded ? "Weniger" : "Mehr lesen"}
+          </button>
+        ) : null}
+      </div>
+
+      <figcaption
+        className={cn(
+          "mt-5 flex items-center gap-3",
+          cardLayout && "mt-auto shrink-0 pt-5",
+        )}
+      >
         {photo ? (
           <div className="size-10 shrink-0 overflow-hidden rounded-full bg-bg-muted">
             {photo}
