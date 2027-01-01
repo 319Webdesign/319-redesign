@@ -15,6 +15,7 @@ export const handwerkerWebsite: RatgeberArticle = {
   metaDescription:
     "Was braucht eine gute Handwerker-Website? Leistungsseiten, Einsatzgebiet, Referenzen, Kontakt am Handy, Karrierebereich und lokale SEO – mit Checkliste.",
   publishedAt: "2026-12-15",
+  updatedAt: "2027-01-01",
   author: "maik-schmidt",
   intro:
     "Die meisten Handwerksbetriebe haben genug zu tun. Trotzdem lohnt sich eine gute Website: Sie bringt die passenden Aufträge statt irgendwelcher Anfragen, hilft bei der Suche nach Fachkräften und beantwortet Fragen, für die sonst das Telefon klingelt. Diese Checkliste zeigt, was dafür nötig ist und was Sie sich sparen können.",
@@ -165,7 +166,7 @@ export const handwerkerWebsite: RatgeberArticle = {
           type: "example",
           label: "Aus der Praxis",
           title: "Elektrotechnik Mager, Groß-Gerau",
-          text: "Beim Relaunch der Website von Elektrotechnik Mager wurde ein eigener Karrierebereich integriert. Offene Stellen sind fester Teil der Website, und Bewerbungen haben einen eigenen Weg, getrennt von Kundenanfragen.",
+          text: "Beim Relaunch der Website von Elektrotechnik Mager wurde ein eigener Karrierebereich integriert. Bewerbungen haben dort einen eigenen Weg, getrennt vom Kontaktformular für Kundenanfragen.",
           link: { label: "Projekt ansehen", href: "/portfolio/elektrotechnik-betrieb" },
         },
       ],
@@ -274,7 +275,7 @@ export const handwerkerWebsite: RatgeberArticle = {
           type: "example",
           label: "Aus der Praxis",
           title: "Baudienstleistungen Hofmann, Rhein-Main",
-          text: "Für das regionale Bauunternehmen wurde die Website neu aufgebaut. Die Baudienstleistungen sind klar gegliedert, damit Auftraggeber den Umfang schnell einschätzen können, und der Weg zur Anfrage per Formular oder Telefon ist kurz.",
+          text: "Für Baudienstleistungen Hofmann in Reinheim wurde die Website neu aufgebaut. Rohbau, Umbau, Erdarbeiten, Sonderprojekte und der mobile Kranservice haben eigene Seiten. Abgeschlossene Bauprojekte sind einzeln dokumentiert, der Weg zur Anfrage bleibt kurz.",
           link: {
             label: "Projekt ansehen",
             href: "/portfolio/baudienstleistungen-hofmann",

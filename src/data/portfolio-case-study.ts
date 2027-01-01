@@ -195,12 +195,12 @@ const caseBySlug: Record<string, PortfolioCaseStudy> = {
       },
       {
         id: "career",
-        title: "Karrierebereich und Bewerbungsformular.",
+        title: "Karrierebereich und eigener Bewerbungsweg.",
         description:
-          "Offene Stellen und Bewerbungen haben einen festen Platz – getrennt von Kundenanfragen.",
+          "Bewerbungen haben einen festen Platz auf der eigenen Karriereseite – getrennt von Kundenanfragen.",
         bullets: [
           "Eigener Karrierebereich",
-          "Digitales Bewerbungsformular",
+          "Bewerbungsweg getrennt von Kundenanfragen",
           "Klare Ansprechpartner",
         ],
         image: {
@@ -232,14 +232,14 @@ const caseBySlug: Record<string, PortfolioCaseStudy> = {
       eyebrow: "Karriere",
       title: "Auch die Mitarbeitersuche beginnt online.",
       description:
-        "Bewerber finden Stellen und Formular ohne Umwege – parallel zu den Leistungsseiten für Kunden.",
+        "Bewerber finden den Karrierebereich ohne Umwege – parallel zu den Leistungsseiten und dem Kontaktformular für Kunden.",
       visual: "career-form",
     },
-    resultTitle: "Seriöser Auftritt, klare Wege.",
+    resultTitle: "Leistungen, Anfragen und Bewerbungen getrennt.",
     resultBullets: [
-      { text: "Übersichtliche Leistungsdarstellung", icon: "layout" },
-      { text: "Integrierter Karriere- und Bewerbungsweg", icon: "portfolio" },
-      { text: "Vereinfachte Kontaktaufnahme", icon: "contact" },
+      { text: "Eigene Seiten für Starkstrom, Schwachstrom und Modernisierung", icon: "layout" },
+      { text: "Karrierebereich mit eigenem Bewerbungsweg", icon: "portfolio" },
+      { text: "Kontaktformular für Kundenanfragen", icon: "contact" },
     ],
   },
   "tierhotel-rhein-main": {
@@ -347,11 +347,11 @@ const caseBySlug: Record<string, PortfolioCaseStudy> = {
     featureRows: [
       {
         id: "services",
-        title: "Übersichtliche Leistungsdarstellung.",
+        title: "Eigene Seiten je Bauleistung.",
         description:
-          "Vom Neubau bis zu Sanierungen – Besucher erfassen das Spektrum, ohne die Navigation zu überladen.",
+          "Rohbau und Beton, Umbau, Erdarbeiten, Sonderprojekte und der mobile Kranservice haben jeweils eine eigene Seite.",
         bullets: [
-          "Strukturierte Leistungsseiten",
+          "Eigene Leistungsseiten",
           "Verständliche Texte",
           "Regionale Ausrichtung",
         ],
@@ -368,11 +368,11 @@ const caseBySlug: Record<string, PortfolioCaseStudy> = {
       },
       {
         id: "references",
-        title: "Präsentation abgeschlossener Bauprojekte.",
+        title: "Abgeschlossene Bauprojekte einzeln dokumentiert.",
         description:
-          "Referenzen zeigen, wie Hofmann Projekte umsetzt – wichtig für Vertrauen bei neuen Auftraggebern.",
+          "Jedes vorgestellte Bauprojekt hat eine eigene Seite, damit Auftraggeber die umgesetzte Arbeit nachvollziehen können.",
         bullets: [
-          "Projektbeispiele",
+          "Eigene Projektseiten",
           "Seriöses Erscheinungsbild",
           "Klare Bildsprache",
         ],
@@ -401,11 +401,11 @@ const caseBySlug: Record<string, PortfolioCaseStudy> = {
         devicePreview: device("baudienstleistungen-hofmann"),
       },
     ],
-    resultTitle: "Leistungen und Projekte greifbar gemacht.",
+    resultTitle: "Leistungen und Projekte einzeln auffindbar.",
     resultBullets: [
-      { text: "Übersichtliche Leistungsstruktur", icon: "layout" },
-      { text: "Sichtbare Projektbeispiele", icon: "portfolio" },
-      { text: "Direkte Kontaktwege", icon: "contact" },
+      { text: "Eigene Seiten je Bauleistung, inklusive Kranservice", icon: "layout" },
+      { text: "Einzelne Seiten zu abgeschlossenen Bauprojekten", icon: "portfolio" },
+      { text: "Kurzer Weg zur Projektanfrage", icon: "contact" },
     ],
   },
   heinerfilm: {

@@ -379,11 +379,11 @@ export const portfolioProjects: PortfolioProject[] = [
     projectType: "Website-Relaunch",
     specialty: "Leistungs- und Karrierestruktur",
     summary:
-      "Neuer moderner Unternehmensauftritt mit klarer Leistungsstruktur, Karrierebereich und Kontaktmöglichkeiten.",
+      "Relaunch mit eigenen Leistungsseiten, Kontaktformular und einem Karrierebereich, der Bewerbungen von Kundenanfragen trennt.",
     teaserResult:
-      "Professioneller Unternehmensauftritt mit klarer Leistungsdarstellung und moderner Nutzerführung.",
+      "Eigene Leistungsseiten, Kontaktformular und ein getrennter Bewerbungsweg über den Karrierebereich.",
     result:
-      "Moderner und professioneller Unternehmensauftritt mit klarem Fokus auf Industrie- und Gewerbekunden. Die neue Website stärkt das Vertrauen potenzieller Kunden und erleichtert die Kontaktaufnahme.",
+      "Die Website von Elektrotechnik Mager in Groß-Gerau hat eigene Seiten für Starkstrom, Schwachstrom sowie Modernisierung und Wartung. Kundenanfragen laufen über ein Kontaktformular, Bewerbungen über den Karrierebereich.",
     situationHeadline: "Was sollte sich verändern?",
     situation:
       "Als Handwerks- und Industriebetrieb brauchte Elektrotechnik Mager einen Auftritt, der Kompetenz ausstrahlt. Leistungen für Gewerbekunden sollten verständlich werden – inklusive eines klaren Weges für Anfragen und Bewerbungen.",
@@ -440,7 +440,7 @@ export const portfolioProjects: PortfolioProject[] = [
     resultHeadline:
       "Klarer Unternehmensauftritt für Industrie- und Gewerbekunden.",
     outcome:
-      "Gewerbekunden finden Leistungen schneller. Der Auftritt wirkt seriös, modern und erleichtert sowohl Anfragen als auch Bewerbungen.",
+      "Leistungen, Kundenanfragen und Bewerbungen haben jeweils einen eigenen Weg: Leistungsseiten, Kontaktformular und Karrierebereich.",
     services: [
       "Konzeption",
       "Webdesign",
@@ -491,7 +491,7 @@ export const portfolioProjects: PortfolioProject[] = [
     seo: {
       title: "Elektrotechnik Mager · Website-Relaunch",
       description:
-        "Projekt: Website-Relaunch für Elektrotechnik Mager – klare Leistungsseiten, Karrierebereich und ein seriöser Auftritt für Industrie- und Gewerbekunden.",
+        "Projekt: Website-Relaunch für Elektrotechnik Mager in Groß-Gerau – eigene Leistungsseiten, Kontaktformular und Karrierebereich mit eigenem Bewerbungsweg.",
     },
   },
   {
@@ -511,11 +511,11 @@ export const portfolioProjects: PortfolioProject[] = [
     projectType: "Kompletter Neuaufbau",
     specialty: "Klare Leistungsstruktur",
     summary:
-      "Moderner Internetauftritt für ein regionales Bauunternehmen mit klarer Leistungsstruktur und direkter Kontaktmöglichkeit.",
+      "Neuaufbau mit eigenen Seiten je Bauleistung, dokumentierten Bauprojekten und einem kurzen Weg zur Projektanfrage.",
     teaserResult:
-      "Moderner Internetauftritt mit klarer Leistungsstruktur und direkter Kontaktmöglichkeit.",
+      "Eigene Leistungsseiten, einzelne Projektseiten und ein kurzer Weg zur Anfrage.",
     result:
-      "Moderner Internetauftritt mit klarer Leistungsstruktur und direkter Kontaktmöglichkeit.",
+      "Die Website von Baudienstleistungen Hofmann in Reinheim hat eigene Seiten für Rohbau und Beton, Umbau, Erdarbeiten, Sonderprojekte und den mobilen Kranservice. Abgeschlossene Bauprojekte sind einzeln dokumentiert.",
     situationHeadline: "Was sollte sich verändern?",
     situation:
       "Das Unternehmen brauchte einen zeitgemäßen Webauftritt, der Baudienstleistungen verständlich darstellt und regionale Auftraggeber zur Kontaktaufnahme bewegt – ohne überladenes Agentur-Layout.",
@@ -567,7 +567,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Ein professioneller Auftritt, der im Alltag funktioniert.",
     resultHeadline: "Klarer Leistungsauftritt mit direkter Kontaktmöglichkeit.",
     outcome:
-      "Auftraggeber finden Leistungen schneller und gelangen ohne Umwege zur Anfrage.",
+      "Jede Bauleistung hat eine eigene Seite, abgeschlossene Arbeiten stehen als einzelne Projekte, und die Anfrage bleibt über Telefon oder Kontakt erreichbar.",
     services: [
       "Konzeption",
       "Webdesign",
@@ -610,7 +610,7 @@ export const portfolioProjects: PortfolioProject[] = [
     seo: {
       title: "Baudienstleistungen Hofmann · Website",
       description:
-        "Projekt: Moderner Webauftritt für Baudienstleistungen Hofmann – klare Leistungsstruktur, seriöses Design und direkte Kontaktwege für regionale Auftraggeber.",
+        "Projekt: Website für Baudienstleistungen Hofmann in Reinheim – eigene Leistungsseiten, dokumentierte Bauprojekte und direkter Weg zur Anfrage.",
     },
   },
   {

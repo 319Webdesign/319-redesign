@@ -11,8 +11,12 @@ import {
 
 export const handwerkerPageHero = {
   eyebrow: "Webdesign für Handwerker",
-  title: "Gute Arbeit verdient eine gute Website.",
-  titleLines: ["Gute Arbeit verdient", "eine gute Website."],
+  title: "Webdesign für Handwerker, die online überzeugen wollen.",
+  titleLines: [
+    "Webdesign für ",
+    "Handwerker, die online ",
+    "überzeugen wollen.",
+  ],
   lead: "Ich erstelle professionelle Websites für Handwerksbetriebe, die regional gefunden werden, ihre Arbeit überzeugend präsentieren und neue Kunden sowie Mitarbeiter erreichen möchten.",
   regionLine:
     "Persönliche Betreuung aus Trebur für Darmstadt und das Rhein-Main-Gebiet.",
@@ -164,21 +168,21 @@ export const handwerkerReferencesSection = {
     {
       slug: "elektrotechnik-betrieb" as const,
       description:
-        "Elektrotechnik Mager betreut Industrie- und Gewerbekunden in Groß-Gerau. Die Website strukturiert Leistungen, erleichtert Anfragen und unterstützt die Mitarbeitergewinnung mit einem eigenen Karrierebereich.",
+        "Elektrotechnik Mager aus Groß-Gerau hat eigene Seiten für Starkstrom, Schwachstrom sowie Modernisierung und Wartung. Anfragen laufen über ein Kontaktformular. Bewerbungen haben einen eigenen Karrierebereich, getrennt von Kundenanfragen.",
       deliverables: [
-        "Individuelle Unternehmenswebsite",
-        "Strukturierte Leistungsübersicht & Karrierebereich",
-        "Digitales Bewerbungsformular & mobile Optimierung",
+        "Eigene Leistungsseiten für Starkstrom, Schwachstrom und Modernisierung",
+        "Karrierebereich mit eigenem Bewerbungsweg",
+        "Kontaktformular für Kundenanfragen",
       ],
     },
     {
       slug: "baudienstleistungen-hofmann" as const,
       description:
-        "Baudienstleistungen Hofmann präsentiert regionale Bauleistungen klar und verständlich. Auftraggeber finden schnell das passende Angebot und gelangen ohne Umwege zur Kontaktaufnahme.",
+        "Baudienstleistungen Hofmann aus Reinheim hat eigene Seiten für Rohbau und Beton, Umbau, Erdarbeiten, Sonderprojekte und den mobilen Kranservice. Abgeschlossene Bauprojekte sind einzeln dokumentiert, der Weg zur Anfrage bleibt kurz.",
       deliverables: [
-        "Individuelle Unternehmenswebsite",
-        "Darstellung unterschiedlicher Bauleistungen & Projekte",
-        "Mobile Optimierung & direkte Kontaktwege",
+        "Eigene Seiten je Bauleistung, inklusive Kranservice",
+        "Einzelne Projektseiten zu abgeschlossenen Arbeiten",
+        "Kurzer Weg zur Projektanfrage per Telefon oder Kontakt",
       ],
     },
   ],
@@ -200,7 +204,7 @@ export const handwerkerCareerSection = {
   ctaHref: contactLeistungOnly("webdesign", "handwerker"),
   image: {
     src: "/portfolio/mobile/mager.webp",
-    alt: "Karrierebereich und digitales Bewerbungsformular auf der Website von Elektrotechnik Mager",
+    alt: "Karrierebereich auf der Website von Elektrotechnik Mager",
     width: 780,
     height: 1688,
     objectPosition: "center 40%",
