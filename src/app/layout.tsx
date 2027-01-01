@@ -21,7 +21,8 @@ const geist = Geist({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "319Webdesign · Websites für regionale Unternehmen",
+    default:
+      "Webdesign für Handwerk & Unternehmen im Rhein-Main-Gebiet | 319Webdesign",
     template: "%s · 319Webdesign",
   },
   description:
@@ -43,7 +44,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "319Webdesign · Websites für regionale Unternehmen",
+    title:
+      "Webdesign für Handwerk & Unternehmen im Rhein-Main-Gebiet | 319Webdesign",
     description:
       "Websites für Handwerk und regionale Unternehmen im Rhein-Main-Gebiet. Persönliche Betreuung aus Trebur.",
     images: [DEFAULT_OG_IMAGE.url],

@@ -152,11 +152,11 @@ export const webdesignDarmstadtReferencesSection = {
     {
       slug: "elektrotechnik-betrieb",
       description:
-        "Elektrotechnikbetrieb aus dem Kreis Groß-Gerau: Relaunch mit strukturierten Leistungen, Bewerbungsweg und professionellem Auftritt für Gewerbekunden.",
+        "Elektrotechnikbetrieb aus Groß-Gerau: eigene Leistungsseiten, Kontaktformular für Anfragen und ein Karrierebereich mit eigenem Bewerbungsweg.",
       deliverables: [
-        "Leistungsübersicht",
-        "Mobile Darstellung",
-        "Kontakt und Bewerbung",
+        "Eigene Leistungsseiten",
+        "Kontaktformular für Anfragen",
+        "Karrierebereich mit Bewerbungsweg",
       ] as const,
     },
   ],

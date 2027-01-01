@@ -135,7 +135,7 @@ export const websiteOptimierungExample = {
 export const websiteOptimierungReference = {
   title: "Elektrotechnik Mager",
   projectSlug: "elektrotechnik-betrieb",
-  text: "Der Website-Relaunch für Elektrotechnik Mager aus Groß-Gerau zeigt eine klarere Leistungsstruktur und getrennte Kontaktwege für Anfragen und Bewerbungen. Das war ein kompletter Neuaufbau – kein einzelnes Einstiegspaket für 329 €.",
+  text: "Der Website-Relaunch für Elektrotechnik Mager aus Groß-Gerau zeigt eigene Leistungsseiten, ein Kontaktformular für Anfragen und einen Karrierebereich mit eigenem Bewerbungsweg. Das war ein kompletter Neuaufbau – kein einzelnes Einstiegspaket für 329 €.",
   linkLabel: "Projekt Elektrotechnik Mager ansehen",
 } as const;
 

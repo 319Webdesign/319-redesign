@@ -35,7 +35,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "/seo-darmstadt": "2026-12-30",
   "/webdesign/darmstadt": "2026-12-30",
   "/website-optimierung": "2026-12-30",
-  "/webdesign-handwerker": "2026-12-15",
+  "/webdesign-handwerker": "2027-01-01",
   "/leistungen/google-unternehmensprofil": "2026-12-15",
   "/immobilienmakler-webdesign": "2026-12-15",
 };

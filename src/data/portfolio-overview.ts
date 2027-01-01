@@ -156,11 +156,11 @@ const copyBySlug: Record<
   "elektrotechnik-betrieb": {
     categoryLabel: "ELEKTROTECHNIK · HANDWERK",
     description:
-      "Elektrotechnik Mager betreut Industrie- und Gewerbekunden in Groß-Gerau. Der Relaunch soll Kompetenz vermitteln, Leistungen strukturieren und Bewerbungen erleichtern.",
+      "Elektrotechnik Mager aus Groß-Gerau zeigt Starkstrom, Schwachstrom sowie Modernisierung und Wartung auf eigenen Leistungsseiten. Kundenanfragen laufen über ein Kontaktformular, Bewerbungen über einen eigenen Karrierebereich.",
     deliverables: [
-      "Individuelles Webdesign und mobile Optimierung",
-      "Strukturierte Darstellung der Elektroleistungen",
-      "Karrierebereich mit digitalem Bewerbungsformular",
+      "Eigene Leistungsseiten für Starkstrom, Schwachstrom und Modernisierung",
+      "Karrierebereich mit eigenem Bewerbungsweg",
+      "Kontaktformular für Kundenanfragen",
     ],
   },
   "tierhotel-rhein-main": {
@@ -176,11 +176,11 @@ const copyBySlug: Record<
   "baudienstleistungen-hofmann": {
     categoryLabel: "BAUDIENSTLEISTUNGEN · RHEIN-MAIN",
     description:
-      "Baudienstleistungen Hofmann bündelt regionale Bauleistungen für private und gewerbliche Auftraggeber. Die Website macht das Leistungsangebot verständlich und führt schnell zur Kontaktaufnahme.",
+      "Baudienstleistungen Hofmann aus Reinheim hat eigene Seiten für Rohbau und Beton, Umbau, Erdarbeiten, Sonderprojekte und den mobilen Kranservice. Abgeschlossene Bauprojekte sind einzeln dokumentiert.",
     deliverables: [
-      "Seriöses Webdesign für ein regionales Bauunternehmen",
-      "Übersichtliche Leistungsstruktur",
-      "Direkte Kontaktwege für Anfragen",
+      "Eigene Seiten je Bauleistung, inklusive Kranservice",
+      "Einzelne Projektseiten zu abgeschlossenen Arbeiten",
+      "Kurzer Weg zur Projektanfrage",
     ],
   },
   heinerfilm: {
